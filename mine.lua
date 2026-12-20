@@ -75,24 +75,24 @@ function BorcadeAllAdminNames(argument_0)
   return local_table_0
 end
 local function helper_0(argument_0)
-  return (tostring(argument_0 or ""):gsub("{%x%x%x%x%x%x}", ""):gsub("[�-ߨ]", function(argument_0)
+  return (tostring(argument_0 or ""):gsub("{%x%x%x%x%x%x}", ""):gsub("[А-ЯЁ]", function(argument_0)
     local local_value_0 = argument_0:byte()
     if local_value_0 == 168 then
       return string.char(184)
     end
     return string.char(local_value_0 + 32)
-  end):gsub("[A-Z]", string.lower):gsub("�", "�"))
+  end):gsub("[A-Z]", string.lower):gsub("ё", "е"))
 end
 _G.BorcadeNormRu = helper_0
 local local_table_0 = {
-  "/check", "�� ���", "�� ���", "�� �����", "�� �����", "�������� �� ������", "������ �� ������", "�������������� ��� �� ����������",
-  "������� ���:", "�������� �� ���", "�������� �� ���", "�������� �� ������", "�������� �� ���", "�������� �� ������", "�������� �� ����", "��������� ���",
-  "�������� ���", "������� ���", "������ ��� �� ��������", "�������� ��� �� ��������", "�� ������� �� ��������",
+  "/check", "вы тут", "ты тут", "вы здесь", "ты здесь", "ответьте на вопрос", "ответь на вопрос", "телепортировал вас на координаты",
+  "ответил вам:", "проверка на бот", "проверка на афк", "проверка на макрос", "проверка на чит", "проверка на скрипт", "проверка на софт", "проверяет вас",
+  "проверит вас", "проверю вас", "вызвал вас на проверку", "вызывает вас на проверку", "вы вызваны на проверку",
 }
 local _t1 = {
-  "�������", "�������", "��������", "��������", "� �������", "������", "������", "�� �����",
+  "проверя", "проверк", "ответьте", "отпишите", "в течение", "вызыва", "вызвал", "на связь",
 }
-local _t2 = {"���", "���", "����", "����", "�� ", "�� "}
+local _t2 = {"вас", "вам", "тебя", "тебе", "вы ", "ты "}
 local function helper_1(argument_0, argument_1)
   for loop_key_0, local_value_0 in ipairs(argument_1) do
     if argument_0:find(local_value_0, 1, true) then
@@ -115,7 +115,7 @@ function _G:BorcadeIsAdminCheckText(argument_0)
   if argument_0 then
     return false
   end
-  if local_value_0:find("�����", 1, true) then
+  if local_value_0:find("админ", 1, true) then
     if helper_1(local_value_0, _t1) then
       if helper_1(local_value_0 .. " ", _t2) then
         return true
@@ -1446,8 +1446,8 @@ function _t7:drawShape(argument_0, argument_1, argument_2, argument_3, argument_
   end
 end
 function _t7.shapePicker()
-  local_value_1.TextColored(_t7.vec("muted"), local_value_2.UTF8:encode("��� ������"))
-  for loop_key_0, local_value_0 in ipairs({{"dots", "�����"}, {"snow", "��������"}, {"heart", "��������"}, {"dollar", "�������"}, {"star", "�����"}, {"mix", "�� ������"}}) do
+  local_value_1.TextColored(_t7.vec("muted"), local_value_2.UTF8:encode("Вид частиц"))
+  for loop_key_0, local_value_0 in ipairs({{"dots", "Точки"}, {"snow", "Снежинки"}, {"heart", "Сердечки"}, {"dollar", "Доллары"}, {"star", "Звёзды"}, {"mix", "Всё вместе"}}) do
     if (loop_key_0 - 1) % 3 ~= 0 then
       local_value_1.SameLine(0, 6)
     end
@@ -1620,7 +1620,7 @@ _t9.md5Ok = local_table_23[7]
 local_table_23[5], local_table_23[4] = pcall(require, "cjson")
 _t9.cjson = local_table_23[4]
 _t9.cjsonOk = local_table_23[5]
-_t9.status = "��������� ����"
+_t9.status = "Требуется ключ"
 _t9.detail = ""
 _t9.notice = {
   message = "",
@@ -1751,7 +1751,7 @@ _t9.telegram.settings.session_status = tostring(_t9.telegram.settings.session_st
 if not doesFileExist(local_value_0 .. "/config/telegram.ini") then
   pcall(local_value_7.save, _t9.telegram.cfg, "telegram.ini")
 end
-_t9.telegram.status = _t9.telegram.settings.token == "" and "�� ��������" or _t9.telegram.settings.chat_id == "" and "�� ��������" or "��������� �������"
+_t9.telegram.status = _t9.telegram.settings.token == "" and "Не настроен" or _t9.telegram.settings.chat_id == "" and "Не настроен" or "Настройки сохраны"
 _t9.telegram.lastHeartbeat = os.time()
 _t9.telegram.lastAdminAlert = 0
 _t9.telegram.buffersReady = false
@@ -1792,9 +1792,9 @@ function _t9.telegram:toUtf8()
 end
 _t9.telegram.queue = {}
 _t9.telegram.workerRunning = false
-_t9.telegram.status = _t9.telegram.settings.token == "" and "�� ��������" or _t9.telegram.settings.chat_id == "" and "�� ��������" or "��������� ���������; ������� �����������"
+_t9.telegram.status = _t9.telegram.settings.token == "" and "Не настроен" or _t9.telegram.settings.chat_id == "" and "Не настроен" or "Настройки сохранены; ожидает подключения"
 function _t9.telegram:finish(argument_0, argument_1)
-  _t9.telegram.status = argument_0 and "Telegram ���������" or "������ Telegram: " .. tostring(argument_1 or "unknown")
+  _t9.telegram.status = argument_0 and "Telegram подключён" or "Ошибка Telegram: " .. tostring(argument_1 or "unknown")
   if self then
     if type(self.callback) == "function" then
       pcall(self.callback, argument_0, tostring(argument_1 or argument_0 and "OK" or "error"))
@@ -1862,16 +1862,16 @@ function _t9.telegram.startWorker()
                 end
                 _t9.telegram.finish(local_value_0, local_value_12, local_value_13)
               else
-                _t9.telegram.finish(local_value_0, false, "LuaSec (ssl.https) / ltn12 ����������")
+                _t9.telegram.finish(local_value_0, false, "LuaSec (ssl.https) / ltn12 недоступны")
               end
             else
-              _t9.telegram.finish(local_value_0, false, "LuaSec (ssl.https) / ltn12 ����������")
+              _t9.telegram.finish(local_value_0, false, "LuaSec (ssl.https) / ltn12 недоступны")
             end
           else
-            _t9.telegram.finish(local_value_0, false, "LuaSec (ssl.https) / ltn12 ����������")
+            _t9.telegram.finish(local_value_0, false, "LuaSec (ssl.https) / ltn12 недоступны")
           end
         else
-          _t9.telegram.finish(local_value_0, false, "LuaSec (ssl.https) / ltn12 ����������")
+          _t9.telegram.finish(local_value_0, false, "LuaSec (ssl.https) / ltn12 недоступны")
         end
         local_table_3.wait(350)
       else
@@ -1882,16 +1882,16 @@ function _t9.telegram.startWorker()
     return true
   end
   _t9.telegram.workerRunning = false
-  _t9.telegram.status = "�� ������� ��������� ����� Telegram"
+  _t9.telegram.status = "Не удалось запустить поток Telegram"
   return false
 end
 function _t9.telegram:request(argument_0, argument_1)
   local local_value_0 = tostring(_t9.telegram.settings.token or "")
   if local_value_0 == "" then
     if argument_1 then
-      pcall(argument_1, false, "�� ������ ����� ����")
+      pcall(argument_1, false, "Не указан токен бота")
     end
-    _t9.telegram.status = "������� ����� ����"
+    _t9.telegram.status = "Укажите токен бота"
     return false
   end
   local local_table_0 = {}
@@ -1902,7 +1902,7 @@ function _t9.telegram:request(argument_0, argument_1)
   end
   if 20 <= #_t9.telegram.queue then
     if argument_1 then
-      pcall(argument_1, false, "������� Telegram ���������")
+      pcall(argument_1, false, "Очередь Telegram заполнена")
     end
     return false
   end
@@ -1921,7 +1921,7 @@ function _t9.telegram:send(argument_0, argument_1)
     local_value_2 = local_value_0.token or ""
     if local_value_1(local_value_2) == "" then
       if argument_1 then
-        pcall(argument_1, false, "��������� token � chat_id")
+        pcall(argument_1, false, "Заполните token и chat_id")
       end
       return false
     end
@@ -1929,7 +1929,7 @@ function _t9.telegram:send(argument_0, argument_1)
     local_value_4 = local_value_0.chat_id or ""
     if local_value_3(local_value_4) == "" then
       if argument_1 then
-        pcall(argument_1, false, "��������� token � chat_id")
+        pcall(argument_1, false, "Заполните token и chat_id")
       end
       return false
     end
@@ -1940,7 +1940,7 @@ function _t9.telegram:send(argument_0, argument_1)
     local_value_2 = local_value_0.token or ""
     if local_value_1(local_value_2) == "" then
       if argument_1 then
-        pcall(argument_1, false, "��������� token � chat_id")
+        pcall(argument_1, false, "Заполните token и chat_id")
       end
       return false
     end
@@ -1948,7 +1948,7 @@ function _t9.telegram:send(argument_0, argument_1)
     local_value_4 = local_value_0.chat_id or ""
     if local_value_3(local_value_4) == "" then
       if argument_1 then
-        pcall(argument_1, false, "��������� token � chat_id")
+        pcall(argument_1, false, "Заполните token и chat_id")
       end
       return false
     end
@@ -1965,7 +1965,7 @@ function _t9.telegram:notifyAdmin(argument_0)
         return false
       end
       _t9.telegram.lastAdminAlert = local_value_1
-      return _t9.telegram.send("[Borcade] ������ ���������� ���� ��� �������� ��������������\n���: " .. tostring(argument_0 or "�� ��������") .. "\n���������: " .. tostring(self or ""), false)
+      return _t9.telegram.send("[Borcade] Защита остановила бота при проверке администратора\nНик: " .. tostring(argument_0 or "не определён") .. "\nСообщение: " .. tostring(self or ""), false)
     end
     return false
   end
@@ -2001,7 +2001,7 @@ function _t9.telegram.startHeartbeat()
                 else
                   local_value_3 = false
                 end
-                local local_value_4 = "[Borcade Scripts] ������: " .. (local_value_2 and "���������" or local_value_3 and "�����" or sb and "�����" or "����������") .. "\n�����: " .. os.date("%d.%m.%Y %H:%M:%S")
+                local local_value_4 = "[Borcade Scripts] Статус: " .. (local_value_2 and "ЛЕСОПИЛКА" or local_value_3 and "ФЕРМА" or sb and "ШАХТА" or "ОСТАНОВЛЕН") .. "\nВремя: " .. os.date("%d.%m.%Y %H:%M:%S")
                 if local_value_0.session_status == "true" then
                   if local_value_2 then
                     local local_value_5 = _G.BORCADE_SAWMILL
@@ -2010,12 +2010,12 @@ function _t9.telegram.startHeartbeat()
                     for loop_key_0, local_value_8 in pairs(type(local_value_6.items) == "table" and local_value_6.items or {}) do
                       local_value_7 = local_value_7 + (tonumber(local_value_8) or 0)
                     end
-                    local_value_4 = local_value_4 .. "\n�����: " .. tostring(local_value_7) .. "\n�������: " .. tostring(local_value_6.carts or 0) .. "\n�����: " .. tostring(local_value_6.money or 0)
+                    local_value_4 = local_value_4 .. "\nДрова: " .. tostring(local_value_7) .. "\nТележки: " .. tostring(local_value_6.carts or 0) .. "\nДоход: " .. tostring(local_value_6.money or 0)
                   elseif local_value_3 then
                     local local_value_9 = local_value_17.res_counter or {}
-                    local_value_4 = local_value_4 .. "\n������: " .. tostring(local_value_9.cotton or 0) .. "\n˸�: " .. tostring(local_value_9.linen or 0) .. "\n�����: " .. tostring(local_value_9.rare or 0) .. "\n�����: " .. tostring(local_value_9.coal or 0)
+                    local_value_4 = local_value_4 .. "\nХлопок: " .. tostring(local_value_9.cotton or 0) .. "\nЛён: " .. tostring(local_value_9.linen or 0) .. "\nТкань: " .. tostring(local_value_9.rare or 0) .. "\nУголь: " .. tostring(local_value_9.coal or 0)
                   elseif sb then
-                    local_value_4 = local_value_4 .. "\n������: " .. tostring(_t5.stats.stone or 0) .. "\n������: " .. tostring(_t5.stats.metal or 0) .. "\n�������: " .. tostring(_t5.stats.silver or 0) .. "\n������: " .. tostring(_t5.stats.bronze or 0) .. "\n������: " .. tostring(_t5.stats.gold or 0)
+                    local_value_4 = local_value_4 .. "\nКамень: " .. tostring(_t5.stats.stone or 0) .. "\nМеталл: " .. tostring(_t5.stats.metal or 0) .. "\nСеребро: " .. tostring(_t5.stats.silver or 0) .. "\nБронза: " .. tostring(_t5.stats.bronze or 0) .. "\nЗолото: " .. tostring(_t5.stats.gold or 0)
                   end
                 end
                 _t9.telegram.send(local_value_4, false)
@@ -2143,8 +2143,8 @@ function _t9.computeFingerprint()
     if local_value_0 then
       _t9.activate(local_value_1)
     else
-      _t9.status = "������ ����������"
-      _t9.detail = "�� ������� ������� ID ���������"
+      _t9.status = "Ошибка устройства"
+      _t9.detail = "Не удалось создать ID установки"
     end
   end
 end
@@ -2716,25 +2716,25 @@ end
 function _t9:error(argument_0, argument_1)
   local local_value_0 = self and self.error
   if local_value_0 == "invalid_key" then
-    return "�������� ����"
+    return "Неверный ключ"
   end
   if local_value_0 == "revoked" then
-    return "���� �������"
+    return "Ключ отозван"
   end
   if local_value_0 == "expired" then
-    return "���� ����"
+    return "Ключ истёк"
   end
   if local_value_0 == "device_mismatch" then
-    return "���� ��� �������� � ������� ����������"
+    return "Ключ уже привязан к другому устройству"
   end
   if local_value_0 == "already_bound" then
-    return "���� ��� �������� � ������� ����������"
+    return "Ключ уже привязан к другому устройству"
   end
   if local_value_0 == "ip_change_pending" then
-    return "IP-����� ���������. ��������� ������������� �������������� � BORCADE."
+    return "IP-АДРЕС ИЗМЕНИЛСЯ. ОЖИДАЕТСЯ ПОДТВЕРЖДЕНИЕ АДМИНИСТРАТОРА В BORCADE."
   end
   if argument_0 == 401 then
-    return "������ ����������� API"
+    return "Ошибка авторизации API"
   end
   return argument_1 or "HTTP " .. tostring(argument_0)
 end
@@ -2872,10 +2872,10 @@ function _t9:syncLicenseTerm()
 end
 function _t9.expiryText()
   if _t9.isPermanent then
-    return _t9.ui("���������")
+    return _t9.ui("Бессрочно")
   end
   if _t9.isNullValue(_t9.expires) then
-    return _t9.ui("�� �������")
+    return _t9.ui("Не указано")
   end
   local local_value_0, local_value_1, local_value_2, local_value_3, local_value_4 = tostring(_t9.expires):match("^(%d%d%d%d)%-(%d%d)%-(%d%d)%s+(%d%d):(%d%d)")
   if local_value_0 then
@@ -2888,7 +2888,7 @@ function _t9.refreshAccount()
     if _t9.key == "" then
       _t9.account.checked = false
       _t9.account.linked = false
-      _t9.account.error = "�������� �� �������"
+      _t9.account.error = "Лицензия не активна"
       return
     end
     _t9.account.checked = false
@@ -2908,30 +2908,30 @@ function _t9.refreshAccount()
                 _t9.account.error = ""
               else
                 _t9.account.checked = false
-                _t9.account.error = _t9.error(local_value_0, argument_1, "�� ������� ��������� �������")
+                _t9.account.error = _t9.error(local_value_0, argument_1, "Не удалось проверить кабинет")
               end
             else
               _t9.account.checked = false
-              _t9.account.error = _t9.error(local_value_0, argument_1, "�� ������� ��������� �������")
+              _t9.account.error = _t9.error(local_value_0, argument_1, "Не удалось проверить кабинет")
             end
           else
             _t9.account.checked = false
-            _t9.account.error = _t9.error(local_value_0, argument_1, "�� ������� ��������� �������")
+            _t9.account.error = _t9.error(local_value_0, argument_1, "Не удалось проверить кабинет")
           end
         else
           _t9.account.checked = false
-          _t9.account.error = _t9.error(local_value_0, argument_1, "�� ������� ��������� �������")
+          _t9.account.error = _t9.error(local_value_0, argument_1, "Не удалось проверить кабинет")
         end
       else
         _t9.account.checked = false
-        _t9.account.error = _t9.error(local_value_0, argument_1, "�� ������� ��������� �������")
+        _t9.account.error = _t9.error(local_value_0, argument_1, "Не удалось проверить кабинет")
       end
     end)
     return
   end
   _t9.account.checked = false
   _t9.account.linked = false
-  _t9.account.error = "�������� �� �������"
+  _t9.account.error = "Лицензия не активна"
 end
 function _t9.refreshProfile()
   local local_value_0 = _t9.profile
@@ -3335,7 +3335,7 @@ function _t9:fetchRouteConfig()
       local_value_35 = localFarmRoutes.larek_waypoints or {}
       local_value_36 = localFarmRoutes.larek_position or {}
       local localOreRules = localConfig.ore_rules or {}
-      local localOreLabel = tostring(localOreRules.label_text or "�������������")
+      local localOreLabel = tostring(localOreRules.label_text or "Месторождение")
       local localDecodeOk, localDecodedLabel = pcall(function()
         return local_value_3:decode(localOreLabel)
       end)
@@ -3432,7 +3432,7 @@ function _t9:fetchRouteConfig()
       local_value_35 = local_value_4.larek_waypoints or {}
       local_value_36 = local_value_4.larek_position or {}
       local local_value_5 = local_value_0.ore_rules or {}
-      local local_value_6 = tostring(local_value_5.label_text or "�������������")
+      local local_value_6 = tostring(local_value_5.label_text or "Месторождение")
       local local_value_7, local_value_8 = pcall(function()
         return local_value_3:decode(local_value_6)
       end)
@@ -3446,7 +3446,7 @@ function _t9:fetchRouteConfig()
       _t9.routePathPending = {}
     else
       _t9.routeConfigReady = false
-      _t9.routeConfigError = _t9.error(local_value_0, argument_1, "�� ������� ��������� ��������� ��������")
+      _t9.routeConfigError = _t9.error(local_value_0, argument_1, "Не удалось загрузить серверные маршруты")
       if argument_3 then
         if tostring(argument_3) ~= "" then
           _t9.routeConfigError = _t9.routeConfigError .. " | " .. tostring(argument_3)
@@ -3513,7 +3513,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                             _t9.routeConfigReady = false
                             _t9.valid = false
                             _t8.valid = false
-                            local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                            local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                             if _t8.onInvalid then
                               pcall(_t8.onInvalid, local_value_2, false)
                             end
@@ -3521,7 +3521,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                             _t9.routeConfigReady = false
                             _t9.valid = false
                             _t8.valid = false
-                            local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                            local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                             if _t8.onInvalid then
                               pcall(_t8.onInvalid, local_value_2, false)
                             end
@@ -3529,7 +3529,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                             _t9.routeConfigReady = false
                             _t9.valid = false
                             _t8.valid = false
-                            local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                            local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                             if _t8.onInvalid then
                               pcall(_t8.onInvalid, local_value_2, false)
                             end
@@ -3537,7 +3537,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                             _t9.routeConfigReady = false
                             _t9.valid = false
                             _t8.valid = false
-                            local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                            local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                             if _t8.onInvalid then
                               pcall(_t8.onInvalid, local_value_2, false)
                             end
@@ -3545,7 +3545,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                             _t9.routeConfigReady = false
                             _t9.valid = false
                             _t8.valid = false
-                            local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                            local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                             if _t8.onInvalid then
                               pcall(_t8.onInvalid, local_value_2, false)
                             end
@@ -3556,7 +3556,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                           _t9.routeConfigReady = false
                           _t9.valid = false
                           _t8.valid = false
-                          local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                          local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                           if _t8.onInvalid then
                             pcall(_t8.onInvalid, local_value_2, false)
                           end
@@ -3564,7 +3564,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                           _t9.routeConfigReady = false
                           _t9.valid = false
                           _t8.valid = false
-                          local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                          local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                           if _t8.onInvalid then
                             pcall(_t8.onInvalid, local_value_2, false)
                           end
@@ -3572,7 +3572,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                           _t9.routeConfigReady = false
                           _t9.valid = false
                           _t8.valid = false
-                          local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                          local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                           if _t8.onInvalid then
                             pcall(_t8.onInvalid, local_value_2, false)
                           end
@@ -3580,7 +3580,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                           _t9.routeConfigReady = false
                           _t9.valid = false
                           _t8.valid = false
-                          local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                          local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                           if _t8.onInvalid then
                             pcall(_t8.onInvalid, local_value_2, false)
                           end
@@ -3588,7 +3588,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                           _t9.routeConfigReady = false
                           _t9.valid = false
                           _t8.valid = false
-                          local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                          local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                           if _t8.onInvalid then
                             pcall(_t8.onInvalid, local_value_2, false)
                           end
@@ -3599,7 +3599,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                         _t9.routeConfigReady = false
                         _t9.valid = false
                         _t8.valid = false
-                        local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                        local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                         if _t8.onInvalid then
                           pcall(_t8.onInvalid, local_value_2, false)
                         end
@@ -3607,7 +3607,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                         _t9.routeConfigReady = false
                         _t9.valid = false
                         _t8.valid = false
-                        local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                        local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                         if _t8.onInvalid then
                           pcall(_t8.onInvalid, local_value_2, false)
                         end
@@ -3615,7 +3615,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                         _t9.routeConfigReady = false
                         _t9.valid = false
                         _t8.valid = false
-                        local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                        local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                         if _t8.onInvalid then
                           pcall(_t8.onInvalid, local_value_2, false)
                         end
@@ -3623,7 +3623,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                         _t9.routeConfigReady = false
                         _t9.valid = false
                         _t8.valid = false
-                        local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                        local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                         if _t8.onInvalid then
                           pcall(_t8.onInvalid, local_value_2, false)
                         end
@@ -3631,7 +3631,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                         _t9.routeConfigReady = false
                         _t9.valid = false
                         _t8.valid = false
-                        local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                        local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                         if _t8.onInvalid then
                           pcall(_t8.onInvalid, local_value_2, false)
                         end
@@ -3642,7 +3642,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                       _t9.routeConfigReady = false
                       _t9.valid = false
                       _t8.valid = false
-                      local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                      local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                       if _t8.onInvalid then
                         pcall(_t8.onInvalid, local_value_2, false)
                       end
@@ -3650,7 +3650,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                       _t9.routeConfigReady = false
                       _t9.valid = false
                       _t8.valid = false
-                      local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                      local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                       if _t8.onInvalid then
                         pcall(_t8.onInvalid, local_value_2, false)
                       end
@@ -3658,7 +3658,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                       _t9.routeConfigReady = false
                       _t9.valid = false
                       _t8.valid = false
-                      local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                      local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                       if _t8.onInvalid then
                         pcall(_t8.onInvalid, local_value_2, false)
                       end
@@ -3666,7 +3666,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                       _t9.routeConfigReady = false
                       _t9.valid = false
                       _t8.valid = false
-                      local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                      local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                       if _t8.onInvalid then
                         pcall(_t8.onInvalid, local_value_2, false)
                       end
@@ -3674,7 +3674,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                       _t9.routeConfigReady = false
                       _t9.valid = false
                       _t8.valid = false
-                      local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                      local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                       if _t8.onInvalid then
                         pcall(_t8.onInvalid, local_value_2, false)
                       end
@@ -3685,7 +3685,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                     _t9.routeConfigReady = false
                     _t9.valid = false
                     _t8.valid = false
-                    local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                    local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, local_value_2, false)
                     end
@@ -3693,7 +3693,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                     _t9.routeConfigReady = false
                     _t9.valid = false
                     _t8.valid = false
-                    local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                    local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, local_value_2, false)
                     end
@@ -3701,7 +3701,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                     _t9.routeConfigReady = false
                     _t9.valid = false
                     _t8.valid = false
-                    local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                    local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, local_value_2, false)
                     end
@@ -3709,7 +3709,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                     _t9.routeConfigReady = false
                     _t9.valid = false
                     _t8.valid = false
-                    local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                    local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, local_value_2, false)
                     end
@@ -3717,7 +3717,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                     _t9.routeConfigReady = false
                     _t9.valid = false
                     _t8.valid = false
-                    local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                    local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, local_value_2, false)
                     end
@@ -3728,7 +3728,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                   _t9.routeConfigReady = false
                   _t9.valid = false
                   _t8.valid = false
-                  local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                  local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, local_value_2, false)
                   end
@@ -3736,7 +3736,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                   _t9.routeConfigReady = false
                   _t9.valid = false
                   _t8.valid = false
-                  local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                  local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, local_value_2, false)
                   end
@@ -3744,7 +3744,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                   _t9.routeConfigReady = false
                   _t9.valid = false
                   _t8.valid = false
-                  local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                  local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, local_value_2, false)
                   end
@@ -3752,7 +3752,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                   _t9.routeConfigReady = false
                   _t9.valid = false
                   _t8.valid = false
-                  local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                  local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, local_value_2, false)
                   end
@@ -3760,7 +3760,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                   _t9.routeConfigReady = false
                   _t9.valid = false
                   _t8.valid = false
-                  local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                  local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, local_value_2, false)
                   end
@@ -3771,7 +3771,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                 _t9.routeConfigReady = false
                 _t9.valid = false
                 _t8.valid = false
-                local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, local_value_2, false)
                 end
@@ -3779,7 +3779,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                 _t9.routeConfigReady = false
                 _t9.valid = false
                 _t8.valid = false
-                local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, local_value_2, false)
                 end
@@ -3787,7 +3787,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                 _t9.routeConfigReady = false
                 _t9.valid = false
                 _t8.valid = false
-                local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, local_value_2, false)
                 end
@@ -3795,7 +3795,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                 _t9.routeConfigReady = false
                 _t9.valid = false
                 _t8.valid = false
-                local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, local_value_2, false)
                 end
@@ -3803,7 +3803,7 @@ function _t9:requestRoutePath(argument_0, argument_1)
                 _t9.routeConfigReady = false
                 _t9.valid = false
                 _t8.valid = false
-                local_value_2 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                local_value_2 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, local_value_2, false)
                 end
@@ -3858,7 +3858,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                     _t9.routeConfigReady = false
                     _t9.valid = false
                     _t8.valid = false
-                    local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                    local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, local_value_1, false)
                     end
@@ -3866,7 +3866,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                     _t9.routeConfigReady = false
                     _t9.valid = false
                     _t8.valid = false
-                    local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                    local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, local_value_1, false)
                     end
@@ -3874,7 +3874,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                     _t9.routeConfigReady = false
                     _t9.valid = false
                     _t8.valid = false
-                    local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                    local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, local_value_1, false)
                     end
@@ -3882,7 +3882,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                     _t9.routeConfigReady = false
                     _t9.valid = false
                     _t8.valid = false
-                    local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                    local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, local_value_1, false)
                     end
@@ -3890,7 +3890,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                     _t9.routeConfigReady = false
                     _t9.valid = false
                     _t8.valid = false
-                    local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                    local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, local_value_1, false)
                     end
@@ -3906,7 +3906,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                   _t9.routeConfigReady = false
                   _t9.valid = false
                   _t8.valid = false
-                  local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                  local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, local_value_1, false)
                   end
@@ -3914,7 +3914,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                   _t9.routeConfigReady = false
                   _t9.valid = false
                   _t8.valid = false
-                  local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                  local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, local_value_1, false)
                   end
@@ -3922,7 +3922,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                   _t9.routeConfigReady = false
                   _t9.valid = false
                   _t8.valid = false
-                  local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                  local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, local_value_1, false)
                   end
@@ -3930,7 +3930,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                   _t9.routeConfigReady = false
                   _t9.valid = false
                   _t8.valid = false
-                  local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                  local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, local_value_1, false)
                   end
@@ -3938,7 +3938,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                   _t9.routeConfigReady = false
                   _t9.valid = false
                   _t8.valid = false
-                  local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                  local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, local_value_1, false)
                   end
@@ -3954,7 +3954,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                 _t9.routeConfigReady = false
                 _t9.valid = false
                 _t8.valid = false
-                local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, local_value_1, false)
                 end
@@ -3962,7 +3962,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                 _t9.routeConfigReady = false
                 _t9.valid = false
                 _t8.valid = false
-                local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, local_value_1, false)
                 end
@@ -3970,7 +3970,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                 _t9.routeConfigReady = false
                 _t9.valid = false
                 _t8.valid = false
-                local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, local_value_1, false)
                 end
@@ -3978,7 +3978,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                 _t9.routeConfigReady = false
                 _t9.valid = false
                 _t8.valid = false
-                local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, local_value_1, false)
                 end
@@ -3986,7 +3986,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
                 _t9.routeConfigReady = false
                 _t9.valid = false
                 _t8.valid = false
-                local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+                local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, local_value_1, false)
                 end
@@ -4002,7 +4002,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
               _t9.routeConfigReady = false
               _t9.valid = false
               _t8.valid = false
-              local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+              local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
               if _t8.onInvalid then
                 pcall(_t8.onInvalid, local_value_1, false)
               end
@@ -4010,7 +4010,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
               _t9.routeConfigReady = false
               _t9.valid = false
               _t8.valid = false
-              local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+              local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
               if _t8.onInvalid then
                 pcall(_t8.onInvalid, local_value_1, false)
               end
@@ -4018,7 +4018,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
               _t9.routeConfigReady = false
               _t9.valid = false
               _t8.valid = false
-              local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+              local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
               if _t8.onInvalid then
                 pcall(_t8.onInvalid, local_value_1, false)
               end
@@ -4026,7 +4026,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
               _t9.routeConfigReady = false
               _t9.valid = false
               _t8.valid = false
-              local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+              local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
               if _t8.onInvalid then
                 pcall(_t8.onInvalid, local_value_1, false)
               end
@@ -4034,7 +4034,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
               _t9.routeConfigReady = false
               _t9.valid = false
               _t8.valid = false
-              local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+              local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
               if _t8.onInvalid then
                 pcall(_t8.onInvalid, local_value_1, false)
               end
@@ -4050,7 +4050,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
             _t9.routeConfigReady = false
             _t9.valid = false
             _t8.valid = false
-            local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+            local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
             if _t8.onInvalid then
               pcall(_t8.onInvalid, local_value_1, false)
             end
@@ -4058,7 +4058,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
             _t9.routeConfigReady = false
             _t9.valid = false
             _t8.valid = false
-            local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+            local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
             if _t8.onInvalid then
               pcall(_t8.onInvalid, local_value_1, false)
             end
@@ -4066,7 +4066,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
             _t9.routeConfigReady = false
             _t9.valid = false
             _t8.valid = false
-            local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+            local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
             if _t8.onInvalid then
               pcall(_t8.onInvalid, local_value_1, false)
             end
@@ -4074,7 +4074,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
             _t9.routeConfigReady = false
             _t9.valid = false
             _t8.valid = false
-            local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+            local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
             if _t8.onInvalid then
               pcall(_t8.onInvalid, local_value_1, false)
             end
@@ -4082,7 +4082,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
             _t9.routeConfigReady = false
             _t9.valid = false
             _t8.valid = false
-            local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+            local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
             if _t8.onInvalid then
               pcall(_t8.onInvalid, local_value_1, false)
             end
@@ -4098,7 +4098,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
           _t9.routeConfigReady = false
           _t9.valid = false
           _t8.valid = false
-          local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+          local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
           if _t8.onInvalid then
             pcall(_t8.onInvalid, local_value_1, false)
           end
@@ -4106,7 +4106,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
           _t9.routeConfigReady = false
           _t9.valid = false
           _t8.valid = false
-          local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+          local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
           if _t8.onInvalid then
             pcall(_t8.onInvalid, local_value_1, false)
           end
@@ -4114,7 +4114,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
           _t9.routeConfigReady = false
           _t9.valid = false
           _t8.valid = false
-          local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+          local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
           if _t8.onInvalid then
             pcall(_t8.onInvalid, local_value_1, false)
           end
@@ -4122,7 +4122,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
           _t9.routeConfigReady = false
           _t9.valid = false
           _t8.valid = false
-          local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+          local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
           if _t8.onInvalid then
             pcall(_t8.onInvalid, local_value_1, false)
           end
@@ -4130,7 +4130,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
           _t9.routeConfigReady = false
           _t9.valid = false
           _t8.valid = false
-          local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+          local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
           if _t8.onInvalid then
             pcall(_t8.onInvalid, local_value_1, false)
           end
@@ -4146,7 +4146,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
         _t9.routeConfigReady = false
         _t9.valid = false
         _t8.valid = false
-        local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+        local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
         if _t8.onInvalid then
           pcall(_t8.onInvalid, local_value_1, false)
         end
@@ -4154,7 +4154,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
         _t9.routeConfigReady = false
         _t9.valid = false
         _t8.valid = false
-        local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+        local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
         if _t8.onInvalid then
           pcall(_t8.onInvalid, local_value_1, false)
         end
@@ -4162,7 +4162,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
         _t9.routeConfigReady = false
         _t9.valid = false
         _t8.valid = false
-        local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+        local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
         if _t8.onInvalid then
           pcall(_t8.onInvalid, local_value_1, false)
         end
@@ -4170,7 +4170,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
         _t9.routeConfigReady = false
         _t9.valid = false
         _t8.valid = false
-        local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+        local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
         if _t8.onInvalid then
           pcall(_t8.onInvalid, local_value_1, false)
         end
@@ -4178,7 +4178,7 @@ function _t9:requestSawmillRoute(argument_0, argument_1, argument_2, argument_3)
         _t9.routeConfigReady = false
         _t9.valid = false
         _t8.valid = false
-        local_value_1 = local_value_0.error == "ip_change_pending" and "IP ���������. ��������� ������������� ��������������." or "������ �������� ��������: " .. tostring(local_value_0.error)
+        local_value_1 = local_value_0.error == "ip_change_pending" and "IP изменился. Ожидается подтверждение администратора." or "Сервер отклонил лицензию: " .. tostring(local_value_0.error)
         if _t8.onInvalid then
           pcall(_t8.onInvalid, local_value_1, false)
         end
@@ -4572,15 +4572,15 @@ function _t9:apply(argument_0)
     if self.ok == true then
       _t9.valid = true
       _t9.lastLicenseOkAt = os.clock()
-      _t9.status = "�������� ����..."
+      _t9.status = "Проверяю ключ..."
       _t9.key = argument_0
       _t9.syncLicenseTerm(self)
       if _t9.isPermanent then
-        _t9.detail = "������ �������� � ���������"
+        _t9.detail = "Доступ разрешён · бессрочно"
       elseif _t9.isNullValue(_t9.expires) then
-        _t9.detail = "������ ��������"
+        _t9.detail = "Доступ разрешён"
       else
-        _t9.detail = "��: " .. tostring(_t9.expires)
+        _t9.detail = "До: " .. tostring(_t9.expires)
       end
       _t9.refreshAccount()
       _t9.refreshProfile()
@@ -4608,14 +4608,14 @@ end
 function _t9:activate()
   local local_value_0 = _t9.trim(self):upper()
   if local_value_0 == "" then
-    _t9.status = "������� ����"
+    _t9.status = "Введите ключ"
     _t9.detail = ""
     return
   end
   if _t9.hwReady then
     if _t9.hw() == "" then
       _t9.pendingKey = local_value_0
-      _t9.status = "���������� HWID..."
+      _t9.status = "Подготовка HWID..."
       _t9.detail = ""
       if not _t9.hwBusy then
         _t9.hwReady = false
@@ -4628,14 +4628,14 @@ function _t9:activate()
     end
     _t9.checking = true
     _t9.valid = false
-    _t9.status = "�������� ����..."
+    _t9.status = "Проверяю ключ..."
     _t9.detail = ""
     local local_value_1 = _t9.hw()
     if local_value_1 then
       if local_value_1 == "" then
         _t9.checking = false
-        _t9.status = "������ ����������"
-        _t9.detail = "�� ������� ������� HWID"
+        _t9.status = "Ошибка устройства"
+        _t9.detail = "Не удалось создать HWID"
         return
       end
       _t9.http("check", {key = local_value_0, hwid = local_value_1}, function(argument_0, argument_1, argument_2, argument_3)
@@ -4658,8 +4658,8 @@ function _t9:activate()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "������ ��������"
-                    _t9.detail = "���� �������� � ������� ����������. �������� HWID ����� � ������� Borcade."
+                    _t9.status = "Ошибка лицензии"
+                    _t9.detail = "Ключ привязан к другому устройству. Сбросьте HWID ключа в админке Borcade."
                     local_value_25 = _t9.detail
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, _t9.detail, false)
@@ -4672,8 +4672,8 @@ function _t9:activate()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "������ ��������"
-                    _t9.detail = "���� �������� � ������� ����������. �������� HWID ����� � ������� Borcade."
+                    _t9.status = "Ошибка лицензии"
+                    _t9.detail = "Ключ привязан к другому устройству. Сбросьте HWID ключа в админке Borcade."
                     local_value_25 = _t9.detail
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, _t9.detail, false)
@@ -4686,8 +4686,8 @@ function _t9:activate()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "������ ��������"
-                    _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+                    _t9.status = "Ошибка лицензии"
+                    _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
                     local_value_25 = _t9.detail
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, _t9.detail, false)
@@ -4700,8 +4700,8 @@ function _t9:activate()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "������ ��������"
-                    _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+                    _t9.status = "Ошибка лицензии"
+                    _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
                     local_value_25 = _t9.detail
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, _t9.detail, false)
@@ -4714,8 +4714,8 @@ function _t9:activate()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "������ ��������"
-                    _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+                    _t9.status = "Ошибка лицензии"
+                    _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
                     local_value_25 = _t9.detail
                     if _t8.onInvalid then
                       pcall(_t8.onInvalid, _t9.detail, false)
@@ -4745,11 +4745,11 @@ function _t9:activate()
                                           _t8.valid = false
                                           local_value_24 = false
                                           local_value_26[0] = true
-                                          _t9.status = "������ ��������"
+                                          _t9.status = "Ошибка лицензии"
                                           local_value_2 = _t9.error
                                           local_value_3 = local_value_1
                                           local_value_4 = argument_1
-                                          local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                          local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                           local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                           if local_value_1 then
                                             if local_value_1.error then
@@ -4781,11 +4781,11 @@ function _t9:activate()
                                         _t8.valid = false
                                         local_value_24 = false
                                         local_value_26[0] = true
-                                        _t9.status = "������ ��������"
+                                        _t9.status = "Ошибка лицензии"
                                         local_value_2 = _t9.error
                                         local_value_3 = local_value_1
                                         local_value_4 = argument_1
-                                        local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                        local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                         local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                         if local_value_1 then
                                           if local_value_1.error then
@@ -4817,11 +4817,11 @@ function _t9:activate()
                                       _t8.valid = false
                                       local_value_24 = false
                                       local_value_26[0] = true
-                                      _t9.status = "������ ��������"
+                                      _t9.status = "Ошибка лицензии"
                                       local_value_2 = _t9.error
                                       local_value_3 = local_value_1
                                       local_value_4 = argument_1
-                                      local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                      local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                       local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                       if local_value_1 then
                                         if local_value_1.error then
@@ -4853,11 +4853,11 @@ function _t9:activate()
                                     _t8.valid = false
                                     local_value_24 = false
                                     local_value_26[0] = true
-                                    _t9.status = "������ ��������"
+                                    _t9.status = "Ошибка лицензии"
                                     local_value_2 = _t9.error
                                     local_value_3 = local_value_1
                                     local_value_4 = argument_1
-                                    local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                    local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                     local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                     if local_value_1 then
                                       if local_value_1.error then
@@ -4889,11 +4889,11 @@ function _t9:activate()
                                   _t8.valid = false
                                   local_value_24 = false
                                   local_value_26[0] = true
-                                  _t9.status = "������ ��������"
+                                  _t9.status = "Ошибка лицензии"
                                   local_value_2 = _t9.error
                                   local_value_3 = local_value_1
                                   local_value_4 = argument_1
-                                  local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                  local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                   local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                   if local_value_1 then
                                     if local_value_1.error then
@@ -4928,8 +4928,8 @@ function _t9:activate()
                             _t8.valid = false
                             local_value_24 = false
                             local_value_26[0] = true
-                            _t9.status = "������ ��������"
-                            _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                            _t9.status = "Ошибка лицензии"
+                            _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                             if not argument_0 then
                               if argument_3 then
                                 if tostring(argument_3) ~= "" then
@@ -4948,8 +4948,8 @@ function _t9:activate()
                           _t8.valid = false
                           local_value_24 = false
                           local_value_26[0] = true
-                          _t9.status = "������ ��������"
-                          _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                          _t9.status = "Ошибка лицензии"
+                          _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                           if not argument_0 then
                             if argument_3 then
                               if tostring(argument_3) ~= "" then
@@ -4968,8 +4968,8 @@ function _t9:activate()
                         _t8.valid = false
                         local_value_24 = false
                         local_value_26[0] = true
-                        _t9.status = "������ ��������"
-                        _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                        _t9.status = "Ошибка лицензии"
+                        _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                         if not argument_0 then
                           if argument_3 then
                             if tostring(argument_3) ~= "" then
@@ -4988,8 +4988,8 @@ function _t9:activate()
                       _t8.valid = false
                       local_value_24 = false
                       local_value_26[0] = true
-                      _t9.status = "������ ��������"
-                      _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                      _t9.status = "Ошибка лицензии"
+                      _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                       if not argument_0 then
                         if argument_3 then
                           if tostring(argument_3) ~= "" then
@@ -5008,8 +5008,8 @@ function _t9:activate()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "������ ��������"
-                    _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                    _t9.status = "Ошибка лицензии"
+                    _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                     if not argument_0 then
                       if argument_3 then
                         if tostring(argument_3) ~= "" then
@@ -5028,8 +5028,8 @@ function _t9:activate()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "������ ��������"
-                  _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                  _t9.status = "Ошибка лицензии"
+                  _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                   if not argument_0 then
                     if argument_3 then
                       if tostring(argument_3) ~= "" then
@@ -5049,8 +5049,8 @@ function _t9:activate()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "������ ��������"
-                  _t9.detail = "���� �������� � ������� ����������. �������� HWID ����� � ������� Borcade."
+                  _t9.status = "Ошибка лицензии"
+                  _t9.detail = "Ключ привязан к другому устройству. Сбросьте HWID ключа в админке Borcade."
                   local_value_25 = _t9.detail
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, _t9.detail, false)
@@ -5063,8 +5063,8 @@ function _t9:activate()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "������ ��������"
-                  _t9.detail = "���� �������� � ������� ����������. �������� HWID ����� � ������� Borcade."
+                  _t9.status = "Ошибка лицензии"
+                  _t9.detail = "Ключ привязан к другому устройству. Сбросьте HWID ключа в админке Borcade."
                   local_value_25 = _t9.detail
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, _t9.detail, false)
@@ -5077,8 +5077,8 @@ function _t9:activate()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "������ ��������"
-                  _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+                  _t9.status = "Ошибка лицензии"
+                  _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
                   local_value_25 = _t9.detail
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, _t9.detail, false)
@@ -5091,8 +5091,8 @@ function _t9:activate()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "������ ��������"
-                  _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+                  _t9.status = "Ошибка лицензии"
+                  _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
                   local_value_25 = _t9.detail
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, _t9.detail, false)
@@ -5105,8 +5105,8 @@ function _t9:activate()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "������ ��������"
-                  _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+                  _t9.status = "Ошибка лицензии"
+                  _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
                   local_value_25 = _t9.detail
                   if _t8.onInvalid then
                     pcall(_t8.onInvalid, _t9.detail, false)
@@ -5136,11 +5136,11 @@ function _t9:activate()
                                         _t8.valid = false
                                         local_value_24 = false
                                         local_value_26[0] = true
-                                        _t9.status = "������ ��������"
+                                        _t9.status = "Ошибка лицензии"
                                         local_value_2 = _t9.error
                                         local_value_3 = local_value_1
                                         local_value_4 = argument_1
-                                        local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                        local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                         local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                         if local_value_1 then
                                           if local_value_1.error then
@@ -5172,11 +5172,11 @@ function _t9:activate()
                                       _t8.valid = false
                                       local_value_24 = false
                                       local_value_26[0] = true
-                                      _t9.status = "������ ��������"
+                                      _t9.status = "Ошибка лицензии"
                                       local_value_2 = _t9.error
                                       local_value_3 = local_value_1
                                       local_value_4 = argument_1
-                                      local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                      local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                       local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                       if local_value_1 then
                                         if local_value_1.error then
@@ -5208,11 +5208,11 @@ function _t9:activate()
                                     _t8.valid = false
                                     local_value_24 = false
                                     local_value_26[0] = true
-                                    _t9.status = "������ ��������"
+                                    _t9.status = "Ошибка лицензии"
                                     local_value_2 = _t9.error
                                     local_value_3 = local_value_1
                                     local_value_4 = argument_1
-                                    local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                    local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                     local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                     if local_value_1 then
                                       if local_value_1.error then
@@ -5244,11 +5244,11 @@ function _t9:activate()
                                   _t8.valid = false
                                   local_value_24 = false
                                   local_value_26[0] = true
-                                  _t9.status = "������ ��������"
+                                  _t9.status = "Ошибка лицензии"
                                   local_value_2 = _t9.error
                                   local_value_3 = local_value_1
                                   local_value_4 = argument_1
-                                  local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                  local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                   local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                   if local_value_1 then
                                     if local_value_1.error then
@@ -5280,11 +5280,11 @@ function _t9:activate()
                                 _t8.valid = false
                                 local_value_24 = false
                                 local_value_26[0] = true
-                                _t9.status = "������ ��������"
+                                _t9.status = "Ошибка лицензии"
                                 local_value_2 = _t9.error
                                 local_value_3 = local_value_1
                                 local_value_4 = argument_1
-                                local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                 local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                 if local_value_1 then
                                   if local_value_1.error then
@@ -5319,8 +5319,8 @@ function _t9:activate()
                           _t8.valid = false
                           local_value_24 = false
                           local_value_26[0] = true
-                          _t9.status = "������ ��������"
-                          _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                          _t9.status = "Ошибка лицензии"
+                          _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                           if not argument_0 then
                             if argument_3 then
                               if tostring(argument_3) ~= "" then
@@ -5339,8 +5339,8 @@ function _t9:activate()
                         _t8.valid = false
                         local_value_24 = false
                         local_value_26[0] = true
-                        _t9.status = "������ ��������"
-                        _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                        _t9.status = "Ошибка лицензии"
+                        _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                         if not argument_0 then
                           if argument_3 then
                             if tostring(argument_3) ~= "" then
@@ -5359,8 +5359,8 @@ function _t9:activate()
                       _t8.valid = false
                       local_value_24 = false
                       local_value_26[0] = true
-                      _t9.status = "������ ��������"
-                      _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                      _t9.status = "Ошибка лицензии"
+                      _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                       if not argument_0 then
                         if argument_3 then
                           if tostring(argument_3) ~= "" then
@@ -5379,8 +5379,8 @@ function _t9:activate()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "������ ��������"
-                    _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                    _t9.status = "Ошибка лицензии"
+                    _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                     if not argument_0 then
                       if argument_3 then
                         if tostring(argument_3) ~= "" then
@@ -5399,8 +5399,8 @@ function _t9:activate()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "������ ��������"
-                  _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                  _t9.status = "Ошибка лицензии"
+                  _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                   if not argument_0 then
                     if argument_3 then
                       if tostring(argument_3) ~= "" then
@@ -5419,8 +5419,8 @@ function _t9:activate()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "������ ��������"
-                _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                _t9.status = "Ошибка лицензии"
+                _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                 if not argument_0 then
                   if argument_3 then
                     if tostring(argument_3) ~= "" then
@@ -5440,8 +5440,8 @@ function _t9:activate()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "������ ��������"
-                _t9.detail = "���� �������� � ������� ����������. �������� HWID ����� � ������� Borcade."
+                _t9.status = "Ошибка лицензии"
+                _t9.detail = "Ключ привязан к другому устройству. Сбросьте HWID ключа в админке Borcade."
                 local_value_25 = _t9.detail
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, _t9.detail, false)
@@ -5454,8 +5454,8 @@ function _t9:activate()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "������ ��������"
-                _t9.detail = "���� �������� � ������� ����������. �������� HWID ����� � ������� Borcade."
+                _t9.status = "Ошибка лицензии"
+                _t9.detail = "Ключ привязан к другому устройству. Сбросьте HWID ключа в админке Borcade."
                 local_value_25 = _t9.detail
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, _t9.detail, false)
@@ -5468,8 +5468,8 @@ function _t9:activate()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "������ ��������"
-                _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+                _t9.status = "Ошибка лицензии"
+                _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
                 local_value_25 = _t9.detail
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, _t9.detail, false)
@@ -5482,8 +5482,8 @@ function _t9:activate()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "������ ��������"
-                _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+                _t9.status = "Ошибка лицензии"
+                _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
                 local_value_25 = _t9.detail
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, _t9.detail, false)
@@ -5496,8 +5496,8 @@ function _t9:activate()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "������ ��������"
-                _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+                _t9.status = "Ошибка лицензии"
+                _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
                 local_value_25 = _t9.detail
                 if _t8.onInvalid then
                   pcall(_t8.onInvalid, _t9.detail, false)
@@ -5527,11 +5527,11 @@ function _t9:activate()
                                       _t8.valid = false
                                       local_value_24 = false
                                       local_value_26[0] = true
-                                      _t9.status = "������ ��������"
+                                      _t9.status = "Ошибка лицензии"
                                       local_value_2 = _t9.error
                                       local_value_3 = local_value_1
                                       local_value_4 = argument_1
-                                      local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                      local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                       local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                       if local_value_1 then
                                         if local_value_1.error then
@@ -5563,11 +5563,11 @@ function _t9:activate()
                                     _t8.valid = false
                                     local_value_24 = false
                                     local_value_26[0] = true
-                                    _t9.status = "������ ��������"
+                                    _t9.status = "Ошибка лицензии"
                                     local_value_2 = _t9.error
                                     local_value_3 = local_value_1
                                     local_value_4 = argument_1
-                                    local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                    local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                     local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                     if local_value_1 then
                                       if local_value_1.error then
@@ -5599,11 +5599,11 @@ function _t9:activate()
                                   _t8.valid = false
                                   local_value_24 = false
                                   local_value_26[0] = true
-                                  _t9.status = "������ ��������"
+                                  _t9.status = "Ошибка лицензии"
                                   local_value_2 = _t9.error
                                   local_value_3 = local_value_1
                                   local_value_4 = argument_1
-                                  local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                  local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                   local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                   if local_value_1 then
                                     if local_value_1.error then
@@ -5635,11 +5635,11 @@ function _t9:activate()
                                 _t8.valid = false
                                 local_value_24 = false
                                 local_value_26[0] = true
-                                _t9.status = "������ ��������"
+                                _t9.status = "Ошибка лицензии"
                                 local_value_2 = _t9.error
                                 local_value_3 = local_value_1
                                 local_value_4 = argument_1
-                                local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                 local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                 if local_value_1 then
                                   if local_value_1.error then
@@ -5671,11 +5671,11 @@ function _t9:activate()
                               _t8.valid = false
                               local_value_24 = false
                               local_value_26[0] = true
-                              _t9.status = "������ ��������"
+                              _t9.status = "Ошибка лицензии"
                               local_value_2 = _t9.error
                               local_value_3 = local_value_1
                               local_value_4 = argument_1
-                              local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                              local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                               local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                               if local_value_1 then
                                 if local_value_1.error then
@@ -5710,8 +5710,8 @@ function _t9:activate()
                         _t8.valid = false
                         local_value_24 = false
                         local_value_26[0] = true
-                        _t9.status = "������ ��������"
-                        _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                        _t9.status = "Ошибка лицензии"
+                        _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                         if not argument_0 then
                           if argument_3 then
                             if tostring(argument_3) ~= "" then
@@ -5730,8 +5730,8 @@ function _t9:activate()
                       _t8.valid = false
                       local_value_24 = false
                       local_value_26[0] = true
-                      _t9.status = "������ ��������"
-                      _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                      _t9.status = "Ошибка лицензии"
+                      _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                       if not argument_0 then
                         if argument_3 then
                           if tostring(argument_3) ~= "" then
@@ -5750,8 +5750,8 @@ function _t9:activate()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "������ ��������"
-                    _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                    _t9.status = "Ошибка лицензии"
+                    _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                     if not argument_0 then
                       if argument_3 then
                         if tostring(argument_3) ~= "" then
@@ -5770,8 +5770,8 @@ function _t9:activate()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "������ ��������"
-                  _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                  _t9.status = "Ошибка лицензии"
+                  _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                   if not argument_0 then
                     if argument_3 then
                       if tostring(argument_3) ~= "" then
@@ -5790,8 +5790,8 @@ function _t9:activate()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "������ ��������"
-                _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                _t9.status = "Ошибка лицензии"
+                _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                 if not argument_0 then
                   if argument_3 then
                     if tostring(argument_3) ~= "" then
@@ -5810,8 +5810,8 @@ function _t9:activate()
               _t8.valid = false
               local_value_24 = false
               local_value_26[0] = true
-              _t9.status = "������ ��������"
-              _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+              _t9.status = "Ошибка лицензии"
+              _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
               if not argument_0 then
                 if argument_3 then
                   if tostring(argument_3) ~= "" then
@@ -5831,8 +5831,8 @@ function _t9:activate()
               _t8.valid = false
               local_value_24 = false
               local_value_26[0] = true
-              _t9.status = "������ ��������"
-              _t9.detail = "���� �������� � ������� ����������. �������� HWID ����� � ������� Borcade."
+              _t9.status = "Ошибка лицензии"
+              _t9.detail = "Ключ привязан к другому устройству. Сбросьте HWID ключа в админке Borcade."
               local_value_25 = _t9.detail
               if _t8.onInvalid then
                 pcall(_t8.onInvalid, _t9.detail, false)
@@ -5845,8 +5845,8 @@ function _t9:activate()
               _t8.valid = false
               local_value_24 = false
               local_value_26[0] = true
-              _t9.status = "������ ��������"
-              _t9.detail = "���� �������� � ������� ����������. �������� HWID ����� � ������� Borcade."
+              _t9.status = "Ошибка лицензии"
+              _t9.detail = "Ключ привязан к другому устройству. Сбросьте HWID ключа в админке Borcade."
               local_value_25 = _t9.detail
               if _t8.onInvalid then
                 pcall(_t8.onInvalid, _t9.detail, false)
@@ -5859,8 +5859,8 @@ function _t9:activate()
               _t8.valid = false
               local_value_24 = false
               local_value_26[0] = true
-              _t9.status = "������ ��������"
-              _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+              _t9.status = "Ошибка лицензии"
+              _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
               local_value_25 = _t9.detail
               if _t8.onInvalid then
                 pcall(_t8.onInvalid, _t9.detail, false)
@@ -5873,8 +5873,8 @@ function _t9:activate()
               _t8.valid = false
               local_value_24 = false
               local_value_26[0] = true
-              _t9.status = "������ ��������"
-              _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+              _t9.status = "Ошибка лицензии"
+              _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
               local_value_25 = _t9.detail
               if _t8.onInvalid then
                 pcall(_t8.onInvalid, _t9.detail, false)
@@ -5887,8 +5887,8 @@ function _t9:activate()
               _t8.valid = false
               local_value_24 = false
               local_value_26[0] = true
-              _t9.status = "������ ��������"
-              _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+              _t9.status = "Ошибка лицензии"
+              _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
               local_value_25 = _t9.detail
               if _t8.onInvalid then
                 pcall(_t8.onInvalid, _t9.detail, false)
@@ -5918,11 +5918,11 @@ function _t9:activate()
                                     _t8.valid = false
                                     local_value_24 = false
                                     local_value_26[0] = true
-                                    _t9.status = "������ ��������"
+                                    _t9.status = "Ошибка лицензии"
                                     local_value_2 = _t9.error
                                     local_value_3 = local_value_1
                                     local_value_4 = argument_1
-                                    local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                    local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                     local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                     if local_value_1 then
                                       if local_value_1.error then
@@ -5954,11 +5954,11 @@ function _t9:activate()
                                   _t8.valid = false
                                   local_value_24 = false
                                   local_value_26[0] = true
-                                  _t9.status = "������ ��������"
+                                  _t9.status = "Ошибка лицензии"
                                   local_value_2 = _t9.error
                                   local_value_3 = local_value_1
                                   local_value_4 = argument_1
-                                  local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                  local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                   local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                   if local_value_1 then
                                     if local_value_1.error then
@@ -5990,11 +5990,11 @@ function _t9:activate()
                                 _t8.valid = false
                                 local_value_24 = false
                                 local_value_26[0] = true
-                                _t9.status = "������ ��������"
+                                _t9.status = "Ошибка лицензии"
                                 local_value_2 = _t9.error
                                 local_value_3 = local_value_1
                                 local_value_4 = argument_1
-                                local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                 local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                 if local_value_1 then
                                   if local_value_1.error then
@@ -6026,11 +6026,11 @@ function _t9:activate()
                               _t8.valid = false
                               local_value_24 = false
                               local_value_26[0] = true
-                              _t9.status = "������ ��������"
+                              _t9.status = "Ошибка лицензии"
                               local_value_2 = _t9.error
                               local_value_3 = local_value_1
                               local_value_4 = argument_1
-                              local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                              local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                               local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                               if local_value_1 then
                                 if local_value_1.error then
@@ -6062,11 +6062,11 @@ function _t9:activate()
                             _t8.valid = false
                             local_value_24 = false
                             local_value_26[0] = true
-                            _t9.status = "������ ��������"
+                            _t9.status = "Ошибка лицензии"
                             local_value_2 = _t9.error
                             local_value_3 = local_value_1
                             local_value_4 = argument_1
-                            local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                            local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                             local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                             if local_value_1 then
                               if local_value_1.error then
@@ -6101,8 +6101,8 @@ function _t9:activate()
                       _t8.valid = false
                       local_value_24 = false
                       local_value_26[0] = true
-                      _t9.status = "������ ��������"
-                      _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                      _t9.status = "Ошибка лицензии"
+                      _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                       if not argument_0 then
                         if argument_3 then
                           if tostring(argument_3) ~= "" then
@@ -6121,8 +6121,8 @@ function _t9:activate()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "������ ��������"
-                    _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                    _t9.status = "Ошибка лицензии"
+                    _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                     if not argument_0 then
                       if argument_3 then
                         if tostring(argument_3) ~= "" then
@@ -6141,8 +6141,8 @@ function _t9:activate()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "������ ��������"
-                  _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                  _t9.status = "Ошибка лицензии"
+                  _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                   if not argument_0 then
                     if argument_3 then
                       if tostring(argument_3) ~= "" then
@@ -6161,8 +6161,8 @@ function _t9:activate()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "������ ��������"
-                _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                _t9.status = "Ошибка лицензии"
+                _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                 if not argument_0 then
                   if argument_3 then
                     if tostring(argument_3) ~= "" then
@@ -6181,8 +6181,8 @@ function _t9:activate()
               _t8.valid = false
               local_value_24 = false
               local_value_26[0] = true
-              _t9.status = "������ ��������"
-              _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+              _t9.status = "Ошибка лицензии"
+              _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
               if not argument_0 then
                 if argument_3 then
                   if tostring(argument_3) ~= "" then
@@ -6201,8 +6201,8 @@ function _t9:activate()
             _t8.valid = false
             local_value_24 = false
             local_value_26[0] = true
-            _t9.status = "������ ��������"
-            _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+            _t9.status = "Ошибка лицензии"
+            _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
             if not argument_0 then
               if argument_3 then
                 if tostring(argument_3) ~= "" then
@@ -6222,8 +6222,8 @@ function _t9:activate()
             _t8.valid = false
             local_value_24 = false
             local_value_26[0] = true
-            _t9.status = "������ ��������"
-            _t9.detail = "���� �������� � ������� ����������. �������� HWID ����� � ������� Borcade."
+            _t9.status = "Ошибка лицензии"
+            _t9.detail = "Ключ привязан к другому устройству. Сбросьте HWID ключа в админке Borcade."
             local_value_25 = _t9.detail
             if _t8.onInvalid then
               pcall(_t8.onInvalid, _t9.detail, false)
@@ -6236,8 +6236,8 @@ function _t9:activate()
             _t8.valid = false
             local_value_24 = false
             local_value_26[0] = true
-            _t9.status = "������ ��������"
-            _t9.detail = "���� �������� � ������� ����������. �������� HWID ����� � ������� Borcade."
+            _t9.status = "Ошибка лицензии"
+            _t9.detail = "Ключ привязан к другому устройству. Сбросьте HWID ключа в админке Borcade."
             local_value_25 = _t9.detail
             if _t8.onInvalid then
               pcall(_t8.onInvalid, _t9.detail, false)
@@ -6250,8 +6250,8 @@ function _t9:activate()
             _t8.valid = false
             local_value_24 = false
             local_value_26[0] = true
-            _t9.status = "������ ��������"
-            _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+            _t9.status = "Ошибка лицензии"
+            _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
             local_value_25 = _t9.detail
             if _t8.onInvalid then
               pcall(_t8.onInvalid, _t9.detail, false)
@@ -6264,8 +6264,8 @@ function _t9:activate()
             _t8.valid = false
             local_value_24 = false
             local_value_26[0] = true
-            _t9.status = "������ ��������"
-            _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+            _t9.status = "Ошибка лицензии"
+            _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
             local_value_25 = _t9.detail
             if _t8.onInvalid then
               pcall(_t8.onInvalid, _t9.detail, false)
@@ -6278,8 +6278,8 @@ function _t9:activate()
             _t8.valid = false
             local_value_24 = false
             local_value_26[0] = true
-            _t9.status = "������ ��������"
-            _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+            _t9.status = "Ошибка лицензии"
+            _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
             local_value_25 = _t9.detail
             if _t8.onInvalid then
               pcall(_t8.onInvalid, _t9.detail, false)
@@ -6309,11 +6309,11 @@ function _t9:activate()
                                   _t8.valid = false
                                   local_value_24 = false
                                   local_value_26[0] = true
-                                  _t9.status = "������ ��������"
+                                  _t9.status = "Ошибка лицензии"
                                   local_value_2 = _t9.error
                                   local_value_3 = local_value_1
                                   local_value_4 = argument_1
-                                  local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                  local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                   local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                   if local_value_1 then
                                     if local_value_1.error then
@@ -6345,11 +6345,11 @@ function _t9:activate()
                                 _t8.valid = false
                                 local_value_24 = false
                                 local_value_26[0] = true
-                                _t9.status = "������ ��������"
+                                _t9.status = "Ошибка лицензии"
                                 local_value_2 = _t9.error
                                 local_value_3 = local_value_1
                                 local_value_4 = argument_1
-                                local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                 local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                 if local_value_1 then
                                   if local_value_1.error then
@@ -6381,11 +6381,11 @@ function _t9:activate()
                               _t8.valid = false
                               local_value_24 = false
                               local_value_26[0] = true
-                              _t9.status = "������ ��������"
+                              _t9.status = "Ошибка лицензии"
                               local_value_2 = _t9.error
                               local_value_3 = local_value_1
                               local_value_4 = argument_1
-                              local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                              local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                               local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                               if local_value_1 then
                                 if local_value_1.error then
@@ -6417,11 +6417,11 @@ function _t9:activate()
                             _t8.valid = false
                             local_value_24 = false
                             local_value_26[0] = true
-                            _t9.status = "������ ��������"
+                            _t9.status = "Ошибка лицензии"
                             local_value_2 = _t9.error
                             local_value_3 = local_value_1
                             local_value_4 = argument_1
-                            local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                            local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                             local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                             if local_value_1 then
                               if local_value_1.error then
@@ -6453,11 +6453,11 @@ function _t9:activate()
                           _t8.valid = false
                           local_value_24 = false
                           local_value_26[0] = true
-                          _t9.status = "������ ��������"
+                          _t9.status = "Ошибка лицензии"
                           local_value_2 = _t9.error
                           local_value_3 = local_value_1
                           local_value_4 = argument_1
-                          local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                          local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                           local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                           if local_value_1 then
                             if local_value_1.error then
@@ -6492,8 +6492,8 @@ function _t9:activate()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "������ ��������"
-                    _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                    _t9.status = "Ошибка лицензии"
+                    _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                     if not argument_0 then
                       if argument_3 then
                         if tostring(argument_3) ~= "" then
@@ -6512,8 +6512,8 @@ function _t9:activate()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "������ ��������"
-                  _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                  _t9.status = "Ошибка лицензии"
+                  _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                   if not argument_0 then
                     if argument_3 then
                       if tostring(argument_3) ~= "" then
@@ -6532,8 +6532,8 @@ function _t9:activate()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "������ ��������"
-                _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                _t9.status = "Ошибка лицензии"
+                _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                 if not argument_0 then
                   if argument_3 then
                     if tostring(argument_3) ~= "" then
@@ -6552,8 +6552,8 @@ function _t9:activate()
               _t8.valid = false
               local_value_24 = false
               local_value_26[0] = true
-              _t9.status = "������ ��������"
-              _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+              _t9.status = "Ошибка лицензии"
+              _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
               if not argument_0 then
                 if argument_3 then
                   if tostring(argument_3) ~= "" then
@@ -6572,8 +6572,8 @@ function _t9:activate()
             _t8.valid = false
             local_value_24 = false
             local_value_26[0] = true
-            _t9.status = "������ ��������"
-            _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+            _t9.status = "Ошибка лицензии"
+            _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
             if not argument_0 then
               if argument_3 then
                 if tostring(argument_3) ~= "" then
@@ -6592,8 +6592,8 @@ function _t9:activate()
           _t8.valid = false
           local_value_24 = false
           local_value_26[0] = true
-          _t9.status = "������ ��������"
-          _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+          _t9.status = "Ошибка лицензии"
+          _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
           if not argument_0 then
             if argument_3 then
               if tostring(argument_3) ~= "" then
@@ -6613,8 +6613,8 @@ function _t9:activate()
           _t8.valid = false
           local_value_24 = false
           local_value_26[0] = true
-          _t9.status = "������ ��������"
-          _t9.detail = "���� �������� � ������� ����������. �������� HWID ����� � ������� Borcade."
+          _t9.status = "Ошибка лицензии"
+          _t9.detail = "Ключ привязан к другому устройству. Сбросьте HWID ключа в админке Borcade."
           local_value_25 = _t9.detail
           if _t8.onInvalid then
             pcall(_t8.onInvalid, _t9.detail, false)
@@ -6627,8 +6627,8 @@ function _t9:activate()
           _t8.valid = false
           local_value_24 = false
           local_value_26[0] = true
-          _t9.status = "������ ��������"
-          _t9.detail = "���� �������� � ������� ����������. �������� HWID ����� � ������� Borcade."
+          _t9.status = "Ошибка лицензии"
+          _t9.detail = "Ключ привязан к другому устройству. Сбросьте HWID ключа в админке Borcade."
           local_value_25 = _t9.detail
           if _t8.onInvalid then
             pcall(_t8.onInvalid, _t9.detail, false)
@@ -6641,8 +6641,8 @@ function _t9:activate()
           _t8.valid = false
           local_value_24 = false
           local_value_26[0] = true
-          _t9.status = "������ ��������"
-          _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+          _t9.status = "Ошибка лицензии"
+          _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
           local_value_25 = _t9.detail
           if _t8.onInvalid then
             pcall(_t8.onInvalid, _t9.detail, false)
@@ -6655,8 +6655,8 @@ function _t9:activate()
           _t8.valid = false
           local_value_24 = false
           local_value_26[0] = true
-          _t9.status = "������ ��������"
-          _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+          _t9.status = "Ошибка лицензии"
+          _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
           local_value_25 = _t9.detail
           if _t8.onInvalid then
             pcall(_t8.onInvalid, _t9.detail, false)
@@ -6669,8 +6669,8 @@ function _t9:activate()
           _t8.valid = false
           local_value_24 = false
           local_value_26[0] = true
-          _t9.status = "������ ��������"
-          _t9.detail = _t9.error(local_value_2, argument_1, "������ �������� �����")
+          _t9.status = "Ошибка лицензии"
+          _t9.detail = _t9.error(local_value_2, argument_1, "Ошибка проверки ключа")
           local_value_25 = _t9.detail
           if _t8.onInvalid then
             pcall(_t8.onInvalid, _t9.detail, false)
@@ -6700,11 +6700,11 @@ function _t9:activate()
                                 _t8.valid = false
                                 local_value_24 = false
                                 local_value_26[0] = true
-                                _t9.status = "������ ��������"
+                                _t9.status = "Ошибка лицензии"
                                 local_value_2 = _t9.error
                                 local_value_3 = local_value_1
                                 local_value_4 = argument_1
-                                local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                                local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                                 local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                                 if local_value_1 then
                                   if local_value_1.error then
@@ -6736,11 +6736,11 @@ function _t9:activate()
                               _t8.valid = false
                               local_value_24 = false
                               local_value_26[0] = true
-                              _t9.status = "������ ��������"
+                              _t9.status = "Ошибка лицензии"
                               local_value_2 = _t9.error
                               local_value_3 = local_value_1
                               local_value_4 = argument_1
-                              local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                              local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                               local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                               if local_value_1 then
                                 if local_value_1.error then
@@ -6772,11 +6772,11 @@ function _t9:activate()
                             _t8.valid = false
                             local_value_24 = false
                             local_value_26[0] = true
-                            _t9.status = "������ ��������"
+                            _t9.status = "Ошибка лицензии"
                             local_value_2 = _t9.error
                             local_value_3 = local_value_1
                             local_value_4 = argument_1
-                            local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                            local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                             local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                             if local_value_1 then
                               if local_value_1.error then
@@ -6808,11 +6808,11 @@ function _t9:activate()
                           _t8.valid = false
                           local_value_24 = false
                           local_value_26[0] = true
-                          _t9.status = "������ ��������"
+                          _t9.status = "Ошибка лицензии"
                           local_value_2 = _t9.error
                           local_value_3 = local_value_1
                           local_value_4 = argument_1
-                          local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                          local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                           local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                           if local_value_1 then
                             if local_value_1.error then
@@ -6844,11 +6844,11 @@ function _t9:activate()
                         _t8.valid = false
                         local_value_24 = false
                         local_value_26[0] = true
-                        _t9.status = "������ ��������"
+                        _t9.status = "Ошибка лицензии"
                         local_value_2 = _t9.error
                         local_value_3 = local_value_1
                         local_value_4 = argument_1
-                        local_value_5 = argument_1 == 0 and "��� ������ �� ������� ��������" or "�� ������� ������������ ����"
+                        local_value_5 = argument_1 == 0 and "Нет ответа от сервера лицензий" or "Не удалось активировать ключ"
                         local_value_6 = local_value_2(local_value_3, local_value_4, local_value_5)
                         if local_value_1 then
                           if local_value_1.error then
@@ -6883,8 +6883,8 @@ function _t9:activate()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "������ ��������"
-                  _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                  _t9.status = "Ошибка лицензии"
+                  _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                   if not argument_0 then
                     if argument_3 then
                       if tostring(argument_3) ~= "" then
@@ -6903,8 +6903,8 @@ function _t9:activate()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "������ ��������"
-                _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+                _t9.status = "Ошибка лицензии"
+                _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
                 if not argument_0 then
                   if argument_3 then
                     if tostring(argument_3) ~= "" then
@@ -6923,8 +6923,8 @@ function _t9:activate()
               _t8.valid = false
               local_value_24 = false
               local_value_26[0] = true
-              _t9.status = "������ ��������"
-              _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+              _t9.status = "Ошибка лицензии"
+              _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
               if not argument_0 then
                 if argument_3 then
                   if tostring(argument_3) ~= "" then
@@ -6943,8 +6943,8 @@ function _t9:activate()
             _t8.valid = false
             local_value_24 = false
             local_value_26[0] = true
-            _t9.status = "������ ��������"
-            _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+            _t9.status = "Ошибка лицензии"
+            _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
             if not argument_0 then
               if argument_3 then
                 if tostring(argument_3) ~= "" then
@@ -6963,8 +6963,8 @@ function _t9:activate()
           _t8.valid = false
           local_value_24 = false
           local_value_26[0] = true
-          _t9.status = "������ ��������"
-          _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+          _t9.status = "Ошибка лицензии"
+          _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
           if not argument_0 then
             if argument_3 then
               if tostring(argument_3) ~= "" then
@@ -6983,8 +6983,8 @@ function _t9:activate()
         _t8.valid = false
         local_value_24 = false
         local_value_26[0] = true
-        _t9.status = "������ ��������"
-        _t9.detail = _t9.error(local_value_2, argument_1, "�� ������� ��������� ����")
+        _t9.status = "Ошибка лицензии"
+        _t9.detail = _t9.error(local_value_2, argument_1, "Не удалось проверить ключ")
         if not argument_0 then
           if argument_3 then
             if tostring(argument_3) ~= "" then
@@ -7000,12 +7000,12 @@ function _t9:activate()
       return
     end
     _t9.checking = false
-    _t9.status = "������ ����������"
-    _t9.detail = "�� ������� ������� HWID"
+    _t9.status = "Ошибка устройства"
+    _t9.detail = "Не удалось создать HWID"
     return
   end
   _t9.pendingKey = local_value_0
-  _t9.status = "���������� HWID..."
+  _t9.status = "Подготовка HWID..."
   _t9.detail = ""
   if not _t9.hwBusy then
     _t9.hwReady = false
@@ -7035,8 +7035,8 @@ function _t8.start()
   local_value_24 = false
   local_value_26[0] = true
   if local_value_0 == "" then
-    _t9.status = "������� ������������ ����"
-    _t9.detail = "���� ����� �������� � ����� ���������� ����� �������� ��������."
+    _t9.status = "Введите лицензионный ключ"
+    _t9.detail = "Ключ будет привязан к этому устройству после проверки сервером."
   else
     local local_value_1 = math.min(#local_value_0, 63)
     local_value_5.copy(local_value_27, local_value_0, local_value_1)
@@ -7469,8 +7469,8 @@ function _t9:telemetryHeartbeat()
                           local_value_24 = false
                           local_value_26[0] = true
                           _t9.valid = false
-                          _t9.status = "�������� ���������"
-                          _t9.detail = "������ �������� ��������"
+                          _t9.status = "Лицензия отключена"
+                          _t9.detail = "Доступ отключён сервером"
                           if _t8.stop then
                             pcall(_t8.stop)
                           end
@@ -7547,8 +7547,8 @@ function _t9:telemetryHeartbeat()
                         _t8.valid = false
                         local_value_24 = false
                         local_value_26[0] = true
-                        _t9.status = "�������� ���������"
-                        _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                        _t9.status = "Лицензия отключена"
+                        _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                         local_value_25 = _t9.detail
                         if _t8.stop then
                           pcall(_t8.stop)
@@ -7558,8 +7558,8 @@ function _t9:telemetryHeartbeat()
                         _t8.valid = false
                         local_value_24 = false
                         local_value_26[0] = true
-                        _t9.status = "�������� ���������"
-                        _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                        _t9.status = "Лицензия отключена"
+                        _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                         local_value_25 = _t9.detail
                         if _t8.stop then
                           pcall(_t8.stop)
@@ -7569,8 +7569,8 @@ function _t9:telemetryHeartbeat()
                         _t8.valid = false
                         local_value_24 = false
                         local_value_26[0] = true
-                        _t9.status = "�������� ���������"
-                        _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                        _t9.status = "Лицензия отключена"
+                        _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                         local_value_25 = _t9.detail
                         if _t8.stop then
                           pcall(_t8.stop)
@@ -7583,8 +7583,8 @@ function _t9:telemetryHeartbeat()
                       _t8.valid = false
                       local_value_24 = false
                       local_value_26[0] = true
-                      _t9.status = "�������� ���������"
-                      _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                      _t9.status = "Лицензия отключена"
+                      _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                       local_value_25 = _t9.detail
                       if _t8.stop then
                         pcall(_t8.stop)
@@ -7594,8 +7594,8 @@ function _t9:telemetryHeartbeat()
                       _t8.valid = false
                       local_value_24 = false
                       local_value_26[0] = true
-                      _t9.status = "�������� ���������"
-                      _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                      _t9.status = "Лицензия отключена"
+                      _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                       local_value_25 = _t9.detail
                       if _t8.stop then
                         pcall(_t8.stop)
@@ -7605,8 +7605,8 @@ function _t9:telemetryHeartbeat()
                       _t8.valid = false
                       local_value_24 = false
                       local_value_26[0] = true
-                      _t9.status = "�������� ���������"
-                      _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                      _t9.status = "Лицензия отключена"
+                      _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                       local_value_25 = _t9.detail
                       if _t8.stop then
                         pcall(_t8.stop)
@@ -7619,8 +7619,8 @@ function _t9:telemetryHeartbeat()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "�������� ���������"
-                    _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                    _t9.status = "Лицензия отключена"
+                    _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                     local_value_25 = _t9.detail
                     if _t8.stop then
                       pcall(_t8.stop)
@@ -7630,8 +7630,8 @@ function _t9:telemetryHeartbeat()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "�������� ���������"
-                    _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                    _t9.status = "Лицензия отключена"
+                    _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                     local_value_25 = _t9.detail
                     if _t8.stop then
                       pcall(_t8.stop)
@@ -7641,8 +7641,8 @@ function _t9:telemetryHeartbeat()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "�������� ���������"
-                    _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                    _t9.status = "Лицензия отключена"
+                    _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                     local_value_25 = _t9.detail
                     if _t8.stop then
                       pcall(_t8.stop)
@@ -7655,8 +7655,8 @@ function _t9:telemetryHeartbeat()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "�������� ���������"
-                  _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                  _t9.status = "Лицензия отключена"
+                  _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                   local_value_25 = _t9.detail
                   if _t8.stop then
                     pcall(_t8.stop)
@@ -7666,8 +7666,8 @@ function _t9:telemetryHeartbeat()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "�������� ���������"
-                  _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                  _t9.status = "Лицензия отключена"
+                  _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                   local_value_25 = _t9.detail
                   if _t8.stop then
                     pcall(_t8.stop)
@@ -7677,8 +7677,8 @@ function _t9:telemetryHeartbeat()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "�������� ���������"
-                  _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                  _t9.status = "Лицензия отключена"
+                  _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                   local_value_25 = _t9.detail
                   if _t8.stop then
                     pcall(_t8.stop)
@@ -7691,8 +7691,8 @@ function _t9:telemetryHeartbeat()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "�������� ���������"
-                _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                _t9.status = "Лицензия отключена"
+                _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                 local_value_25 = _t9.detail
                 if _t8.stop then
                   pcall(_t8.stop)
@@ -7702,8 +7702,8 @@ function _t9:telemetryHeartbeat()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "�������� ���������"
-                _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                _t9.status = "Лицензия отключена"
+                _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                 local_value_25 = _t9.detail
                 if _t8.stop then
                   pcall(_t8.stop)
@@ -7713,8 +7713,8 @@ function _t9:telemetryHeartbeat()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "�������� ���������"
-                _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                _t9.status = "Лицензия отключена"
+                _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                 local_value_25 = _t9.detail
                 if _t8.stop then
                   pcall(_t8.stop)
@@ -7779,8 +7779,8 @@ function _t9:telemetryHeartbeat()
                       local_value_24 = false
                       local_value_26[0] = true
                       _t9.valid = false
-                      _t9.status = "�������� ���������"
-                      _t9.detail = "������ �������� ��������"
+                      _t9.status = "Лицензия отключена"
+                      _t9.detail = "Доступ отключён сервером"
                       if _t8.stop then
                         pcall(_t8.stop)
                       end
@@ -7857,8 +7857,8 @@ function _t9:telemetryHeartbeat()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "�������� ���������"
-                    _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                    _t9.status = "Лицензия отключена"
+                    _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                     local_value_25 = _t9.detail
                     if _t8.stop then
                       pcall(_t8.stop)
@@ -7868,8 +7868,8 @@ function _t9:telemetryHeartbeat()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "�������� ���������"
-                    _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                    _t9.status = "Лицензия отключена"
+                    _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                     local_value_25 = _t9.detail
                     if _t8.stop then
                       pcall(_t8.stop)
@@ -7879,8 +7879,8 @@ function _t9:telemetryHeartbeat()
                     _t8.valid = false
                     local_value_24 = false
                     local_value_26[0] = true
-                    _t9.status = "�������� ���������"
-                    _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                    _t9.status = "Лицензия отключена"
+                    _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                     local_value_25 = _t9.detail
                     if _t8.stop then
                       pcall(_t8.stop)
@@ -7893,8 +7893,8 @@ function _t9:telemetryHeartbeat()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "�������� ���������"
-                  _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                  _t9.status = "Лицензия отключена"
+                  _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                   local_value_25 = _t9.detail
                   if _t8.stop then
                     pcall(_t8.stop)
@@ -7904,8 +7904,8 @@ function _t9:telemetryHeartbeat()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "�������� ���������"
-                  _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                  _t9.status = "Лицензия отключена"
+                  _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                   local_value_25 = _t9.detail
                   if _t8.stop then
                     pcall(_t8.stop)
@@ -7915,8 +7915,8 @@ function _t9:telemetryHeartbeat()
                   _t8.valid = false
                   local_value_24 = false
                   local_value_26[0] = true
-                  _t9.status = "�������� ���������"
-                  _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                  _t9.status = "Лицензия отключена"
+                  _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                   local_value_25 = _t9.detail
                   if _t8.stop then
                     pcall(_t8.stop)
@@ -7929,8 +7929,8 @@ function _t9:telemetryHeartbeat()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "�������� ���������"
-                _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                _t9.status = "Лицензия отключена"
+                _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                 local_value_25 = _t9.detail
                 if _t8.stop then
                   pcall(_t8.stop)
@@ -7940,8 +7940,8 @@ function _t9:telemetryHeartbeat()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "�������� ���������"
-                _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                _t9.status = "Лицензия отключена"
+                _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                 local_value_25 = _t9.detail
                 if _t8.stop then
                   pcall(_t8.stop)
@@ -7951,8 +7951,8 @@ function _t9:telemetryHeartbeat()
                 _t8.valid = false
                 local_value_24 = false
                 local_value_26[0] = true
-                _t9.status = "�������� ���������"
-                _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+                _t9.status = "Лицензия отключена"
+                _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
                 local_value_25 = _t9.detail
                 if _t8.stop then
                   pcall(_t8.stop)
@@ -7965,8 +7965,8 @@ function _t9:telemetryHeartbeat()
               _t8.valid = false
               local_value_24 = false
               local_value_26[0] = true
-              _t9.status = "�������� ���������"
-              _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+              _t9.status = "Лицензия отключена"
+              _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
               local_value_25 = _t9.detail
               if _t8.stop then
                 pcall(_t8.stop)
@@ -7976,8 +7976,8 @@ function _t9:telemetryHeartbeat()
               _t8.valid = false
               local_value_24 = false
               local_value_26[0] = true
-              _t9.status = "�������� ���������"
-              _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+              _t9.status = "Лицензия отключена"
+              _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
               local_value_25 = _t9.detail
               if _t8.stop then
                 pcall(_t8.stop)
@@ -7987,8 +7987,8 @@ function _t9:telemetryHeartbeat()
               _t8.valid = false
               local_value_24 = false
               local_value_26[0] = true
-              _t9.status = "�������� ���������"
-              _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+              _t9.status = "Лицензия отключена"
+              _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
               local_value_25 = _t9.detail
               if _t8.stop then
                 pcall(_t8.stop)
@@ -8001,8 +8001,8 @@ function _t9:telemetryHeartbeat()
             _t8.valid = false
             local_value_24 = false
             local_value_26[0] = true
-            _t9.status = "�������� ���������"
-            _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+            _t9.status = "Лицензия отключена"
+            _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
             local_value_25 = _t9.detail
             if _t8.stop then
               pcall(_t8.stop)
@@ -8012,8 +8012,8 @@ function _t9:telemetryHeartbeat()
             _t8.valid = false
             local_value_24 = false
             local_value_26[0] = true
-            _t9.status = "�������� ���������"
-            _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+            _t9.status = "Лицензия отключена"
+            _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
             local_value_25 = _t9.detail
             if _t8.stop then
               pcall(_t8.stop)
@@ -8023,8 +8023,8 @@ function _t9:telemetryHeartbeat()
             _t8.valid = false
             local_value_24 = false
             local_value_26[0] = true
-            _t9.status = "�������� ���������"
-            _t9.detail = _t9.error(local_value_1, argument_1, "�������� ���������������")
+            _t9.status = "Лицензия отключена"
+            _t9.detail = _t9.error(local_value_1, argument_1, "Лицензия недействительна")
             local_value_25 = _t9.detail
             if _t8.stop then
               pcall(_t8.stop)
@@ -8196,7 +8196,7 @@ function _t9:dlgBegin(argument_0, argument_1, argument_2, argument_3)
   local local_value_9 = false
   if argument_2 then
     local_value_1.SetCursorScreenPos(local_value_1.ImVec2(local_value_5.x + local_value_6.x - 50, local_value_7.y))
-    local_value_9 = _G.BORCADE_UIK.squareButton(self .. "_x", "close", 30, false, "�������", "danger")
+    local_value_9 = _G.BORCADE_UIK.squareButton(self .. "_x", "close", 30, false, "Закрыть", "danger")
     local_value_1.SetCursorScreenPos(local_value_8)
   end
   local_value_1.Separator()
@@ -8213,19 +8213,19 @@ local_table_3.onFrame(local_value_1, function()
   return false
 end, function()
   local local_value_0 = _G.BORCADE_UIK
-  if _t9.dlgBegin("##borcade_license", "��������� �����", 440, true, 2) then
+  if _t9.dlgBegin("##borcade_license", "Активация ключа", 440, true, 2) then
     local_value_26[0] = false
   end
   local local_value_2 = local_value_1.GetContentRegionAvail().x
   local_value_1.PushTextWrapPos(0)
-  local_value_1.TextUnformatted(_t9.ui("��� ������� ����� �������� ����."))
+  local_value_1.TextUnformatted(_t9.ui("Для запуска нужен активный ключ."))
   local_value_1.Spacing()
   local_value_1.PushStyleVarVec2(local_value_1.StyleVar.FramePadding, local_value_1.ImVec2(10, 9))
   local local_value_3 = local_value_1.GetTextLineHeight() + 18
   local_value_1.SetNextItemWidth(local_value_2 - local_value_3 - 8)
   local_value_1.InputText("##borcade_key", local_value_27, 64)
   local_value_1.SameLine(0, 8)
-  if local_value_0.squareButton("lic_paste", "folder", local_value_3, false, "�������� �� ������") then
+  if local_value_0.squareButton("lic_paste", "folder", local_value_3, false, "Вставить из буфера") then
     pcall(function()
       local local_value_0 = tostring(getClipboardText() or ""):gsub("%s+", ""):sub(1, 63)
       if local_value_0 ~= "" then
@@ -8236,11 +8236,11 @@ end, function()
   end
   local_value_1.PopStyleVar(1)
   local_value_1.Spacing()
-  if local_value_0.button("lic_activate", "shield", _t9.checking and "��������..." or "������������", local_value_2, 40, "success", _t9.checking) then
+  if local_value_0.button("lic_activate", "shield", _t9.checking and "Проверяю..." or "Активировать", local_value_2, 40, "success", _t9.checking) then
     _t9.activate(local_value_5.string(local_value_27))
   end
   local_value_1.Spacing()
-  if local_value_0.button("lic_buy", "coin", "������ ����", local_value_2, 36, "accent") then
+  if local_value_0.button("lic_buy", "coin", "Купить ключ", local_value_2, 36, "accent") then
     helper_3("https://t.me/borcadescripts")
   end
   local_value_1.Spacing()
@@ -8250,9 +8250,9 @@ end, function()
   end
   local_value_1.Separator()
   local local_value_4 = _t9.hw()
-  local_value_1.TextColored(_t7.vec("muted"), _t9.ui("ID ���������: ") .. (local_value_4 ~= "" and local_value_4 or _t9.ui("��������...")))
-  local_value_1.TextColored(_t7.vec("muted"), _t9.ui("���� ����������� ������ ����� �������� ���������."))
-  local_value_1.TextColored(_t7.vec("muted"), _t9.ui("�������� ����� ��� �� ������ Borcade. ���� ���������� ��������."))
+  local_value_1.TextColored(_t7.vec("muted"), _t9.ui("ID установки: ") .. (local_value_4 ~= "" and local_value_4 or _t9.ui("создаётся...")))
+  local_value_1.TextColored(_t7.vec("muted"), _t9.ui("Ключ сохраняется только после успешной активации."))
+  local_value_1.TextColored(_t7.vec("muted"), _t9.ui("Проверка ключа идёт на сервер Borcade. Сбор телеметрии выключен."))
   local_value_1.PopTextWrapPos()
   _t9.dlgEnd()
 end)
@@ -8287,7 +8287,7 @@ end, function()
     local_value_1.PopStyleColor()
     local_value_1.Spacing()
     local_value_1.Dummy(local_value_1.ImVec2(0, 4))
-    if local_value_1.Button(_t9.ui("�������"), local_value_1.ImVec2(-1, 42)) then
+    if local_value_1.Button(_t9.ui("ЗАКРЫТЬ"), local_value_1.ImVec2(-1, 42)) then
       _t9.notice.visible = false
     end
   end
@@ -9134,10 +9134,10 @@ end
 function toggleJump()
   local_value_11 = not local_value_11
   if local_value_11 then
-    BorcadeChatCompat("[Borcade Scripts]: ���������� �������!", -1)
+    BorcadeChatCompat("[Borcade Scripts]: Автопрыжок включён!", -1)
     local_value_12 = os.clock() + math.random(20, 40)
   else
-    BorcadeChatCompat("[Borcade Scripts]: ���������� ��������!", -1)
+    BorcadeChatCompat("[Borcade Scripts]: Автопрыжок выключен!", -1)
   end
 end
 function autoJumpThread()
@@ -9158,9 +9158,9 @@ end
 function toggleRun()
   local_value_16 = not local_value_16
   if local_value_16 then
-    BorcadeChatCompat("[Borcade Scripts] ��� �������!", 4294967295)
+    BorcadeChatCompat("[Borcade Scripts] Бег включён!", 4294967295)
   else
-    BorcadeChatCompat("[Borcade Scripts] ��� ��������!", 4294967295)
+    BorcadeChatCompat("[Borcade Scripts] Бег выключен!", 4294967295)
   end
 end
 local_value_28 = nil
@@ -9521,7 +9521,7 @@ function _t9.upd:check()
         local_value_0.stage = "offer"
         local_value_0.visible = true
       elseif local_value_0.manual then
-        _t9.upd.log("� ��� ��������� ������: " .. tostring(_t9.version))
+        _t9.upd.log("У вас последняя версия: " .. tostring(_t9.version))
       end
       return
     end
@@ -9531,22 +9531,22 @@ function _t9.upd:check()
         if (tonumber(argument_1) or 0) < 300 then
           if type(argument_2) == "table" then
             if argument_2.ok == true then
-              _t9.upd.log("�������������� ���������� �� ������� ���.")
+              _t9.upd.log("Опубликованных обновлений на сервере нет.")
             else
               local_value_1 = type(argument_2) == "table" and argument_2.error and ": " .. tostring(argument_2.error) or ""
-              _t9.upd.log("{FF5555}�� ������� ��������� ���������� (��� " .. tostring(argument_1) .. local_value_1 .. ")")
+              _t9.upd.log("{FF5555}Не удалось проверить обновления (код " .. tostring(argument_1) .. local_value_1 .. ")")
             end
           else
             local_value_1 = type(argument_2) == "table" and argument_2.error and ": " .. tostring(argument_2.error) or ""
-            _t9.upd.log("{FF5555}�� ������� ��������� ���������� (��� " .. tostring(argument_1) .. local_value_1 .. ")")
+            _t9.upd.log("{FF5555}Не удалось проверить обновления (код " .. tostring(argument_1) .. local_value_1 .. ")")
           end
         else
           local_value_1 = type(argument_2) == "table" and argument_2.error and ": " .. tostring(argument_2.error) or ""
-          _t9.upd.log("{FF5555}�� ������� ��������� ���������� (��� " .. tostring(argument_1) .. local_value_1 .. ")")
+          _t9.upd.log("{FF5555}Не удалось проверить обновления (код " .. tostring(argument_1) .. local_value_1 .. ")")
         end
       else
         local_value_1 = type(argument_2) == "table" and argument_2.error and ": " .. tostring(argument_2.error) or ""
-        _t9.upd.log("{FF5555}�� ������� ��������� ���������� (��� " .. tostring(argument_1) .. local_value_1 .. ")")
+        _t9.upd.log("{FF5555}Не удалось проверить обновления (код " .. tostring(argument_1) .. local_value_1 .. ")")
       end
     end
   end)
@@ -9691,7 +9691,7 @@ function _t9.upd:download(argument_0)
                   pcall(function()
                     local_value_8:cancel(0)
                   end)
-                  return false, "������ �� �������� (�������)"
+                  return false, "сервер не отвечает (таймаут)"
                 end
                 local_value_14, local_value_15 = pcall(require, "socket.http")
                 local_value_16, local_value_17 = pcall(require, "ltn12")
@@ -9731,15 +9731,15 @@ function _t9.upd:download(argument_0)
                       return local_value_30, unpack(local_value_31, 1, local_value_31.n)
                     end
                     local_value_24 = false
-                    local_value_25 = "�� ������� ������� ��������� ����"
+                    local_value_25 = "не удалось создать временный файл"
                     return local_value_24, local_value_25
                   end
                   local_value_18 = false
-                  local_value_19 = "LuaSocket ����������"
+                  local_value_19 = "LuaSocket недоступен"
                   return local_value_18, local_value_19
                 end
                 local_value_18 = false
-                local_value_19 = "LuaSocket ����������"
+                local_value_19 = "LuaSocket недоступен"
                 return local_value_18, local_value_19
               end
               local_value_14, local_value_15 = pcall(require, "socket.http")
@@ -9780,15 +9780,15 @@ function _t9.upd:download(argument_0)
                     return local_value_30, unpack(local_value_31, 1, local_value_31.n)
                   end
                   local_value_24 = false
-                  local_value_25 = "�� ������� ������� ��������� ����"
+                  local_value_25 = "не удалось создать временный файл"
                   return local_value_24, local_value_25
                 end
                 local_value_18 = false
-                local_value_19 = "LuaSocket ����������"
+                local_value_19 = "LuaSocket недоступен"
                 return local_value_18, local_value_19
               end
               local_value_18 = false
-              local_value_19 = "LuaSocket ����������"
+              local_value_19 = "LuaSocket недоступен"
               return local_value_18, local_value_19
             end
             local_value_14, local_value_15 = pcall(require, "socket.http")
@@ -9829,15 +9829,15 @@ function _t9.upd:download(argument_0)
                   return local_value_30, unpack(local_value_31, 1, local_value_31.n)
                 end
                 local_value_24 = false
-                local_value_25 = "�� ������� ������� ��������� ����"
+                local_value_25 = "не удалось создать временный файл"
                 return local_value_24, local_value_25
               end
               local_value_18 = false
-              local_value_19 = "LuaSocket ����������"
+              local_value_19 = "LuaSocket недоступен"
               return local_value_18, local_value_19
             end
             local_value_18 = false
-            local_value_19 = "LuaSocket ����������"
+            local_value_19 = "LuaSocket недоступен"
             return local_value_18, local_value_19
           end
           local_value_14, local_value_15 = pcall(require, "socket.http")
@@ -9878,15 +9878,15 @@ function _t9.upd:download(argument_0)
                 return local_value_30, unpack(local_value_31, 1, local_value_31.n)
               end
               local_value_24 = false
-              local_value_25 = "�� ������� ������� ��������� ����"
+              local_value_25 = "не удалось создать временный файл"
               return local_value_24, local_value_25
             end
             local_value_18 = false
-            local_value_19 = "LuaSocket ����������"
+            local_value_19 = "LuaSocket недоступен"
             return local_value_18, local_value_19
           end
           local_value_18 = false
-          local_value_19 = "LuaSocket ����������"
+          local_value_19 = "LuaSocket недоступен"
           return local_value_18, local_value_19
         end
         local_value_14, local_value_15 = pcall(require, "socket.http")
@@ -9927,15 +9927,15 @@ function _t9.upd:download(argument_0)
               return local_value_30, unpack(local_value_31, 1, local_value_31.n)
             end
             local_value_24 = false
-            local_value_25 = "�� ������� ������� ��������� ����"
+            local_value_25 = "не удалось создать временный файл"
             return local_value_24, local_value_25
           end
           local_value_18 = false
-          local_value_19 = "LuaSocket ����������"
+          local_value_19 = "LuaSocket недоступен"
           return local_value_18, local_value_19
         end
         local_value_18 = false
-        local_value_19 = "LuaSocket ����������"
+        local_value_19 = "LuaSocket недоступен"
         return local_value_18, local_value_19
       end
       local_value_14, local_value_15 = pcall(require, "socket.http")
@@ -9976,15 +9976,15 @@ function _t9.upd:download(argument_0)
             return local_value_30, unpack(local_value_31, 1, local_value_31.n)
           end
           local_value_24 = false
-          local_value_25 = "�� ������� ������� ��������� ����"
+          local_value_25 = "не удалось создать временный файл"
           return local_value_24, local_value_25
         end
         local_value_18 = false
-        local_value_19 = "LuaSocket ����������"
+        local_value_19 = "LuaSocket недоступен"
         return local_value_18, local_value_19
       end
       local_value_18 = false
-      local_value_19 = "LuaSocket ����������"
+      local_value_19 = "LuaSocket недоступен"
       return local_value_18, local_value_19
     end
     local_value_14, local_value_15 = pcall(require, "socket.http")
@@ -10025,15 +10025,15 @@ function _t9.upd:download(argument_0)
           return local_value_30, unpack(local_value_31, 1, local_value_31.n)
         end
         local_value_24 = false
-        local_value_25 = "�� ������� ������� ��������� ����"
+        local_value_25 = "не удалось создать временный файл"
         return local_value_24, local_value_25
       end
       local_value_18 = false
-      local_value_19 = "LuaSocket ����������"
+      local_value_19 = "LuaSocket недоступен"
       return local_value_18, local_value_19
     end
     local_value_18 = false
-    local_value_19 = "LuaSocket ����������"
+    local_value_19 = "LuaSocket недоступен"
     return local_value_18, local_value_19
   end
   local_value_14, local_value_15 = pcall(require, "socket.http")
@@ -10074,15 +10074,15 @@ function _t9.upd:download(argument_0)
         return local_value_30, unpack(local_value_31, 1, local_value_31.n)
       end
       local_value_24 = false
-      local_value_25 = "�� ������� ������� ��������� ����"
+      local_value_25 = "не удалось создать временный файл"
       return local_value_24, local_value_25
     end
     local_value_18 = false
-    local_value_19 = "LuaSocket ����������"
+    local_value_19 = "LuaSocket недоступен"
     return local_value_18, local_value_19
   end
   local_value_18 = false
-  local_value_19 = "LuaSocket ����������"
+  local_value_19 = "LuaSocket недоступен"
   return local_value_18, local_value_19
 end
 function _t9.upd:verify(argument_0)
@@ -10095,7 +10095,7 @@ function _t9.upd:verify(argument_0)
     if local_value_1 < 2048 then
       local local_value_3 = _t9.json(local_value_2)
       local local_value_4 = type(local_value_3) == "table" and tostring(local_value_3.error or local_value_3.message or "") or ""
-      return false, "������ ������ ������" .. (local_value_4 == "" and "" or ": " .. local_value_4 or "")
+      return false, "сервер вернул ошибку" .. (local_value_4 == "" and "" or ": " .. local_value_4 or "")
     end
     local local_value_5, local_value_6, local_value_7, local_value_8, local_value_9, local_value_10
     if 0 < argument_0.size then
@@ -10105,7 +10105,7 @@ function _t9.upd:verify(argument_0)
           if local_value_9 then
             return true
           end
-          return false, "���� �������� ��� �����������: " .. tostring(local_value_10)
+          return false, "файл повреждён или несовместим: " .. tostring(local_value_10)
         end
         local_value_5 = _t9.upd.hashFile
         local_value_6 = self
@@ -10117,24 +10117,24 @@ function _t9.upd:verify(argument_0)
             if local_value_9 then
               return true
             end
-            return false, "���� �������� ��� �����������: " .. tostring(local_value_10)
+            return false, "файл повреждён или несовместим: " .. tostring(local_value_10)
           end
-          return false, "����������� ����� �� �������"
+          return false, "контрольная сумма не совпала"
         end
         local_value_9, local_value_10 = loadfile(self)
         if local_value_9 then
           return true
         end
-        return false, "���� �������� ��� �����������: " .. tostring(local_value_10)
+        return false, "файл повреждён или несовместим: " .. tostring(local_value_10)
       end
-      return false, "������ ����� �� ������ (" .. tostring(local_value_1) .. " ������ " .. tostring(argument_0.size) .. ")"
+      return false, "размер файла не совпал (" .. tostring(local_value_1) .. " вместо " .. tostring(argument_0.size) .. ")"
     end
     if argument_0.hash == "" then
       local_value_9, local_value_10 = loadfile(self)
       if local_value_9 then
         return true
       end
-      return false, "���� �������� ��� �����������: " .. tostring(local_value_10)
+      return false, "файл повреждён или несовместим: " .. tostring(local_value_10)
     end
     local_value_5 = _t9.upd.hashFile
     local_value_6 = self
@@ -10146,17 +10146,17 @@ function _t9.upd:verify(argument_0)
         if local_value_9 then
           return true
         end
-        return false, "���� �������� ��� �����������: " .. tostring(local_value_10)
+        return false, "файл повреждён или несовместим: " .. tostring(local_value_10)
       end
-      return false, "����������� ����� �� �������"
+      return false, "контрольная сумма не совпала"
     end
     local_value_9, local_value_10 = loadfile(self)
     if local_value_9 then
       return true
     end
-    return false, "���� �������� ��� �����������: " .. tostring(local_value_10)
+    return false, "файл повреждён или несовместим: " .. tostring(local_value_10)
   end
-  return false, "���� �� ������ ����� ����������"
+  return false, "файл не найден после скачивания"
 end
 function _t9.upd:copyFile(argument_0)
   local local_value_0 = io.open(self, "rb")
@@ -10201,9 +10201,9 @@ function _t9.upd:replace(argument_0)
       return true
     end
     _t9.upd.copyFile(local_value_0, argument_0)
-    return false, "�� ������� �������� ���� �������"
+    return false, "не удалось записать файл скрипта"
   end
-  return false, "�� ������� ������� ��������� �����"
+  return false, "не удалось создать резервную копию"
 end
 function _t9.upd:run(argument_0)
   local local_value_0 = _t9.upd
@@ -10253,7 +10253,7 @@ function _t9.upd:run(argument_0)
       end
       pcall(os.remove, local_value_1)
       local_value_0.stage = "error"
-      local_value_0.error = "�� ������� �������� ����: " .. tostring(local_value_13)
+      local_value_0.error = "Не удалось заменить файл: " .. tostring(local_value_13)
       return
     end
     pcall(os.remove, local_value_1)
@@ -10263,7 +10263,7 @@ function _t9.upd:run(argument_0)
   end
   pcall(os.remove, local_value_1)
   local_value_0.stage = "error"
-  local_value_0.error = "�� ������� ������� ����: " .. tostring(local_value_9)
+  local_value_0.error = "Не удалось скачать файл: " .. tostring(local_value_9)
 end
 function _t9.upd.accept()
   local local_value_0 = _t9.upd
@@ -10282,13 +10282,13 @@ function _t9.upd.accept()
           local local_value_3, local_value_4 = pcall(_t9.upd.run, local_value_1, local_value_2)
           if not local_value_3 then
             local_value_0.stage = "error"
-            local_value_0.error = "���������� ������: " .. tostring(local_value_4)
+            local_value_0.error = "Внутренняя ошибка: " .. tostring(local_value_4)
           end
         end)
         return
       end
       local_value_0.stage = "error"
-      local_value_0.error = "�� ������ ���� ������� ��� ������: " .. local_value_2
+      local_value_0.error = "Не найден файл скрипта для замены: " .. local_value_2
       return
     end
     return
@@ -10354,7 +10354,7 @@ end, function()
   local local_value_0 = _t9.upd
   local local_value_2 = local_value_0.manifest or {}
   local local_value_3 = _G.BORCADE_UIK
-  if _t9.dlgBegin("##borcade_update", "����� ���������� �������", 460, local_value_0.stage == "offer" and not local_value_2.force and true or local_value_0.stage == "error", 7) then
+  if _t9.dlgBegin("##borcade_update", "Вышло обновление скрипта", 460, local_value_0.stage == "offer" and not local_value_2.force and true or local_value_0.stage == "error", 7) then
     local_value_0.visible = false
     local_value_0.stage = "idle"
   end
@@ -10362,17 +10362,17 @@ end, function()
   local local_value_5 = local_value_1.GetContentRegionAvail().x
   local local_value_6 = math.floor((local_value_5 - 8) / 2)
   local_value_1.PushTextWrapPos(0)
-  local_value_3.pill("info", "����: " .. tostring(_t9.version), "accent")
+  local_value_3.pill("info", "Ваша: " .. tostring(_t9.version), "accent")
   local_value_1.SameLine(0, 8)
-  local_value_3.pill("refresh", "�����: " .. tostring(local_value_2.version or ""), "success")
+  local_value_3.pill("refresh", "Новая: " .. tostring(local_value_2.version or ""), "success")
   local_value_1.Spacing()
   local local_value_8, local_value_9, local_value_10, local_value_11, local_value_12, local_value_13, local_value_14, local_value_15, local_value_16
   if local_value_0.stage == "offer" then
-    local_value_1.TextColored(_t7.vec("muted"), _t9.ui("��� ������:"))
+    local_value_1.TextColored(_t7.vec("muted"), _t9.ui("Что нового:"))
     if local_value_1.BeginChild("##borcade_upd_log", local_value_1.ImVec2(0, 150), true) then
       local local_value_7 = tostring(local_value_2.notes or "")
       if local_value_7 == "" then
-        local_value_7 = _t9.ui("����������� � ���������.")
+        local_value_7 = _t9.ui("Исправления и улучшения.")
       end
       local_value_1.PushTextWrapPos(0)
       local_value_1.TextUnformatted(local_value_7)
@@ -10380,12 +10380,12 @@ end, function()
     end
     local_value_1.EndChild()
     local_value_1.Spacing()
-    if local_value_3.button("upd_go", "save", "��������", local_value_2.force and local_value_5 or local_value_6, 40, "success") then
+    if local_value_3.button("upd_go", "save", "Обновить", local_value_2.force and local_value_5 or local_value_6, 40, "success") then
       _t9.upd.accept()
     end
     if not local_value_2.force then
       local_value_1.SameLine(0, 8)
-      if local_value_3.button("upd_later", "clock", "�����", local_value_6, 40) then
+      if local_value_3.button("upd_later", "clock", "Позже", local_value_6, 40) then
         local_value_0.visible = false
         local_value_0.stage = "idle"
       end
@@ -10393,7 +10393,7 @@ end, function()
   elseif local_value_0.stage == "downloading" then
     local_value_8 = local_value_1.TextWrapped
     local_value_9 = _t9.ui
-    local_value_10 = local_value_0.stage == "downloading" and "�������� ����������..." or "�������� � ������������..."
+    local_value_10 = local_value_0.stage == "downloading" and "Скачиваю обновление..." or "Проверяю и устанавливаю..."
     local_value_8(local_value_9(local_value_10))
     local_value_1.Spacing()
     local_value_11 = local_value_1.GetCursorScreenPos()
@@ -10423,11 +10423,11 @@ end, function()
       local_value_1.TextColored(_t7.vec("muted"), string.format("%.2f MB", local_value_0.bytes / 1048576))
     end
     local_value_1.Spacing()
-    local_value_1.TextColored(_t7.vec("muted"), _t9.ui("�� ���������� ���� �� ���������."))
+    local_value_1.TextColored(_t7.vec("muted"), _t9.ui("Не закрывайте игру до окончания."))
   elseif local_value_0.stage == "installing" then
     local_value_8 = local_value_1.TextWrapped
     local_value_9 = _t9.ui
-    local_value_10 = local_value_0.stage == "downloading" and "�������� ����������..." or "�������� � ������������..."
+    local_value_10 = local_value_0.stage == "downloading" and "Скачиваю обновление..." or "Проверяю и устанавливаю..."
     local_value_8(local_value_9(local_value_10))
     local_value_1.Spacing()
     local_value_11 = local_value_1.GetCursorScreenPos()
@@ -10457,24 +10457,24 @@ end, function()
       local_value_1.TextColored(_t7.vec("muted"), string.format("%.2f MB", local_value_0.bytes / 1048576))
     end
     local_value_1.Spacing()
-    local_value_1.TextColored(_t7.vec("muted"), _t9.ui("�� ���������� ���� �� ���������."))
+    local_value_1.TextColored(_t7.vec("muted"), _t9.ui("Не закрывайте игру до окончания."))
   elseif local_value_0.stage == "done" then
-    local_value_1.TextColored(_t7.vec("success"), _t9.ui("���������� �����������!"))
+    local_value_1.TextColored(_t7.vec("success"), _t9.ui("Обновление установлено!"))
     local_value_1.Spacing()
-    local_value_1.TextWrapped(_t9.ui("������ ������ �������������� � ���������� ��� ����� �������."))
+    local_value_1.TextWrapped(_t9.ui("Скрипт сейчас перезагрузится и запустится уже новой версией."))
   elseif local_value_0.stage == "error" then
-    local_value_1.TextColored(_t7.vec("danger"), _t9.ui("�� ������� ���������� ����������"))
+    local_value_1.TextColored(_t7.vec("danger"), _t9.ui("Не удалось установить обновление"))
     local_value_1.Spacing()
-    local_value_1.TextWrapped(_t9.ui(local_value_0.error == "" and "����������� ������" or local_value_0.error or "����������� ������"))
+    local_value_1.TextWrapped(_t9.ui(local_value_0.error == "" and "Неизвестная ошибка" or local_value_0.error or "Неизвестная ошибка"))
     local_value_1.Spacing()
-    local_value_1.TextColored(_t7.vec("muted"), _t9.ui("������� ������ �� ��������, ������ ��������� ��������."))
+    local_value_1.TextColored(_t7.vec("muted"), _t9.ui("Текущая версия не изменена, скрипт продолжит работать."))
     local_value_1.Spacing()
-    if local_value_3.button("upd_retry", "refresh", "���������", local_value_6, 40, "success") then
+    if local_value_3.button("upd_retry", "refresh", "Повторить", local_value_6, 40, "success") then
       local_value_0.stage = "offer"
       _t9.upd.accept()
     end
     local_value_1.SameLine(0, 8)
-    if local_value_3.button("upd_close", "close", "�������", local_value_6, 40) then
+    if local_value_3.button("upd_close", "close", "Закрыть", local_value_6, 40) then
       local_value_0.visible = false
       local_value_0.stage = "idle"
     end
@@ -10495,7 +10495,7 @@ function main()
         local_value_24 = true
         local_value_25 = ""
         local_value_26[0] = false
-        helper_2("��������� �������� � ������� ������ ���������")
+        helper_2("Серверные маршруты и правила поиска загружены")
         if not _t9.upd.afterKey then
           if not _t9.upd.visible then
             _t9.upd.afterKey = true
@@ -10509,14 +10509,14 @@ function main()
         local_value_24 = false
         _t9.valid = false
         _t8.valid = false
-        local_value_25 = argument_1 or "��������� �������� ����������"
-        _t9.status = "������ �������� ���������"
+        local_value_25 = argument_1 or "Серверные маршруты недоступны"
+        _t9.status = "Ошибка загрузки маршрутов"
         _t9.detail = local_value_25
         local_value_26[0] = true
         if _t8.stop then
           pcall(_t8.stop)
         end
-        helper_2("������ ������������: " .. tostring(local_value_25))
+        helper_2("Доступ заблокирован: " .. tostring(local_value_25))
       end
     end)
   end
@@ -10554,7 +10554,7 @@ function main()
     pcall(_t8.onValid)
   end
   pcall(_t9.upd.start)
-  helper_2("v" .. local_value_6 .. "��������� ���� - /mine")
+  helper_2("v" .. local_value_6 .. "Активация бота - /mine")
   local_table_3.thread(function()
     while true do
       if sampIsLocalPlayerSpawned() then
@@ -10590,7 +10590,7 @@ function main()
     end
   end)
   sampRegisterChatCommand("mine", function()
-    BorcadeChat("��������� /mine")
+    BorcadeChat("Активация /mine")
     if local_value_24 then
       helper_14()
     else
@@ -10613,7 +10613,7 @@ function main()
   end)
   sampRegisterChatCommand("mbothwid", function()
     local local_value_0 = _t9.hw()
-    helper_2(local_value_0 == "" and "ID ��������� ��� �� ������" or "ID ���������: " .. tostring(local_value_0) or "ID ��������� ��� �� ������")
+    helper_2(local_value_0 == "" and "ID установки ещё не создан" or "ID установки: " .. tostring(local_value_0) or "ID установки ещё не создан")
   end)
   local_table_3.thread(autoEatThread)
   local_table_3.thread(_t9.telemetryLoop)
@@ -10631,7 +10631,7 @@ function main()
               if local_value_1.token ~= "" then
                 if local_value_1.chat_id then
                   if local_value_1.chat_id ~= "" then
-                    _t9.telegram.send("[Borcade Scripts | ���: �����]\n������: �������\n������: ������", false)
+                    _t9.telegram.send("[Borcade Scripts | БОТ: ШАХТА]\nСтатус: ЗАПУЩЕН\nСессия: начата", false)
                   end
                 end
               end
@@ -10651,7 +10651,7 @@ function main()
               if local_value_2.token ~= "" then
                 if local_value_2.chat_id then
                   if local_value_2.chat_id ~= "" then
-                    _t9.telegram.send("[Borcade Scripts | ���: �����]\n������: ����������\n������: ���������. �����: " .. tostring(helper_9(local_value_15)), false)
+                    _t9.telegram.send("[Borcade Scripts | БОТ: ШАХТА]\nСтатус: ОСТАНОВЛЕН\nСессия: завершена. Время: " .. tostring(helper_9(local_value_15)), false)
                   end
                 end
               end
@@ -10717,7 +10717,7 @@ function main()
               local_value_37 = false
               setGameKeyState(1, 0)
               setGameKeyState(16, 0)
-              helper_2("���� ����������! ��� ����������.")
+              helper_2("ЦЕЛЬ ДОСТИГНУТА! Бот остановлен.")
             end
           end
         end
@@ -11130,7 +11130,7 @@ function humanMineClick(argument_0)
     end)
   end
 end
-local_value_31 = "�������������"
+local_value_31 = "Месторождение"
 local local_table_16 = {
   matches = 0,
   candidates = 0,
@@ -14243,7 +14243,7 @@ function goEatAtLarek()
         end
         local_value_47 = true
         local_table_3.thread(function()
-          helper_2("������� ������, ���� � ������")
+          helper_2("Сытость низкая, бегу к ларьку")
           local local_value_0 = local_value_16
           local_value_16 = true
           local local_value_1 = local_table_18[1]
@@ -14325,7 +14325,7 @@ function goEatAtLarek()
       end
       local_value_47 = true
       local_table_3.thread(function()
-        helper_2("������� ������, ���� � ������")
+        helper_2("Сытость низкая, бегу к ларьку")
         local local_value_0 = local_value_16
         local_value_16 = true
         local local_value_1 = local_table_18[1]
@@ -14407,7 +14407,7 @@ function goEatAtLarek()
     end
     local_value_47 = true
     local_table_3.thread(function()
-      helper_2("������� ������, ���� � ������")
+      helper_2("Сытость низкая, бегу к ларьку")
       local local_value_0 = local_value_16
       local_value_16 = true
       local local_value_1 = local_table_18[1]
@@ -14489,7 +14489,7 @@ function goEatAtLarek()
   end
   local_value_47 = true
   local_table_3.thread(function()
-    helper_2("������� ������, ���� � ������")
+    helper_2("Сытость низкая, бегу к ларьку")
     local local_value_0 = local_value_16
     local_value_16 = true
     local local_value_1 = local_table_18[1]
@@ -14881,7 +14881,7 @@ function aaOnVehicleDetected()
     local_value_61 = os.clock()
     aaExitVehicle()
     if local_value_37 then
-      helper_37("����: ������� � ��������� (�����)")
+      helper_37("Стоп: посадка в транспорт (админ)")
       helper_2("?????? ?? ??????????...")
     end
     return
@@ -14975,18 +14975,18 @@ function _t5:pauseForAdminActivityNow(argument_0)
     local local_value_6, local_value_7 = pcall(_G.BorcadeStopSawmillForAdmin, self)
     local_value_3 = local_value_6 and local_value_7 == true
   end
-  local local_value_8 = "����� �������������: ���������� ���������/������ �������� ��������������. �������� �������."
+  local local_value_8 = "Пауза автоматизации: обнаружено сообщение/диалог проверки администратора. Ответьте вручную."
   if not local_value_1 then
     if not local_value_2 then
       if not local_value_3 then
-        local_value_8 = "���������� ���������/������ ��������������; ������������� �� �����������."
+        local_value_8 = "Обнаружено сообщение/диалог администратора; автоматизация не запускалась."
       end
     end
   end
   helper_2("[ADMIN WATCH] " .. local_value_8)
   if _t9.telegram then
     if type(_t9.telegram.notifyAdmin) == "function" then
-      pcall(_t9.telegram.notifyAdmin, tostring(self or local_value_8), tostring(argument_0 or "��������"))
+      pcall(_t9.telegram.notifyAdmin, tostring(self or local_value_8), tostring(argument_0 or "проверка"))
     end
   end
 end
@@ -15033,7 +15033,7 @@ function local_value_4:onServerMessage(argument_0)
             if _G.BorcadeIsAdminCheckText(local_value_0, true) then
               if local_value_37 then
                 BorcadeAdminDelayed(function()
-                  helper_37("����: �������� � ����")
+                  helper_37("Стоп: проверка в чате")
                 end)
               elseif local_value_3 then
                 _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15052,7 +15052,7 @@ function local_value_4:onServerMessage(argument_0)
             if _G.BorcadeIsAdminCheckText(local_value_0, true) then
               if local_value_37 then
                 BorcadeAdminDelayed(function()
-                  helper_37("����: �������� � ����")
+                  helper_37("Стоп: проверка в чате")
                 end)
               elseif local_value_3 then
                 _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15087,7 +15087,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15106,7 +15106,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15141,7 +15141,7 @@ function local_value_4:onServerMessage(argument_0)
                 if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                   if local_value_37 then
                     BorcadeAdminDelayed(function()
-                      helper_37("����: �������� � ����")
+                      helper_37("Стоп: проверка в чате")
                     end)
                   elseif local_value_3 then
                     _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15160,7 +15160,7 @@ function local_value_4:onServerMessage(argument_0)
                 if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                   if local_value_37 then
                     BorcadeAdminDelayed(function()
-                      helper_37("����: �������� � ����")
+                      helper_37("Стоп: проверка в чате")
                     end)
                   elseif local_value_3 then
                     _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15194,7 +15194,7 @@ function local_value_4:onServerMessage(argument_0)
                 if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                   if local_value_37 then
                     BorcadeAdminDelayed(function()
-                      helper_37("����: �������� � ����")
+                      helper_37("Стоп: проверка в чате")
                     end)
                   elseif local_value_3 then
                     _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15213,7 +15213,7 @@ function local_value_4:onServerMessage(argument_0)
                 if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                   if local_value_37 then
                     BorcadeAdminDelayed(function()
-                      helper_37("����: �������� � ����")
+                      helper_37("Стоп: проверка в чате")
                     end)
                   elseif local_value_3 then
                     _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15242,7 +15242,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15261,7 +15261,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15295,7 +15295,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15314,7 +15314,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15343,7 +15343,7 @@ function local_value_4:onServerMessage(argument_0)
             if _G.BorcadeIsAdminCheckText(local_value_0, true) then
               if local_value_37 then
                 BorcadeAdminDelayed(function()
-                  helper_37("����: �������� � ����")
+                  helper_37("Стоп: проверка в чате")
                 end)
               elseif local_value_3 then
                 _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15362,7 +15362,7 @@ function local_value_4:onServerMessage(argument_0)
             if _G.BorcadeIsAdminCheckText(local_value_0, true) then
               if local_value_37 then
                 BorcadeAdminDelayed(function()
-                  helper_37("����: �������� � ����")
+                  helper_37("Стоп: проверка в чате")
                 end)
               elseif local_value_3 then
                 _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15397,7 +15397,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15416,7 +15416,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15451,7 +15451,7 @@ function local_value_4:onServerMessage(argument_0)
                 if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                   if local_value_37 then
                     BorcadeAdminDelayed(function()
-                      helper_37("����: �������� � ����")
+                      helper_37("Стоп: проверка в чате")
                     end)
                   elseif local_value_3 then
                     _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15470,7 +15470,7 @@ function local_value_4:onServerMessage(argument_0)
                 if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                   if local_value_37 then
                     BorcadeAdminDelayed(function()
-                      helper_37("����: �������� � ����")
+                      helper_37("Стоп: проверка в чате")
                     end)
                   elseif local_value_3 then
                     _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15504,7 +15504,7 @@ function local_value_4:onServerMessage(argument_0)
                 if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                   if local_value_37 then
                     BorcadeAdminDelayed(function()
-                      helper_37("����: �������� � ����")
+                      helper_37("Стоп: проверка в чате")
                     end)
                   elseif local_value_3 then
                     _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15523,7 +15523,7 @@ function local_value_4:onServerMessage(argument_0)
                 if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                   if local_value_37 then
                     BorcadeAdminDelayed(function()
-                      helper_37("����: �������� � ����")
+                      helper_37("Стоп: проверка в чате")
                     end)
                   elseif local_value_3 then
                     _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15552,7 +15552,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15571,7 +15571,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15605,7 +15605,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15624,7 +15624,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15653,7 +15653,7 @@ function local_value_4:onServerMessage(argument_0)
             if _G.BorcadeIsAdminCheckText(local_value_0, true) then
               if local_value_37 then
                 BorcadeAdminDelayed(function()
-                  helper_37("����: �������� � ����")
+                  helper_37("Стоп: проверка в чате")
                 end)
               elseif local_value_3 then
                 _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15672,7 +15672,7 @@ function local_value_4:onServerMessage(argument_0)
             if _G.BorcadeIsAdminCheckText(local_value_0, true) then
               if local_value_37 then
                 BorcadeAdminDelayed(function()
-                  helper_37("����: �������� � ����")
+                  helper_37("Стоп: проверка в чате")
                 end)
               elseif local_value_3 then
                 _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15707,7 +15707,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15726,7 +15726,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15761,7 +15761,7 @@ function local_value_4:onServerMessage(argument_0)
                 if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                   if local_value_37 then
                     BorcadeAdminDelayed(function()
-                      helper_37("����: �������� � ����")
+                      helper_37("Стоп: проверка в чате")
                     end)
                   elseif local_value_3 then
                     _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15780,7 +15780,7 @@ function local_value_4:onServerMessage(argument_0)
                 if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                   if local_value_37 then
                     BorcadeAdminDelayed(function()
-                      helper_37("����: �������� � ����")
+                      helper_37("Стоп: проверка в чате")
                     end)
                   elseif local_value_3 then
                     _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15814,7 +15814,7 @@ function local_value_4:onServerMessage(argument_0)
                 if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                   if local_value_37 then
                     BorcadeAdminDelayed(function()
-                      helper_37("����: �������� � ����")
+                      helper_37("Стоп: проверка в чате")
                     end)
                   elseif local_value_3 then
                     _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15833,7 +15833,7 @@ function local_value_4:onServerMessage(argument_0)
                 if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                   if local_value_37 then
                     BorcadeAdminDelayed(function()
-                      helper_37("����: �������� � ����")
+                      helper_37("Стоп: проверка в чате")
                     end)
                   elseif local_value_3 then
                     _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15862,7 +15862,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15881,7 +15881,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15915,7 +15915,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15934,7 +15934,7 @@ function local_value_4:onServerMessage(argument_0)
               if _G.BorcadeIsAdminCheckText(local_value_0, true) then
                 if local_value_37 then
                   BorcadeAdminDelayed(function()
-                    helper_37("����: �������� � ����")
+                    helper_37("Стоп: проверка в чате")
                   end)
                 elseif local_value_3 then
                   _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15963,7 +15963,7 @@ function local_value_4:onServerMessage(argument_0)
             if _G.BorcadeIsAdminCheckText(local_value_0, true) then
               if local_value_37 then
                 BorcadeAdminDelayed(function()
-                  helper_37("����: �������� � ����")
+                  helper_37("Стоп: проверка в чате")
                 end)
               elseif local_value_3 then
                 _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -15982,7 +15982,7 @@ function local_value_4:onServerMessage(argument_0)
             if _G.BorcadeIsAdminCheckText(local_value_0, true) then
               if local_value_37 then
                 BorcadeAdminDelayed(function()
-                  helper_37("����: �������� � ����")
+                  helper_37("Стоп: проверка в чате")
                 end)
               elseif local_value_3 then
                 _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -16011,7 +16011,7 @@ function local_value_4:onServerMessage(argument_0)
           if _G.BorcadeIsAdminCheckText(local_value_0, true) then
             if local_value_37 then
               BorcadeAdminDelayed(function()
-                helper_37("����: �������� � ����")
+                helper_37("Стоп: проверка в чате")
               end)
             elseif local_value_3 then
               _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -16030,7 +16030,7 @@ function local_value_4:onServerMessage(argument_0)
           if _G.BorcadeIsAdminCheckText(local_value_0, true) then
             if local_value_37 then
               BorcadeAdminDelayed(function()
-                helper_37("����: �������� � ����")
+                helper_37("Стоп: проверка в чате")
               end)
             elseif local_value_3 then
               _t5.pauseForAdminActivity(local_value_0, "server chat")
@@ -16080,7 +16080,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
           if local_value_12 == nil then
             if argument_1 then
-              if argument_1:find("���", 1, true) then
+              if argument_1:find("Куш", 1, true) then
                 local_value_45 = false
                 if local_value_39 then
                   if _t5.food.eating then
@@ -16156,7 +16156,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -16168,7 +16168,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -16195,7 +16195,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           return local_value_13
         end
         if argument_1 then
-          if argument_1:find("���", 1, true) then
+          if argument_1:find("Куш", 1, true) then
             local_value_45 = false
             if local_value_39 then
               if _t5.food.eating then
@@ -16271,7 +16271,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -16283,7 +16283,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         if local_value_55 then
           if local_value_37 then
             if 5 <= os.clock() - local_value_59 then
-              helper_37("����: ������ �� �������")
+              helper_37("Стоп: диалог от сервера")
               return
             end
             return
@@ -16314,7 +16314,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
             if local_value_12 == nil then
               if argument_1 then
-                if argument_1:find("���", 1, true) then
+                if argument_1:find("Куш", 1, true) then
                   local_value_45 = false
                   if local_value_39 then
                     if _t5.food.eating then
@@ -16390,7 +16390,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
                 if local_value_55 then
                   if local_value_37 then
                     if 5 <= os.clock() - local_value_59 then
-                      helper_37("����: ������ �� �������")
+                      helper_37("Стоп: диалог от сервера")
                       return
                     end
                     return
@@ -16402,7 +16402,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -16429,7 +16429,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             return local_value_13
           end
           if argument_1 then
-            if argument_1:find("���", 1, true) then
+            if argument_1:find("Куш", 1, true) then
               local_value_45 = false
               if local_value_39 then
                 if _t5.food.eating then
@@ -16505,7 +16505,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -16517,7 +16517,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -16547,7 +16547,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
             if local_value_12 == nil then
               if argument_1 then
-                if argument_1:find("���", 1, true) then
+                if argument_1:find("Куш", 1, true) then
                   local_value_45 = false
                   if local_value_39 then
                     if _t5.food.eating then
@@ -16623,7 +16623,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
                 if local_value_55 then
                   if local_value_37 then
                     if 5 <= os.clock() - local_value_59 then
-                      helper_37("����: ������ �� �������")
+                      helper_37("Стоп: диалог от сервера")
                       return
                     end
                     return
@@ -16635,7 +16635,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -16662,7 +16662,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             return local_value_13
           end
           if argument_1 then
-            if argument_1:find("���", 1, true) then
+            if argument_1:find("Куш", 1, true) then
               local_value_45 = false
               if local_value_39 then
                 if _t5.food.eating then
@@ -16738,7 +16738,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -16750,7 +16750,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -16774,7 +16774,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
           if local_value_12 == nil then
             if argument_1 then
-              if argument_1:find("���", 1, true) then
+              if argument_1:find("Куш", 1, true) then
                 local_value_45 = false
                 if local_value_39 then
                   if _t5.food.eating then
@@ -16850,7 +16850,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -16862,7 +16862,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -16889,7 +16889,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           return local_value_13
         end
         if argument_1 then
-          if argument_1:find("���", 1, true) then
+          if argument_1:find("Куш", 1, true) then
             local_value_45 = false
             if local_value_39 then
               if _t5.food.eating then
@@ -16965,7 +16965,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -16977,7 +16977,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         if local_value_55 then
           if local_value_37 then
             if 5 <= os.clock() - local_value_59 then
-              helper_37("����: ������ �� �������")
+              helper_37("Стоп: диалог от сервера")
               return
             end
             return
@@ -17007,7 +17007,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
           if local_value_12 == nil then
             if argument_1 then
-              if argument_1:find("���", 1, true) then
+              if argument_1:find("Куш", 1, true) then
                 local_value_45 = false
                 if local_value_39 then
                   if _t5.food.eating then
@@ -17083,7 +17083,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -17095,7 +17095,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -17122,7 +17122,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           return local_value_13
         end
         if argument_1 then
-          if argument_1:find("���", 1, true) then
+          if argument_1:find("Куш", 1, true) then
             local_value_45 = false
             if local_value_39 then
               if _t5.food.eating then
@@ -17198,7 +17198,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -17210,7 +17210,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         if local_value_55 then
           if local_value_37 then
             if 5 <= os.clock() - local_value_59 then
-              helper_37("����: ������ �� �������")
+              helper_37("Стоп: диалог от сервера")
               return
             end
             return
@@ -17234,7 +17234,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
         if local_value_12 == nil then
           if argument_1 then
-            if argument_1:find("���", 1, true) then
+            if argument_1:find("Куш", 1, true) then
               local_value_45 = false
               if local_value_39 then
                 if _t5.food.eating then
@@ -17310,7 +17310,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -17322,7 +17322,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -17349,7 +17349,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         return local_value_13
       end
       if argument_1 then
-        if argument_1:find("���", 1, true) then
+        if argument_1:find("Куш", 1, true) then
           local_value_45 = false
           if local_value_39 then
             if _t5.food.eating then
@@ -17425,7 +17425,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         if local_value_55 then
           if local_value_37 then
             if 5 <= os.clock() - local_value_59 then
-              helper_37("����: ������ �� �������")
+              helper_37("Стоп: диалог от сервера")
               return
             end
             return
@@ -17437,7 +17437,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
       if local_value_55 then
         if local_value_37 then
           if 5 <= os.clock() - local_value_59 then
-            helper_37("����: ������ �� �������")
+            helper_37("Стоп: диалог от сервера")
             return
           end
           return
@@ -17468,7 +17468,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
           if local_value_12 == nil then
             if argument_1 then
-              if argument_1:find("���", 1, true) then
+              if argument_1:find("Куш", 1, true) then
                 local_value_45 = false
                 if local_value_39 then
                   if _t5.food.eating then
@@ -17544,7 +17544,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -17556,7 +17556,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -17583,7 +17583,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           return local_value_13
         end
         if argument_1 then
-          if argument_1:find("���", 1, true) then
+          if argument_1:find("Куш", 1, true) then
             local_value_45 = false
             if local_value_39 then
               if _t5.food.eating then
@@ -17659,7 +17659,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -17671,7 +17671,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         if local_value_55 then
           if local_value_37 then
             if 5 <= os.clock() - local_value_59 then
-              helper_37("����: ������ �� �������")
+              helper_37("Стоп: диалог от сервера")
               return
             end
             return
@@ -17702,7 +17702,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
             if local_value_12 == nil then
               if argument_1 then
-                if argument_1:find("���", 1, true) then
+                if argument_1:find("Куш", 1, true) then
                   local_value_45 = false
                   if local_value_39 then
                     if _t5.food.eating then
@@ -17778,7 +17778,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
                 if local_value_55 then
                   if local_value_37 then
                     if 5 <= os.clock() - local_value_59 then
-                      helper_37("����: ������ �� �������")
+                      helper_37("Стоп: диалог от сервера")
                       return
                     end
                     return
@@ -17790,7 +17790,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -17817,7 +17817,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             return local_value_13
           end
           if argument_1 then
-            if argument_1:find("���", 1, true) then
+            if argument_1:find("Куш", 1, true) then
               local_value_45 = false
               if local_value_39 then
                 if _t5.food.eating then
@@ -17893,7 +17893,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -17905,7 +17905,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -17935,7 +17935,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
             if local_value_12 == nil then
               if argument_1 then
-                if argument_1:find("���", 1, true) then
+                if argument_1:find("Куш", 1, true) then
                   local_value_45 = false
                   if local_value_39 then
                     if _t5.food.eating then
@@ -18011,7 +18011,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
                 if local_value_55 then
                   if local_value_37 then
                     if 5 <= os.clock() - local_value_59 then
-                      helper_37("����: ������ �� �������")
+                      helper_37("Стоп: диалог от сервера")
                       return
                     end
                     return
@@ -18023,7 +18023,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -18050,7 +18050,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             return local_value_13
           end
           if argument_1 then
-            if argument_1:find("���", 1, true) then
+            if argument_1:find("Куш", 1, true) then
               local_value_45 = false
               if local_value_39 then
                 if _t5.food.eating then
@@ -18126,7 +18126,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -18138,7 +18138,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -18162,7 +18162,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
           if local_value_12 == nil then
             if argument_1 then
-              if argument_1:find("���", 1, true) then
+              if argument_1:find("Куш", 1, true) then
                 local_value_45 = false
                 if local_value_39 then
                   if _t5.food.eating then
@@ -18238,7 +18238,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -18250,7 +18250,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -18277,7 +18277,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           return local_value_13
         end
         if argument_1 then
-          if argument_1:find("���", 1, true) then
+          if argument_1:find("Куш", 1, true) then
             local_value_45 = false
             if local_value_39 then
               if _t5.food.eating then
@@ -18353,7 +18353,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -18365,7 +18365,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         if local_value_55 then
           if local_value_37 then
             if 5 <= os.clock() - local_value_59 then
-              helper_37("����: ������ �� �������")
+              helper_37("Стоп: диалог от сервера")
               return
             end
             return
@@ -18395,7 +18395,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
           if local_value_12 == nil then
             if argument_1 then
-              if argument_1:find("���", 1, true) then
+              if argument_1:find("Куш", 1, true) then
                 local_value_45 = false
                 if local_value_39 then
                   if _t5.food.eating then
@@ -18471,7 +18471,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -18483,7 +18483,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -18510,7 +18510,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           return local_value_13
         end
         if argument_1 then
-          if argument_1:find("���", 1, true) then
+          if argument_1:find("Куш", 1, true) then
             local_value_45 = false
             if local_value_39 then
               if _t5.food.eating then
@@ -18586,7 +18586,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -18598,7 +18598,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         if local_value_55 then
           if local_value_37 then
             if 5 <= os.clock() - local_value_59 then
-              helper_37("����: ������ �� �������")
+              helper_37("Стоп: диалог от сервера")
               return
             end
             return
@@ -18622,7 +18622,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
         if local_value_12 == nil then
           if argument_1 then
-            if argument_1:find("���", 1, true) then
+            if argument_1:find("Куш", 1, true) then
               local_value_45 = false
               if local_value_39 then
                 if _t5.food.eating then
@@ -18698,7 +18698,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -18710,7 +18710,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -18737,7 +18737,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         return local_value_13
       end
       if argument_1 then
-        if argument_1:find("���", 1, true) then
+        if argument_1:find("Куш", 1, true) then
           local_value_45 = false
           if local_value_39 then
             if _t5.food.eating then
@@ -18813,7 +18813,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         if local_value_55 then
           if local_value_37 then
             if 5 <= os.clock() - local_value_59 then
-              helper_37("����: ������ �� �������")
+              helper_37("Стоп: диалог от сервера")
               return
             end
             return
@@ -18825,7 +18825,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
       if local_value_55 then
         if local_value_37 then
           if 5 <= os.clock() - local_value_59 then
-            helper_37("����: ������ �� �������")
+            helper_37("Стоп: диалог от сервера")
             return
           end
           return
@@ -18856,7 +18856,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
           if local_value_12 == nil then
             if argument_1 then
-              if argument_1:find("���", 1, true) then
+              if argument_1:find("Куш", 1, true) then
                 local_value_45 = false
                 if local_value_39 then
                   if _t5.food.eating then
@@ -18932,7 +18932,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -18944,7 +18944,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -18971,7 +18971,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           return local_value_13
         end
         if argument_1 then
-          if argument_1:find("���", 1, true) then
+          if argument_1:find("Куш", 1, true) then
             local_value_45 = false
             if local_value_39 then
               if _t5.food.eating then
@@ -19047,7 +19047,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -19059,7 +19059,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         if local_value_55 then
           if local_value_37 then
             if 5 <= os.clock() - local_value_59 then
-              helper_37("����: ������ �� �������")
+              helper_37("Стоп: диалог от сервера")
               return
             end
             return
@@ -19090,7 +19090,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
             if local_value_12 == nil then
               if argument_1 then
-                if argument_1:find("���", 1, true) then
+                if argument_1:find("Куш", 1, true) then
                   local_value_45 = false
                   if local_value_39 then
                     if _t5.food.eating then
@@ -19166,7 +19166,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
                 if local_value_55 then
                   if local_value_37 then
                     if 5 <= os.clock() - local_value_59 then
-                      helper_37("����: ������ �� �������")
+                      helper_37("Стоп: диалог от сервера")
                       return
                     end
                     return
@@ -19178,7 +19178,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -19205,7 +19205,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             return local_value_13
           end
           if argument_1 then
-            if argument_1:find("���", 1, true) then
+            if argument_1:find("Куш", 1, true) then
               local_value_45 = false
               if local_value_39 then
                 if _t5.food.eating then
@@ -19281,7 +19281,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -19293,7 +19293,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -19323,7 +19323,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
             if local_value_12 == nil then
               if argument_1 then
-                if argument_1:find("���", 1, true) then
+                if argument_1:find("Куш", 1, true) then
                   local_value_45 = false
                   if local_value_39 then
                     if _t5.food.eating then
@@ -19399,7 +19399,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
                 if local_value_55 then
                   if local_value_37 then
                     if 5 <= os.clock() - local_value_59 then
-                      helper_37("����: ������ �� �������")
+                      helper_37("Стоп: диалог от сервера")
                       return
                     end
                     return
@@ -19411,7 +19411,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -19438,7 +19438,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             return local_value_13
           end
           if argument_1 then
-            if argument_1:find("���", 1, true) then
+            if argument_1:find("Куш", 1, true) then
               local_value_45 = false
               if local_value_39 then
                 if _t5.food.eating then
@@ -19514,7 +19514,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -19526,7 +19526,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -19550,7 +19550,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
           if local_value_12 == nil then
             if argument_1 then
-              if argument_1:find("���", 1, true) then
+              if argument_1:find("Куш", 1, true) then
                 local_value_45 = false
                 if local_value_39 then
                   if _t5.food.eating then
@@ -19626,7 +19626,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -19638,7 +19638,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -19665,7 +19665,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           return local_value_13
         end
         if argument_1 then
-          if argument_1:find("���", 1, true) then
+          if argument_1:find("Куш", 1, true) then
             local_value_45 = false
             if local_value_39 then
               if _t5.food.eating then
@@ -19741,7 +19741,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -19753,7 +19753,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         if local_value_55 then
           if local_value_37 then
             if 5 <= os.clock() - local_value_59 then
-              helper_37("����: ������ �� �������")
+              helper_37("Стоп: диалог от сервера")
               return
             end
             return
@@ -19783,7 +19783,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
           if local_value_12 == nil then
             if argument_1 then
-              if argument_1:find("���", 1, true) then
+              if argument_1:find("Куш", 1, true) then
                 local_value_45 = false
                 if local_value_39 then
                   if _t5.food.eating then
@@ -19859,7 +19859,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
               if local_value_55 then
                 if local_value_37 then
                   if 5 <= os.clock() - local_value_59 then
-                    helper_37("����: ������ �� �������")
+                    helper_37("Стоп: диалог от сервера")
                     return
                   end
                   return
@@ -19871,7 +19871,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -19898,7 +19898,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           return local_value_13
         end
         if argument_1 then
-          if argument_1:find("���", 1, true) then
+          if argument_1:find("Куш", 1, true) then
             local_value_45 = false
             if local_value_39 then
               if _t5.food.eating then
@@ -19974,7 +19974,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -19986,7 +19986,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         if local_value_55 then
           if local_value_37 then
             if 5 <= os.clock() - local_value_59 then
-              helper_37("����: ������ �� �������")
+              helper_37("Стоп: диалог от сервера")
               return
             end
             return
@@ -20010,7 +20010,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
         if local_value_12 == nil then
           if argument_1 then
-            if argument_1:find("���", 1, true) then
+            if argument_1:find("Куш", 1, true) then
               local_value_45 = false
               if local_value_39 then
                 if _t5.food.eating then
@@ -20086,7 +20086,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
             if local_value_55 then
               if local_value_37 then
                 if 5 <= os.clock() - local_value_59 then
-                  helper_37("����: ������ �� �������")
+                  helper_37("Стоп: диалог от сервера")
                   return
                 end
                 return
@@ -20098,7 +20098,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -20125,7 +20125,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         return local_value_13
       end
       if argument_1 then
-        if argument_1:find("���", 1, true) then
+        if argument_1:find("Куш", 1, true) then
           local_value_45 = false
           if local_value_39 then
             if _t5.food.eating then
@@ -20201,7 +20201,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         if local_value_55 then
           if local_value_37 then
             if 5 <= os.clock() - local_value_59 then
-              helper_37("����: ������ �� �������")
+              helper_37("Стоп: диалог от сервера")
               return
             end
             return
@@ -20213,7 +20213,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
       if local_value_55 then
         if local_value_37 then
           if 5 <= os.clock() - local_value_59 then
-            helper_37("����: ������ �� �������")
+            helper_37("Стоп: диалог от сервера")
             return
           end
           return
@@ -20237,7 +20237,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
       local_value_12 = helper_36(local_value_7 .. local_value_8 .. local_value_11)
       if local_value_12 == nil then
         if argument_1 then
-          if argument_1:find("���", 1, true) then
+          if argument_1:find("Куш", 1, true) then
             local_value_45 = false
             if local_value_39 then
               if _t5.food.eating then
@@ -20313,7 +20313,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
           if local_value_55 then
             if local_value_37 then
               if 5 <= os.clock() - local_value_59 then
-                helper_37("����: ������ �� �������")
+                helper_37("Стоп: диалог от сервера")
                 return
               end
               return
@@ -20325,7 +20325,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
         if local_value_55 then
           if local_value_37 then
             if 5 <= os.clock() - local_value_59 then
-              helper_37("����: ������ �� �������")
+              helper_37("Стоп: диалог от сервера")
               return
             end
             return
@@ -20352,7 +20352,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
       return local_value_13
     end
     if argument_1 then
-      if argument_1:find("���", 1, true) then
+      if argument_1:find("Куш", 1, true) then
         local_value_45 = false
         if local_value_39 then
           if _t5.food.eating then
@@ -20428,7 +20428,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
       if local_value_55 then
         if local_value_37 then
           if 5 <= os.clock() - local_value_59 then
-            helper_37("����: ������ �� �������")
+            helper_37("Стоп: диалог от сервера")
             return
           end
           return
@@ -20440,7 +20440,7 @@ function local_value_4:onShowDialog(argument_0, argument_1, argument_2, argument
     if local_value_55 then
       if local_value_37 then
         if 5 <= os.clock() - local_value_59 then
-          helper_37("����: ������ �� �������")
+          helper_37("Стоп: диалог от сервера")
           return
         end
         return
@@ -20478,7 +20478,7 @@ function local_value_4:onSetPlayerPos()
       if local_value_0 < 15 then
         return
       end
-      helper_37("����: �������� �������")
+      helper_37("Стоп: телепорт сервера")
       return
     end
     return
@@ -20709,7 +20709,7 @@ end, function(argument_0)
                 pcall(function()
                   if local_value_67[0] then
                     local local_value_2 = math.max(10, math.min(250, tonumber(oreEspDistance) or 70))
-                    local local_table_0 = {"������", "������", "�������", "������", "������"}
+                    local local_table_0 = {"Камень", "Металл", "Серебро", "Бронза", "Золото"}
                     for loop_key_0, local_value_3 in ipairs(local_table_12) do
                       local local_value_4 = local_value_3.pos
                       local local_value_5 = local_value_0
@@ -20741,9 +20741,9 @@ end, function(argument_0)
                                 local_value_26:AddCircle(local_value_1.ImVec2(local_value_10, local_value_11), 3 * local_value_109, helper_2(120 * local_value_7, 0), 12, 1)
                                 if oreResourceLabels then
                                   local local_value_12 = type(MINE_OreTypeAt) == "function" and MINE_OreTypeAt(local_value_4[1], local_value_4[2], local_value_4[3]) or 0
-                                  local local_value_13 = local_table_0[local_value_12] or "����"
+                                  local local_value_13 = local_table_0[local_value_12] or "Руда"
                                   if local_value_3.taken then
-                                    local_value_13 = local_value_13 .. " (������)"
+                                    local_value_13 = local_value_13 .. " (занята)"
                                   end
                                   local local_value_14, local_value_15 = helper_0(local_value_4[1], local_value_4[2], local_value_4[3] + 1.5)
                                   if local_value_14 then
@@ -20996,7 +20996,7 @@ end, function(argument_0)
                 pcall(function()
                   if local_value_67[0] then
                     local local_value_2 = math.max(10, math.min(250, tonumber(oreEspDistance) or 70))
-                    local local_table_0 = {"������", "������", "�������", "������", "������"}
+                    local local_table_0 = {"Камень", "Металл", "Серебро", "Бронза", "Золото"}
                     for loop_key_0, local_value_3 in ipairs(local_table_12) do
                       local local_value_4 = local_value_3.pos
                       local local_value_5 = local_value_0
@@ -21028,9 +21028,9 @@ end, function(argument_0)
                                 local_value_26:AddCircle(local_value_1.ImVec2(local_value_10, local_value_11), 3 * local_value_109, helper_2(120 * local_value_7, 0), 12, 1)
                                 if oreResourceLabels then
                                   local local_value_12 = type(MINE_OreTypeAt) == "function" and MINE_OreTypeAt(local_value_4[1], local_value_4[2], local_value_4[3]) or 0
-                                  local local_value_13 = local_table_0[local_value_12] or "����"
+                                  local local_value_13 = local_table_0[local_value_12] or "Руда"
                                   if local_value_3.taken then
-                                    local_value_13 = local_value_13 .. " (������)"
+                                    local_value_13 = local_value_13 .. " (занята)"
                                   end
                                   local local_value_14, local_value_15 = helper_0(local_value_4[1], local_value_4[2], local_value_4[3] + 1.5)
                                   if local_value_14 then
@@ -21283,7 +21283,7 @@ end, function(argument_0)
                 pcall(function()
                   if local_value_67[0] then
                     local local_value_2 = math.max(10, math.min(250, tonumber(oreEspDistance) or 70))
-                    local local_table_0 = {"������", "������", "�������", "������", "������"}
+                    local local_table_0 = {"Камень", "Металл", "Серебро", "Бронза", "Золото"}
                     for loop_key_0, local_value_3 in ipairs(local_table_12) do
                       local local_value_4 = local_value_3.pos
                       local local_value_5 = local_value_0
@@ -21315,9 +21315,9 @@ end, function(argument_0)
                                 local_value_26:AddCircle(local_value_1.ImVec2(local_value_10, local_value_11), 3 * local_value_109, helper_2(120 * local_value_7, 0), 12, 1)
                                 if oreResourceLabels then
                                   local local_value_12 = type(MINE_OreTypeAt) == "function" and MINE_OreTypeAt(local_value_4[1], local_value_4[2], local_value_4[3]) or 0
-                                  local local_value_13 = local_table_0[local_value_12] or "����"
+                                  local local_value_13 = local_table_0[local_value_12] or "Руда"
                                   if local_value_3.taken then
-                                    local_value_13 = local_value_13 .. " (������)"
+                                    local_value_13 = local_value_13 .. " (занята)"
                                   end
                                   local local_value_14, local_value_15 = helper_0(local_value_4[1], local_value_4[2], local_value_4[3] + 1.5)
                                   if local_value_14 then
@@ -21480,7 +21480,7 @@ end, function(argument_0)
   local_value_1.PushStyleVarVec2(local_value_1.StyleVar.WindowPadding, local_value_1.ImVec2(14 * local_value_22, 9 * local_value_22))
   local local_value_23 = bit.bor(local_value_1.WindowFlags.NoTitleBar, local_value_1.WindowFlags.NoResize, local_value_1.WindowFlags.NoScrollbar, local_value_1.WindowFlags.NoCollapse, local_value_1.WindowFlags.AlwaysAutoResize)
   local_value_1.Begin("##mine_player_count", nil, local_value_23)
-  local_value_1.TextColored(_t7.vec("muted"), _t9.ui("� ���� ������:"))
+  local_value_1.TextColored(_t7.vec("muted"), _t9.ui("В зоне стрима:"))
   local_value_1.SameLine()
   local_value_1.TextColored(_t7.vec(0 < local_value_110 and "accent" or "success"), tostring(local_value_110))
   local_value_1.End()
@@ -22242,7 +22242,7 @@ function _G.BorcadeInitSawmill()
   end
   local function helper_3(argument_0)
     local local_value_0 = tostring(argument_0 or "")
-    pcall(BorcadeChatCompat, "{8FBC8F}[���������] {FFFFFF}" .. local_value_0, -1)
+    pcall(BorcadeChatCompat, "{8FBC8F}[Лесопилка] {FFFFFF}" .. local_value_0, -1)
     helper_2(local_value_0)
   end
   local function helper_4(argument_0)
@@ -23171,15 +23171,15 @@ function _G.BorcadeInitSawmill()
       local_value_1 = local_value_2:read("*a")
       local_value_2:close()
     end
-    local local_value_3 = "�����"
+    local local_value_3 = "файла"
     if local_value_1 then
       if local_value_1:gsub("%s", "") == "" then
         local_value_1 = local_value_0.EMBED
-        local_value_3 = "���������� ������"
+        local_value_3 = "встроенных данных"
       end
     else
       local_value_1 = local_value_0.EMBED
-      local_value_3 = "���������� ������"
+      local_value_3 = "встроенных данных"
     end
     local local_value_4, local_value_5 = local_value_0.parse(local_value_1)
     local_value_0.list = local_value_4
@@ -23187,7 +23187,7 @@ function _G.BorcadeInitSawmill()
       local_value_0.margin = local_value_5
     end
     local local_value_6 = local_value_0.buildCells(self)
-    helper_2(("�����������: %d �������� �� %s, ������� ������: %d"):format(#local_value_4, local_value_3, local_value_6))
+    helper_2(("препятствия: %d объектов из %s, закрыто клеток: %d"):format(#local_value_4, local_value_3, local_value_6))
   end
   function _t2.obs.init()
     local local_value_0 = _t2.obs
@@ -23197,7 +23197,7 @@ function _G.BorcadeInitSawmill()
     local_value_0.inited = true
     pcall(sampRegisterChatCommand, "obsreload", function()
       pcall(_t2.obs.apply)
-      BorcadeChat("����������� �������������: " .. #local_value_0.list)
+      BorcadeChat("Препятствия перезагружены: " .. #local_value_0.list)
     end)
   end
   local local_value_25 = 1.5
@@ -23521,7 +23521,7 @@ function _G.BorcadeInitSawmill()
       pcall(_t2.obs.apply)
       return
     end
-    helper_2("������: navgrid.txt �� ������� �������; ������� ����� �� ����� config")
+    helper_2("ОШИБКА: navgrid.txt не удалось создать; проверь права на папку config")
   end
   local function helper_29(argument_0, argument_1)
     return math.floor((argument_0 - local_value_28.minX) / local_value_28.cell + 0.5), math.floor((argument_1 - local_value_28.minY) / local_value_28.cell + 0.5)
@@ -25188,7 +25188,7 @@ function _G.BorcadeInitSawmill()
     if _t7.window then
       goto label_26
     end
-    helper_2(("���������� ������������� �������� �� �������, d=%.1f (����� %.1f), ������, ��� ������"):format(local_value_57, argument_2))
+    helper_2(("управление заблокировано сервером на подходе, d=%.1f (нужно %.1f), считаю, что пришёл"):format(local_value_57, argument_2))
     goto label_135
     ::label_26::
     if argument_2 < local_value_57 then
@@ -25196,7 +25196,7 @@ function _G.BorcadeInitSawmill()
     end
     goto label_135
     ::label_27::
-    helper_2(("���� ����� ��������� �� �������, d=%.1f (����� %.1f), ������, ��� ������"):format(local_value_57, argument_2))
+    helper_2(("окно рубки открылось на подходе, d=%.1f (нужно %.1f), считаю, что пришёл"):format(local_value_57, argument_2))
     goto label_135
     ::label_2::
     local_table_0[10] = _t7
@@ -25400,7 +25400,7 @@ function _G.BorcadeInitSawmill()
                       local local_value_16 = tonumber(local_value_12:match("\"tag\":\"%+(%d+)\"") or "")
                       if local_value_16 then
                         if local_value_12:find("\"type\":\"outgoing\"", 1, true) then
-                          if local_value_13:find("[��][�-�]") then
+                          if local_value_13:find("[РС][Ђ-ї]") then
                             local local_value_17, local_value_18 = pcall(function()
                               return require("encoding").UTF8:decode(local_value_13)
                             end)
@@ -25795,10 +25795,10 @@ function _G.BorcadeInitSawmill()
                 return local_value_4
               end
               if _t7.pendingDlg == "sat" then
-                if argument_4:find("�������", 1, true) then
+                if argument_4:find("сытость", 1, true) then
                   _t7.pendingDlg = nil
                   local_value_6 = _t7
-                  local_value_7 = tonumber(argument_4:match("�������:%s*{%x+}(%d+)")) or _t7.satiety
+                  local_value_7 = tonumber(argument_4:match("сытость:%s*{%x+}(%d+)")) or _t7.satiety
                   local_value_6.satiety = local_value_7
                   lua_thread.create(function()
                     wait(200)
@@ -25814,13 +25814,13 @@ function _G.BorcadeInitSawmill()
                     local_value_9 = nil
                     local_value_10 = 0
                     for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                      if loop_key_0:find("����� ���������", 1, true) then
+                      if loop_key_0:find("Взять бензопилу", 1, true) then
                         local_value_9 = local_value_10
                       end
                       local_value_10 = local_value_10 + 1
                     end
                     if not local_value_9 then
-                      if argument_4:find("����� ���������", 1, true) then
+                      if argument_4:find("Сдать бензопилу", 1, true) then
                         local_value_12(true)
                       end
                     end
@@ -25847,13 +25847,13 @@ function _G.BorcadeInitSawmill()
                   local_value_9 = nil
                   local_value_10 = 0
                   for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                    if loop_key_0:find("����� ���������", 1, true) then
+                    if loop_key_0:find("Взять бензопилу", 1, true) then
                       local_value_9 = local_value_10
                     end
                     local_value_10 = local_value_10 + 1
                   end
                   if not local_value_9 then
-                    if argument_4:find("����� ���������", 1, true) then
+                    if argument_4:find("Сдать бензопилу", 1, true) then
                       local_value_12(true)
                     end
                   end
@@ -25874,10 +25874,10 @@ function _G.BorcadeInitSawmill()
               return
             end
             if _t7.pendingDlg == "sat" then
-              if argument_4:find("�������", 1, true) then
+              if argument_4:find("сытость", 1, true) then
                 _t7.pendingDlg = nil
                 local_value_6 = _t7
-                local_value_7 = tonumber(argument_4:match("�������:%s*{%x+}(%d+)")) or _t7.satiety
+                local_value_7 = tonumber(argument_4:match("сытость:%s*{%x+}(%d+)")) or _t7.satiety
                 local_value_6.satiety = local_value_7
                 lua_thread.create(function()
                   wait(200)
@@ -25893,13 +25893,13 @@ function _G.BorcadeInitSawmill()
                   local_value_9 = nil
                   local_value_10 = 0
                   for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                    if loop_key_0:find("����� ���������", 1, true) then
+                    if loop_key_0:find("Взять бензопилу", 1, true) then
                       local_value_9 = local_value_10
                     end
                     local_value_10 = local_value_10 + 1
                   end
                   if not local_value_9 then
-                    if argument_4:find("����� ���������", 1, true) then
+                    if argument_4:find("Сдать бензопилу", 1, true) then
                       local_value_12(true)
                     end
                   end
@@ -25926,13 +25926,13 @@ function _G.BorcadeInitSawmill()
                 local_value_9 = nil
                 local_value_10 = 0
                 for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                  if loop_key_0:find("����� ���������", 1, true) then
+                  if loop_key_0:find("Взять бензопилу", 1, true) then
                     local_value_9 = local_value_10
                   end
                   local_value_10 = local_value_10 + 1
                 end
                 if not local_value_9 then
-                  if argument_4:find("����� ���������", 1, true) then
+                  if argument_4:find("Сдать бензопилу", 1, true) then
                     local_value_12(true)
                   end
                 end
@@ -25964,10 +25964,10 @@ function _G.BorcadeInitSawmill()
                 return local_value_4
               end
               if _t7.pendingDlg == "sat" then
-                if argument_4:find("�������", 1, true) then
+                if argument_4:find("сытость", 1, true) then
                   _t7.pendingDlg = nil
                   local_value_6 = _t7
-                  local_value_7 = tonumber(argument_4:match("�������:%s*{%x+}(%d+)")) or _t7.satiety
+                  local_value_7 = tonumber(argument_4:match("сытость:%s*{%x+}(%d+)")) or _t7.satiety
                   local_value_6.satiety = local_value_7
                   lua_thread.create(function()
                     wait(200)
@@ -25983,13 +25983,13 @@ function _G.BorcadeInitSawmill()
                     local_value_9 = nil
                     local_value_10 = 0
                     for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                      if loop_key_0:find("����� ���������", 1, true) then
+                      if loop_key_0:find("Взять бензопилу", 1, true) then
                         local_value_9 = local_value_10
                       end
                       local_value_10 = local_value_10 + 1
                     end
                     if not local_value_9 then
-                      if argument_4:find("����� ���������", 1, true) then
+                      if argument_4:find("Сдать бензопилу", 1, true) then
                         local_value_12(true)
                       end
                     end
@@ -26016,13 +26016,13 @@ function _G.BorcadeInitSawmill()
                   local_value_9 = nil
                   local_value_10 = 0
                   for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                    if loop_key_0:find("����� ���������", 1, true) then
+                    if loop_key_0:find("Взять бензопилу", 1, true) then
                       local_value_9 = local_value_10
                     end
                     local_value_10 = local_value_10 + 1
                   end
                   if not local_value_9 then
-                    if argument_4:find("����� ���������", 1, true) then
+                    if argument_4:find("Сдать бензопилу", 1, true) then
                       local_value_12(true)
                     end
                   end
@@ -26043,10 +26043,10 @@ function _G.BorcadeInitSawmill()
               return
             end
             if _t7.pendingDlg == "sat" then
-              if argument_4:find("�������", 1, true) then
+              if argument_4:find("сытость", 1, true) then
                 _t7.pendingDlg = nil
                 local_value_6 = _t7
-                local_value_7 = tonumber(argument_4:match("�������:%s*{%x+}(%d+)")) or _t7.satiety
+                local_value_7 = tonumber(argument_4:match("сытость:%s*{%x+}(%d+)")) or _t7.satiety
                 local_value_6.satiety = local_value_7
                 lua_thread.create(function()
                   wait(200)
@@ -26062,13 +26062,13 @@ function _G.BorcadeInitSawmill()
                   local_value_9 = nil
                   local_value_10 = 0
                   for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                    if loop_key_0:find("����� ���������", 1, true) then
+                    if loop_key_0:find("Взять бензопилу", 1, true) then
                       local_value_9 = local_value_10
                     end
                     local_value_10 = local_value_10 + 1
                   end
                   if not local_value_9 then
-                    if argument_4:find("����� ���������", 1, true) then
+                    if argument_4:find("Сдать бензопилу", 1, true) then
                       local_value_12(true)
                     end
                   end
@@ -26095,13 +26095,13 @@ function _G.BorcadeInitSawmill()
                 local_value_9 = nil
                 local_value_10 = 0
                 for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                  if loop_key_0:find("����� ���������", 1, true) then
+                  if loop_key_0:find("Взять бензопилу", 1, true) then
                     local_value_9 = local_value_10
                   end
                   local_value_10 = local_value_10 + 1
                 end
                 if not local_value_9 then
-                  if argument_4:find("����� ���������", 1, true) then
+                  if argument_4:find("Сдать бензопилу", 1, true) then
                     local_value_12(true)
                   end
                 end
@@ -26123,7 +26123,7 @@ function _G.BorcadeInitSawmill()
           end
           local local_value_1
           if argument_1 then
-            if argument_1:find("�������", 1, true) then
+            if argument_1:find("Сытость", 1, true) then
               if self == local_value_2 then
                 if _t7.pendingDlg == "exit" then
                   _t7.pendingDlg = nil
@@ -26135,10 +26135,10 @@ function _G.BorcadeInitSawmill()
                   return local_value_4
                 end
                 if _t7.pendingDlg == "sat" then
-                  if argument_4:find("�������", 1, true) then
+                  if argument_4:find("сытость", 1, true) then
                     _t7.pendingDlg = nil
                     local_value_6 = _t7
-                    local_value_7 = tonumber(argument_4:match("�������:%s*{%x+}(%d+)")) or _t7.satiety
+                    local_value_7 = tonumber(argument_4:match("сытость:%s*{%x+}(%d+)")) or _t7.satiety
                     local_value_6.satiety = local_value_7
                     lua_thread.create(function()
                       wait(200)
@@ -26154,13 +26154,13 @@ function _G.BorcadeInitSawmill()
                       local_value_9 = nil
                       local_value_10 = 0
                       for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                        if loop_key_0:find("����� ���������", 1, true) then
+                        if loop_key_0:find("Взять бензопилу", 1, true) then
                           local_value_9 = local_value_10
                         end
                         local_value_10 = local_value_10 + 1
                       end
                       if not local_value_9 then
-                        if argument_4:find("����� ���������", 1, true) then
+                        if argument_4:find("Сдать бензопилу", 1, true) then
                           local_value_12(true)
                         end
                       end
@@ -26187,13 +26187,13 @@ function _G.BorcadeInitSawmill()
                     local_value_9 = nil
                     local_value_10 = 0
                     for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                      if loop_key_0:find("����� ���������", 1, true) then
+                      if loop_key_0:find("Взять бензопилу", 1, true) then
                         local_value_9 = local_value_10
                       end
                       local_value_10 = local_value_10 + 1
                     end
                     if not local_value_9 then
-                      if argument_4:find("����� ���������", 1, true) then
+                      if argument_4:find("Сдать бензопилу", 1, true) then
                         local_value_12(true)
                       end
                     end
@@ -26214,10 +26214,10 @@ function _G.BorcadeInitSawmill()
                 return
               end
               if _t7.pendingDlg == "sat" then
-                if argument_4:find("�������", 1, true) then
+                if argument_4:find("сытость", 1, true) then
                   _t7.pendingDlg = nil
                   local_value_6 = _t7
-                  local_value_7 = tonumber(argument_4:match("�������:%s*{%x+}(%d+)")) or _t7.satiety
+                  local_value_7 = tonumber(argument_4:match("сытость:%s*{%x+}(%d+)")) or _t7.satiety
                   local_value_6.satiety = local_value_7
                   lua_thread.create(function()
                     wait(200)
@@ -26233,13 +26233,13 @@ function _G.BorcadeInitSawmill()
                     local_value_9 = nil
                     local_value_10 = 0
                     for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                      if loop_key_0:find("����� ���������", 1, true) then
+                      if loop_key_0:find("Взять бензопилу", 1, true) then
                         local_value_9 = local_value_10
                       end
                       local_value_10 = local_value_10 + 1
                     end
                     if not local_value_9 then
-                      if argument_4:find("����� ���������", 1, true) then
+                      if argument_4:find("Сдать бензопилу", 1, true) then
                         local_value_12(true)
                       end
                     end
@@ -26266,13 +26266,13 @@ function _G.BorcadeInitSawmill()
                   local_value_9 = nil
                   local_value_10 = 0
                   for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                    if loop_key_0:find("����� ���������", 1, true) then
+                    if loop_key_0:find("Взять бензопилу", 1, true) then
                       local_value_9 = local_value_10
                     end
                     local_value_10 = local_value_10 + 1
                   end
                   if not local_value_9 then
-                    if argument_4:find("����� ���������", 1, true) then
+                    if argument_4:find("Сдать бензопилу", 1, true) then
                       local_value_12(true)
                     end
                   end
@@ -26292,7 +26292,7 @@ function _G.BorcadeInitSawmill()
               end
               return
             end
-            if argument_1:find("���", 1, true) then
+            if argument_1:find("Куш", 1, true) then
               if self == local_value_2 then
                 if _t7.pendingDlg == "exit" then
                   _t7.pendingDlg = nil
@@ -26304,10 +26304,10 @@ function _G.BorcadeInitSawmill()
                   return local_value_4
                 end
                 if _t7.pendingDlg == "sat" then
-                  if argument_4:find("�������", 1, true) then
+                  if argument_4:find("сытость", 1, true) then
                     _t7.pendingDlg = nil
                     local_value_6 = _t7
-                    local_value_7 = tonumber(argument_4:match("�������:%s*{%x+}(%d+)")) or _t7.satiety
+                    local_value_7 = tonumber(argument_4:match("сытость:%s*{%x+}(%d+)")) or _t7.satiety
                     local_value_6.satiety = local_value_7
                     lua_thread.create(function()
                       wait(200)
@@ -26323,13 +26323,13 @@ function _G.BorcadeInitSawmill()
                       local_value_9 = nil
                       local_value_10 = 0
                       for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                        if loop_key_0:find("����� ���������", 1, true) then
+                        if loop_key_0:find("Взять бензопилу", 1, true) then
                           local_value_9 = local_value_10
                         end
                         local_value_10 = local_value_10 + 1
                       end
                       if not local_value_9 then
-                        if argument_4:find("����� ���������", 1, true) then
+                        if argument_4:find("Сдать бензопилу", 1, true) then
                           local_value_12(true)
                         end
                       end
@@ -26356,13 +26356,13 @@ function _G.BorcadeInitSawmill()
                     local_value_9 = nil
                     local_value_10 = 0
                     for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                      if loop_key_0:find("����� ���������", 1, true) then
+                      if loop_key_0:find("Взять бензопилу", 1, true) then
                         local_value_9 = local_value_10
                       end
                       local_value_10 = local_value_10 + 1
                     end
                     if not local_value_9 then
-                      if argument_4:find("����� ���������", 1, true) then
+                      if argument_4:find("Сдать бензопилу", 1, true) then
                         local_value_12(true)
                       end
                     end
@@ -26383,10 +26383,10 @@ function _G.BorcadeInitSawmill()
                 return
               end
               if _t7.pendingDlg == "sat" then
-                if argument_4:find("�������", 1, true) then
+                if argument_4:find("сытость", 1, true) then
                   _t7.pendingDlg = nil
                   local_value_6 = _t7
-                  local_value_7 = tonumber(argument_4:match("�������:%s*{%x+}(%d+)")) or _t7.satiety
+                  local_value_7 = tonumber(argument_4:match("сытость:%s*{%x+}(%d+)")) or _t7.satiety
                   local_value_6.satiety = local_value_7
                   lua_thread.create(function()
                     wait(200)
@@ -26402,13 +26402,13 @@ function _G.BorcadeInitSawmill()
                     local_value_9 = nil
                     local_value_10 = 0
                     for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                      if loop_key_0:find("����� ���������", 1, true) then
+                      if loop_key_0:find("Взять бензопилу", 1, true) then
                         local_value_9 = local_value_10
                       end
                       local_value_10 = local_value_10 + 1
                     end
                     if not local_value_9 then
-                      if argument_4:find("����� ���������", 1, true) then
+                      if argument_4:find("Сдать бензопилу", 1, true) then
                         local_value_12(true)
                       end
                     end
@@ -26435,13 +26435,13 @@ function _G.BorcadeInitSawmill()
                   local_value_9 = nil
                   local_value_10 = 0
                   for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                    if loop_key_0:find("����� ���������", 1, true) then
+                    if loop_key_0:find("Взять бензопилу", 1, true) then
                       local_value_9 = local_value_10
                     end
                     local_value_10 = local_value_10 + 1
                   end
                   if not local_value_9 then
-                    if argument_4:find("����� ���������", 1, true) then
+                    if argument_4:find("Сдать бензопилу", 1, true) then
                       local_value_12(true)
                     end
                   end
@@ -26461,11 +26461,11 @@ function _G.BorcadeInitSawmill()
               end
               return
             end
-            local_value_14("����������: ������ �������")
+            local_value_14("Остановлен: диалог сервера")
             local_value_1 = true
             return local_value_1
           end
-          local_value_14("����������: ������ �������")
+          local_value_14("Остановлен: диалог сервера")
           local_value_1 = true
           return local_value_1
         end
@@ -26480,10 +26480,10 @@ function _G.BorcadeInitSawmill()
             return local_value_4
           end
           if _t7.pendingDlg == "sat" then
-            if argument_4:find("�������", 1, true) then
+            if argument_4:find("сытость", 1, true) then
               _t7.pendingDlg = nil
               local_value_6 = _t7
-              local_value_7 = tonumber(argument_4:match("�������:%s*{%x+}(%d+)")) or _t7.satiety
+              local_value_7 = tonumber(argument_4:match("сытость:%s*{%x+}(%d+)")) or _t7.satiety
               local_value_6.satiety = local_value_7
               lua_thread.create(function()
                 wait(200)
@@ -26499,13 +26499,13 @@ function _G.BorcadeInitSawmill()
                 local_value_9 = nil
                 local_value_10 = 0
                 for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                  if loop_key_0:find("����� ���������", 1, true) then
+                  if loop_key_0:find("Взять бензопилу", 1, true) then
                     local_value_9 = local_value_10
                   end
                   local_value_10 = local_value_10 + 1
                 end
                 if not local_value_9 then
-                  if argument_4:find("����� ���������", 1, true) then
+                  if argument_4:find("Сдать бензопилу", 1, true) then
                     local_value_12(true)
                   end
                 end
@@ -26532,13 +26532,13 @@ function _G.BorcadeInitSawmill()
               local_value_9 = nil
               local_value_10 = 0
               for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                if loop_key_0:find("����� ���������", 1, true) then
+                if loop_key_0:find("Взять бензопилу", 1, true) then
                   local_value_9 = local_value_10
                 end
                 local_value_10 = local_value_10 + 1
               end
               if not local_value_9 then
-                if argument_4:find("����� ���������", 1, true) then
+                if argument_4:find("Сдать бензопилу", 1, true) then
                   local_value_12(true)
                 end
               end
@@ -26559,10 +26559,10 @@ function _G.BorcadeInitSawmill()
           return
         end
         if _t7.pendingDlg == "sat" then
-          if argument_4:find("�������", 1, true) then
+          if argument_4:find("сытость", 1, true) then
             _t7.pendingDlg = nil
             local_value_6 = _t7
-            local_value_7 = tonumber(argument_4:match("�������:%s*{%x+}(%d+)")) or _t7.satiety
+            local_value_7 = tonumber(argument_4:match("сытость:%s*{%x+}(%d+)")) or _t7.satiety
             local_value_6.satiety = local_value_7
             lua_thread.create(function()
               wait(200)
@@ -26578,13 +26578,13 @@ function _G.BorcadeInitSawmill()
               local_value_9 = nil
               local_value_10 = 0
               for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                if loop_key_0:find("����� ���������", 1, true) then
+                if loop_key_0:find("Взять бензопилу", 1, true) then
                   local_value_9 = local_value_10
                 end
                 local_value_10 = local_value_10 + 1
               end
               if not local_value_9 then
-                if argument_4:find("����� ���������", 1, true) then
+                if argument_4:find("Сдать бензопилу", 1, true) then
                   local_value_12(true)
                 end
               end
@@ -26611,13 +26611,13 @@ function _G.BorcadeInitSawmill()
             local_value_9 = nil
             local_value_10 = 0
             for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-              if loop_key_0:find("����� ���������", 1, true) then
+              if loop_key_0:find("Взять бензопилу", 1, true) then
                 local_value_9 = local_value_10
               end
               local_value_10 = local_value_10 + 1
             end
             if not local_value_9 then
-              if argument_4:find("����� ���������", 1, true) then
+              if argument_4:find("Сдать бензопилу", 1, true) then
                 local_value_12(true)
               end
             end
@@ -26648,10 +26648,10 @@ function _G.BorcadeInitSawmill()
           return local_value_4
         end
         if _t7.pendingDlg == "sat" then
-          if argument_4:find("�������", 1, true) then
+          if argument_4:find("сытость", 1, true) then
             _t7.pendingDlg = nil
             local_value_6 = _t7
-            local_value_7 = tonumber(argument_4:match("�������:%s*{%x+}(%d+)")) or _t7.satiety
+            local_value_7 = tonumber(argument_4:match("сытость:%s*{%x+}(%d+)")) or _t7.satiety
             local_value_6.satiety = local_value_7
             lua_thread.create(function()
               wait(200)
@@ -26667,13 +26667,13 @@ function _G.BorcadeInitSawmill()
               local_value_9 = nil
               local_value_10 = 0
               for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-                if loop_key_0:find("����� ���������", 1, true) then
+                if loop_key_0:find("Взять бензопилу", 1, true) then
                   local_value_9 = local_value_10
                 end
                 local_value_10 = local_value_10 + 1
               end
               if not local_value_9 then
-                if argument_4:find("����� ���������", 1, true) then
+                if argument_4:find("Сдать бензопилу", 1, true) then
                   local_value_12(true)
                 end
               end
@@ -26700,13 +26700,13 @@ function _G.BorcadeInitSawmill()
             local_value_9 = nil
             local_value_10 = 0
             for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-              if loop_key_0:find("����� ���������", 1, true) then
+              if loop_key_0:find("Взять бензопилу", 1, true) then
                 local_value_9 = local_value_10
               end
               local_value_10 = local_value_10 + 1
             end
             if not local_value_9 then
-              if argument_4:find("����� ���������", 1, true) then
+              if argument_4:find("Сдать бензопилу", 1, true) then
                 local_value_12(true)
               end
             end
@@ -26727,10 +26727,10 @@ function _G.BorcadeInitSawmill()
         return
       end
       if _t7.pendingDlg == "sat" then
-        if argument_4:find("�������", 1, true) then
+        if argument_4:find("сытость", 1, true) then
           _t7.pendingDlg = nil
           local_value_6 = _t7
-          local_value_7 = tonumber(argument_4:match("�������:%s*{%x+}(%d+)")) or _t7.satiety
+          local_value_7 = tonumber(argument_4:match("сытость:%s*{%x+}(%d+)")) or _t7.satiety
           local_value_6.satiety = local_value_7
           lua_thread.create(function()
             wait(200)
@@ -26746,13 +26746,13 @@ function _G.BorcadeInitSawmill()
             local_value_9 = nil
             local_value_10 = 0
             for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-              if loop_key_0:find("����� ���������", 1, true) then
+              if loop_key_0:find("Взять бензопилу", 1, true) then
                 local_value_9 = local_value_10
               end
               local_value_10 = local_value_10 + 1
             end
             if not local_value_9 then
-              if argument_4:find("����� ���������", 1, true) then
+              if argument_4:find("Сдать бензопилу", 1, true) then
                 local_value_12(true)
               end
             end
@@ -26779,13 +26779,13 @@ function _G.BorcadeInitSawmill()
           local_value_9 = nil
           local_value_10 = 0
           for loop_key_0 in (argument_4 .. "\n"):gmatch("(.-)\n") do
-            if loop_key_0:find("����� ���������", 1, true) then
+            if loop_key_0:find("Взять бензопилу", 1, true) then
               local_value_9 = local_value_10
             end
             local_value_10 = local_value_10 + 1
           end
           if not local_value_9 then
-            if argument_4:find("����� ���������", 1, true) then
+            if argument_4:find("Сдать бензопилу", 1, true) then
               local_value_12(true)
             end
           end
@@ -26807,9 +26807,9 @@ function _G.BorcadeInitSawmill()
     end
   end
   function local_table_3:onServerMessage(argument_0)
-    if argument_0:find("�� ���������� ���������", 1, true) then
+    if argument_0:find("Вы арендовали бензопилу", 1, true) then
       local_value_12(true)
-    elseif argument_0:find("�� �������� �������", 1, true) then
+    elseif argument_0:find("Вы получили тележку", 1, true) then
       local local_value_0 = _t7
       _t7.game = nil
       local_value_0.cart = true
@@ -26831,7 +26831,7 @@ function _G.BorcadeInitSawmill()
         }
       end
       _t7.myTree = nil
-    elseif argument_0:find("�� ����� �����", 1, true) then
+    elseif argument_0:find("Вы сдали дрова", 1, true) then
       local local_value_3 = _t7
       _t7.noJumpUntil = os.clock() + 4
       local_value_3.cart = false
@@ -26842,16 +26842,16 @@ function _G.BorcadeInitSawmill()
         helper_10("cart")
         helper_7()
       end
-    elseif argument_0:find("������� �������� �������", 1, true) then
+    elseif argument_0:find("Сначала отнесите тележку", 1, true) then
       _t7.cart = true
-    elseif argument_0:find("�� ��� ������ �������", 1, true) then
+    elseif argument_0:find("Вы уже несете тележку", 1, true) then
       _t7.cart = true
-    elseif argument_0:find("�������� ������� � �������", 1, true) then
+    elseif argument_0:find("Заберите тележку с дровами", 1, true) then
       _t7.needLooseCart = true
       if _t7.target then
         _t7.lastTree = _t7.lastTree or {x = _t7.target.cx, y = _t7.target.cy}
       end
-    elseif argument_0:find("������� ������� ���� 20%", 1, true) then
+    elseif argument_0:find("уровень сытости ниже 20%", 1, true) then
       _t7.satiety = math.min(_t7.satiety or 19, 19)
     end
   end
@@ -27333,7 +27333,7 @@ function _G.BorcadeInitSawmill()
                 if local_value_7 then
                   local local_value_10 = getDistanceBetweenCoords3d(local_value_7, local_value_8, local_value_9, local_value_0, local_value_1, local_value_2)
                   if 15 <= local_value_10 then
-                    local_value_14("�������� ������� (" .. string.format("%.1f", local_value_10) .. " �)")
+                    local_value_14("телепорт сервера (" .. string.format("%.1f", local_value_10) .. " м)")
                   end
                   return
                 end
@@ -27352,12 +27352,12 @@ function _G.BorcadeInitSawmill()
   end
   function local_table_3.onConnectionClosed()
     if local_value_5 then
-      local_value_14("���������� �������")
+      local_value_14("соединение закрыто")
     end
   end
   function local_table_3.onQuit()
     if local_value_5 then
-      local_value_14("����� �� ����")
+      local_value_14("выход из игры")
     end
   end
   local function helper_41(argument_0, argument_1)
@@ -27394,7 +27394,7 @@ function _G.BorcadeInitSawmill()
           return _t7.saw
         end, 5000) then
           _t7.pendingDlg = nil
-          helper_4("���� ����� �� �����, ������")
+          helper_4("пилу взять не вышло, повтор")
         end
         return
       end
@@ -27406,7 +27406,7 @@ function _G.BorcadeInitSawmill()
       return _t7.saw
     end, 5000) then
       _t7.pendingDlg = nil
-      helper_4("���� ����� �� �����, ������")
+      helper_4("пилу взять не вышло, повтор")
     end
   end
   local function helper_44()
@@ -27483,7 +27483,7 @@ function _G.BorcadeInitSawmill()
     for _i0 = 0, 2047 do
       if sampIs3dTextDefined(_i0) then
         local local_value_0, local_value_1, local_value_2, local_value_3, local_value_4 = sampGet3dTextInfoById(_i0)
-        if local_value_0:find("������", 1, true) then
+        if local_value_0:find("Дерево", 1, true) then
           local_table_0[#local_table_0 + 1] = {
             x = local_value_2,
             y = local_value_3,
@@ -27553,7 +27553,7 @@ function _G.BorcadeInitSawmill()
     end
     local local_table_0 = {}
     for loop_key_1, local_value_4 in ipairs(local_value_0) do
-      if local_value_4.text:find("�������� ��� �����", 1, true) then
+      if local_value_4.text:find("Доступно для рубки", 1, true) then
         local local_value_5, local_value_6, local_value_7, local_value_9, local_value_10, local_value_11, local_value_12, local_value_13, local_value_14, local_value_15, local_value_16
         if self then
           if getDistanceBetweenCoords2d(self.x, self.y, local_value_4.x, local_value_4.y) < 8 then
@@ -27736,7 +27736,7 @@ function _G.BorcadeInitSawmill()
     local local_value_1 = 0
     for loop_key_0, local_value_2 in ipairs(local_value_29()) do
       if getDistanceBetweenCoords2d(self, argument_0, local_value_2.x, local_value_2.y) < 8 then
-        if local_value_2.text:find("�������� ��� �����", 1, true) then
+        if local_value_2.text:find("Доступно для рубки", 1, true) then
           return false
         end
         if local_value_2.text:find(local_value_0, 1, true) then
@@ -27777,12 +27777,12 @@ function _G.BorcadeInitSawmill()
               _t7.treeSwitchImmediate = true
               _t7.treeNextPlayerCheck = local_value_0 + 0.25
               _t7.treeNoBackup = false
-              helper_4("������ ������, ������������ �� ��������")
+              helper_4("дерево заняли, переключаюсь на запасное")
               return "switched"
             end
             _t7.treeNoBackup = true
             _t7.treeNextPlayerCheck = local_value_0 + 1
-            helper_4("����� � ������� �����, ��������� �������� �������� ���� ���")
+            helper_4("рядом с деревом игрок, свободных запасных деревьев пока нет")
             return "blocked"
           end
           return "clear"
@@ -27957,7 +27957,7 @@ function _G.BorcadeInitSawmill()
                             if tonumber(local_value_7.currentPosition) ~= -1 then
                               if not _t7.cart then
                                 _t7.holdUntil = math.max(_t7.holdUntil or 0, os.clock() + 8)
-                                helper_2("��������� ���� ������: ���� �� ����� �� 8 �, ��� �������")
+                                helper_2("последний срез сделан: стою на месте до 8 с, жду тележку")
                               end
                             end
                           end
@@ -28120,7 +28120,7 @@ function _G.BorcadeInitSawmill()
       end
       if local_value_36 then
         local_value_40 = argument_0
-        helper_2("hit(): ������� ���� ��� �����������, ��������� ��������� � �������")
+        helper_2("hit(): прошлый срез ещё закрывается, следующий поставлен в очередь")
         return
       end
       local_value_36 = true
@@ -28190,7 +28190,7 @@ function _G.BorcadeInitSawmill()
               helper_2(("Arizona turnEnd not acknowledged after attempt %d"):format(_i0))
               wait(200)
             end
-            helper_2(("������ %s/%s: ���� %d �, turnDone=%s"):format(tostring(argument_0.stage), tostring(argument_0.total), local_value_12, tostring(local_value_41)))
+            helper_2(("надрез %s/%s: стою %d с, turnDone=%s"):format(tostring(argument_0.stage), tostring(argument_0.total), local_value_12, tostring(local_value_41)))
             local local_value_16 = os.clock() + local_value_12
             while local_value_5 do
               if _t7.cart then
@@ -28722,10 +28722,10 @@ function _G.BorcadeInitSawmill()
               if local_value_52 then
                 goto label_22
               end
-              local_value_61 = "������ �� �������, ���� ������"
+              local_value_61 = "дерево не рубится, беру другое"
               goto label_23
               ::label_22::
-              local_value_61 = "������ ������ ������ �������, ���� ������"
+              local_value_61 = "дерево занято другим игроком, беру другое"
               ::label_23::
               local_value_60(local_value_61)
               do
@@ -28869,7 +28869,7 @@ function _G.BorcadeInitSawmill()
               wait(0)
               goto label_1
               ::label_72::
-              helper_4("����� �������, ��� ������ ������")
+              helper_4("рубка зависла, ищу дерево заново")
               do
                 return
               end
@@ -28880,7 +28880,7 @@ function _G.BorcadeInitSawmill()
               goto label_51
               ::label_47::
               local_value_78, local_value_79, local_value_80, local_value_81 = sampGet3dTextInfoById(local_value_77)
-              if local_value_78:find("��������", 1, true) then
+              if local_value_78:find("Срублено", 1, true) then
                 goto label_48
               end
               goto label_51
@@ -28890,7 +28890,7 @@ function _G.BorcadeInitSawmill()
               end
               goto label_51
               ::label_49::
-              helper_2("������ �������� ��� �������, ���������")
+              helper_2("дерево срублено без тележки, следующее")
               do
                 return
               end
@@ -28910,7 +28910,7 @@ function _G.BorcadeInitSawmill()
             end
             return
           end
-          helper_4("��������� ������ ������, ��������� �������� ���")
+          helper_4("выбранное дерево заняли, свободных деревьев нет")
           wait(500)
           return
         end
@@ -29379,10 +29379,10 @@ function _G.BorcadeInitSawmill()
           if local_value_52 then
             goto label_22
           end
-          local_value_61 = "������ �� �������, ���� ������"
+          local_value_61 = "дерево не рубится, беру другое"
           goto label_23
           ::label_22::
-          local_value_61 = "������ ������ ������ �������, ���� ������"
+          local_value_61 = "дерево занято другим игроком, беру другое"
           ::label_23::
           local_value_60(local_value_61)
           do
@@ -29526,7 +29526,7 @@ function _G.BorcadeInitSawmill()
           wait(0)
           goto label_1
           ::label_72::
-          helper_4("����� �������, ��� ������ ������")
+          helper_4("рубка зависла, ищу дерево заново")
           do
             return
           end
@@ -29537,7 +29537,7 @@ function _G.BorcadeInitSawmill()
           goto label_51
           ::label_47::
           local_value_78, local_value_79, local_value_80, local_value_81 = sampGet3dTextInfoById(local_value_77)
-          if local_value_78:find("��������", 1, true) then
+          if local_value_78:find("Срублено", 1, true) then
             goto label_48
           end
           goto label_51
@@ -29547,7 +29547,7 @@ function _G.BorcadeInitSawmill()
           end
           goto label_51
           ::label_49::
-          helper_2("������ �������� ��� �������, ���������")
+          helper_2("дерево срублено без тележки, следующее")
           do
             return
           end
@@ -30032,10 +30032,10 @@ function _G.BorcadeInitSawmill()
         if local_value_52 then
           goto label_22
         end
-        local_value_61 = "������ �� �������, ���� ������"
+        local_value_61 = "дерево не рубится, беру другое"
         goto label_23
         ::label_22::
-        local_value_61 = "������ ������ ������ �������, ���� ������"
+        local_value_61 = "дерево занято другим игроком, беру другое"
         ::label_23::
         local_value_60(local_value_61)
         do
@@ -30179,7 +30179,7 @@ function _G.BorcadeInitSawmill()
         wait(0)
         goto label_1
         ::label_72::
-        helper_4("����� �������, ��� ������ ������")
+        helper_4("рубка зависла, ищу дерево заново")
         do
           return
         end
@@ -30190,7 +30190,7 @@ function _G.BorcadeInitSawmill()
         goto label_51
         ::label_47::
         local_value_78, local_value_79, local_value_80, local_value_81 = sampGet3dTextInfoById(local_value_77)
-        if local_value_78:find("��������", 1, true) then
+        if local_value_78:find("Срублено", 1, true) then
           goto label_48
         end
         goto label_51
@@ -30200,7 +30200,7 @@ function _G.BorcadeInitSawmill()
         end
         goto label_51
         ::label_49::
-        helper_2("������ �������� ��� �������, ���������")
+        helper_2("дерево срублено без тележки, следующее")
         do
           return
         end
@@ -30220,7 +30220,7 @@ function _G.BorcadeInitSawmill()
       end
       return
     end
-    helper_4("��������� �������� ���, ������� �����")
+    helper_4("свободных деревьев нет, повторю поиск")
     wait(3000)
   end
   local function helper_52()
@@ -30233,7 +30233,7 @@ function _G.BorcadeInitSawmill()
     _t7.nextSatCheck = os.clock() + 240 + math.random(180)
   end
   local function helper_53()
-    local local_value_0 = "������� %d%%, ��� � ������"
+    local local_value_0 = "сытость %d%%, иду к ларьку"
     helper_4(local_value_0:format(_t7.satiety or 0))
     local local_value_1 = _t7
     _t7.hotdogPrice = nil
@@ -30256,7 +30256,7 @@ function _G.BorcadeInitSawmill()
         if not helper_41(function()
           return _t7.satiety ~= local_value_2
         end, 3000) then
-          helper_4("���-��� �� �������, �������� ����� 3 ���")
+          helper_4("хот-дог не купился, попробую через 3 мин")
           _t7.eatBlockedUntil = os.clock() + 180
           break
         end
@@ -30286,7 +30286,7 @@ function _G.BorcadeInitSawmill()
       _t7.frozen = false
       return
     end
-    helper_4("���� ������ �� ���������, �������� ����� 2 ���")
+    helper_4("меню ларька не открылось, попробую через 2 мин")
     _t7.eatBlockedUntil = os.clock() + 120
   end
   local function helper_54()
@@ -30336,7 +30336,7 @@ function _G.BorcadeInitSawmill()
     end
     if not local_value_1 then
       if local_value_0 then
-        helper_2("loose cart: ��� ���������� ������� � ���������� ������ (������ ��� �������)")
+        helper_2("loose cart: нет подходящей тележки у последнего дерева (далеко или исчезла)")
       end
       local local_value_6 = _t7
       _t7.needLooseCart = false
@@ -30371,13 +30371,13 @@ function _G.BorcadeInitSawmill()
         _t7.stolenLooseCartId = nil
         local_value_1.takingLooseCartId = nil
         _t7.abortLooseCartWalk = false
-        helper_4("������� ������ ������ �����, ����������� � �����")
+        helper_4("тележку забрал другой игрок, возвращаюсь к рубке")
         return false
       end
-      helper_4("������� ������� � ������")
+      helper_4("забираю тележку у дерева")
       local local_value_0 = _t7.cartViaReturn and _t2.RETURN_POINT or nil
       _t7.cartViaReturn = false
-      local local_value_1 = "loose cart: ��� � �������, d=%.0f �������=%ds via=%s"
+      local local_value_1 = "loose cart: иду к тележке, d=%.0f возраст=%ds via=%s"
       helper_2(local_value_1:format(helper_22(argument_0.x, argument_0.y), os.time() - (argument_0.t or os.time()), tostring(local_value_0 ~= nil)))
       local local_value_2 = local_value_31(argument_0.x, argument_0.y, 1, 60, nil, nil, local_value_0)
       if helper_0() then
@@ -30437,7 +30437,7 @@ function _G.BorcadeInitSawmill()
         if 3 <= local_value_3.fails then
           _t7.looseCarts[argument_0.id] = nil
           local_value_13()
-          helper_2("loose cart: �� ������� ����� ������, ������� �������")
+          helper_2("loose cart: не удалось дойти трижды, забываю тележку")
         end
       end
       _t7.takingLooseCartId = nil
@@ -30560,7 +30560,7 @@ function _G.BorcadeInitSawmill()
       end
       local local_value_4 = self[local_value_0]
       if 1.5 < local_value_1 then
-        helper_2(("������� %s: ��� � ��������� ����� %d/%d (%.0f �)"):format(argument_0, local_value_0, #self, local_value_1))
+        helper_2(("маршрут %s: иду к ближайшей точке %d/%d (%.0f м)"):format(argument_0, local_value_0, #self, local_value_1))
         local local_value_6 = local_value_31(local_value_4[1], local_value_4[2], 1.5, 60)
         if not local_value_6 then
           if local_value_5 then
@@ -30570,7 +30570,7 @@ function _G.BorcadeInitSawmill()
         if local_value_6 then
           return local_value_0
         end
-        helper_2(("������� %s: �� ����� �� ��������"):format(argument_0))
+        helper_2(("маршрут %s: не дошёл до маршрута"):format(argument_0))
         return nil
       end
       return local_value_0
@@ -30610,7 +30610,7 @@ function _G.BorcadeInitSawmill()
             end
             _t7.camPrepared = true
             _t7.cartCamReady = true
-            helper_2("�����: ������ ������������, ��� � ����� �����")
+            helper_2("сдача: камера подготовлена, иду к точке сдачи")
           end
           local local_value_1 = _t2.SDACHA
           local local_table_0 = {
@@ -30619,41 +30619,41 @@ function _G.BorcadeInitSawmill()
             z = local_value_1.z,
           }
           local local_value_2 = _t2.ROUTE_TO_DELIVERY
-          local local_value_3 = _t2.joinRecordedRoute(local_value_2, "� �����")
+          local local_value_3 = _t2.joinRecordedRoute(local_value_2, "к сдаче")
           if local_value_3 then
             local local_value_4 = _t2.recordedPath(local_value_2, local_value_3)
             local_value_4[#local_value_4 + 1] = {local_value_1.x, local_value_1.y}
             if not local_value_31(local_value_1.x, local_value_1.y, 1, 90, local_value_4, local_value_1.z) then
-              helper_2("�����: ������� � ����� ����� �� ������� �� �����")
+              helper_2("сдача: маршрут к точке сдачи не пройден до конца")
             end
           else
-            helper_2("�����: �� ���� ����� �� �������, ��� � ����� ����� ������� ��������")
+            helper_2("сдача: не смог выйти на маршрут, иду к точке сдачи обычным способом")
           end
           if local_value_31(local_table_0.x, local_table_0.y, 1, 90) then
-            helper_2("�����: ����� �� �����, ��� ����� �������")
+            helper_2("сдача: дошёл до точки, жду приёма тележки")
             local local_value_6, local_value_7, local_value_8, local_value_9, local_value_10, local_value_12, local_value_13, local_value_14, local_value_15, local_value_16, local_value_17, local_value_18, local_value_19, local_value_20, local_value_21, local_value_22, local_value_23, local_value_24, local_value_25, local_value_26, local_value_27, local_value_32, local_value_33, local_value_34, local_value_35, local_value_36, local_value_37, local_value_38, local_value_39, local_value_40, local_value_41, local_value_42, local_value_43, local_value_44, local_value_45, local_value_46, local_value_47
             if helper_41(function()
               return not _t7.cart
             end, 3000) then
               _t7.cartCamReady = false
-              helper_2("�����: ������� �����, ����������� � ������")
+              helper_2("сдача: тележка сдана, возвращаюсь к работе")
               helper_14(1)
               helper_15(false)
               wait(500)
               pcall(setCameraBehindPlayer)
               wait(300)
-              helper_2("��� ������� � ���� �� ����������� ��������")
+              helper_2("иду обратно к лесу по записанному маршруту")
               local_value_6 = _t2.RETURN_POINT
               local_value_7 = _t2.ROUTE_FROM_DELIVERY
               local_value_8 = local_value_7[#local_value_7]
               local_value_9 = helper_54()
               if local_value_9 then
                 local_value_10 = false
-                local_value_12 = _t2.joinRecordedRoute(local_value_7, "�������")
+                local_value_12 = _t2.joinRecordedRoute(local_value_7, "обратно")
                 if local_value_12 then
                   local_value_10 = local_value_31(local_value_8[1], local_value_8[2], 1, 90, _t2.recordedPath(local_value_7, local_value_12), local_value_8[3])
                 end
-                helper_2(("����� ����� ��� �� ���������� ��������, d=%.0f"):format(helper_22(local_value_9.x, local_value_9.y)))
+                helper_2(("после сдачи иду за оставшейся тележкой, d=%.0f"):format(helper_22(local_value_9.x, local_value_9.y)))
                 _t7.cartViaReturn = not local_value_10
                 _t7.camPrepared = false
                 _t7.camFix = 0
@@ -30681,7 +30681,7 @@ function _G.BorcadeInitSawmill()
                   y = local_value_13.cy,
                 }
                 local_value_14 = nil
-                local_value_15 = _t2.joinRecordedRoute(local_value_7, "�������")
+                local_value_15 = _t2.joinRecordedRoute(local_value_7, "обратно")
                 if local_value_15 then
                   local_value_16 = _t2.recordedPath(local_value_7, local_value_15)
                   if local_value_28 then
@@ -30716,13 +30716,13 @@ function _G.BorcadeInitSawmill()
                         local_value_16[#local_value_16 + 1] = {local_value_13.x, local_value_13.y}
                       end
                       local_value_14 = local_value_16
-                      helper_2(("�������� ������� + ���� �� ������: %d �����, ��� ���������"):format(#local_value_16))
+                      helper_2(("обратный маршрут + путь до дерева: %d точек, без остановки"):format(#local_value_16))
                     else
-                      helper_2("���� �� ����� �������� �� ������ �� ��������, ����� ������� ��������")
+                      helper_2("путь от конца маршрута до дерева не построен, дойду обычным способом")
                       local_value_31(local_value_8[1], local_value_8[2], 1, 90, local_value_16, local_value_8[3])
                     end
                   else
-                    helper_2("���� �� ����� �������� �� ������ �� ��������, ����� ������� ��������")
+                    helper_2("путь от конца маршрута до дерева не построен, дойду обычным способом")
                     local_value_31(local_value_8[1], local_value_8[2], 1, 90, local_value_16, local_value_8[3])
                   end
                 end
@@ -30761,7 +30761,7 @@ function _G.BorcadeInitSawmill()
               else
                 _t7.treeSeeking = false
                 _t7.target = nil
-                local_value_47 = _t2.joinRecordedRoute(local_value_7, "�������")
+                local_value_47 = _t2.joinRecordedRoute(local_value_7, "обратно")
                 if local_value_47 then
                   local_value_46 = local_value_31(local_value_8[1], local_value_8[2], 1, 90, _t2.recordedPath(local_value_7, local_value_47), local_value_8[3])
                 else
@@ -30773,30 +30773,30 @@ function _G.BorcadeInitSawmill()
               end
               return
             end
-            helper_2("�����: ������� ��� �� �������, ������� ����� � ������ �����")
+            helper_2("сдача: тележку ещё не приняли, подхожу ближе к центру точки")
             local_value_31(local_table_0.x, local_table_0.y, 0.3, 10)
             if helper_41(function()
               return not _t7.cart
             end, 7000) then
               _t7.cartCamReady = false
-              helper_2("�����: ������� �����, ����������� � ������")
+              helper_2("сдача: тележка сдана, возвращаюсь к работе")
               helper_14(1)
               helper_15(false)
               wait(500)
               pcall(setCameraBehindPlayer)
               wait(300)
-              helper_2("��� ������� � ���� �� ����������� ��������")
+              helper_2("иду обратно к лесу по записанному маршруту")
               local_value_6 = _t2.RETURN_POINT
               local_value_7 = _t2.ROUTE_FROM_DELIVERY
               local_value_8 = local_value_7[#local_value_7]
               local_value_9 = helper_54()
               if local_value_9 then
                 local_value_10 = false
-                local_value_12 = _t2.joinRecordedRoute(local_value_7, "�������")
+                local_value_12 = _t2.joinRecordedRoute(local_value_7, "обратно")
                 if local_value_12 then
                   local_value_10 = local_value_31(local_value_8[1], local_value_8[2], 1, 90, _t2.recordedPath(local_value_7, local_value_12), local_value_8[3])
                 end
-                helper_2(("����� ����� ��� �� ���������� ��������, d=%.0f"):format(helper_22(local_value_9.x, local_value_9.y)))
+                helper_2(("после сдачи иду за оставшейся тележкой, d=%.0f"):format(helper_22(local_value_9.x, local_value_9.y)))
                 _t7.cartViaReturn = not local_value_10
                 _t7.camPrepared = false
                 _t7.camFix = 0
@@ -30824,7 +30824,7 @@ function _G.BorcadeInitSawmill()
                   y = local_value_13.cy,
                 }
                 local_value_14 = nil
-                local_value_15 = _t2.joinRecordedRoute(local_value_7, "�������")
+                local_value_15 = _t2.joinRecordedRoute(local_value_7, "обратно")
                 if local_value_15 then
                   local_value_16 = _t2.recordedPath(local_value_7, local_value_15)
                   if local_value_28 then
@@ -30859,13 +30859,13 @@ function _G.BorcadeInitSawmill()
                         local_value_16[#local_value_16 + 1] = {local_value_13.x, local_value_13.y}
                       end
                       local_value_14 = local_value_16
-                      helper_2(("�������� ������� + ���� �� ������: %d �����, ��� ���������"):format(#local_value_16))
+                      helper_2(("обратный маршрут + путь до дерева: %d точек, без остановки"):format(#local_value_16))
                     else
-                      helper_2("���� �� ����� �������� �� ������ �� ��������, ����� ������� ��������")
+                      helper_2("путь от конца маршрута до дерева не построен, дойду обычным способом")
                       local_value_31(local_value_8[1], local_value_8[2], 1, 90, local_value_16, local_value_8[3])
                     end
                   else
-                    helper_2("���� �� ����� �������� �� ������ �� ��������, ����� ������� ��������")
+                    helper_2("путь от конца маршрута до дерева не построен, дойду обычным способом")
                     local_value_31(local_value_8[1], local_value_8[2], 1, 90, local_value_16, local_value_8[3])
                   end
                 end
@@ -30904,7 +30904,7 @@ function _G.BorcadeInitSawmill()
               else
                 _t7.treeSeeking = false
                 _t7.target = nil
-                local_value_47 = _t2.joinRecordedRoute(local_value_7, "�������")
+                local_value_47 = _t2.joinRecordedRoute(local_value_7, "обратно")
                 if local_value_47 then
                   local_value_46 = local_value_31(local_value_8[1], local_value_8[2], 1, 90, _t2.recordedPath(local_value_7, local_value_47), local_value_8[3])
                 else
@@ -30916,14 +30916,14 @@ function _G.BorcadeInitSawmill()
               end
               return
             end
-            helper_2("�����: ������� �� �������")
+            helper_2("сдача: тележка не принята")
             return
           end
-          helper_2("�����: �� ����� �� �����, �������")
+          helper_2("сдача: до точки не дошёл, повторю")
           wait(400)
           return
         end
-        helper_2("�����: ����� ����� (��������) �� ��������")
+        helper_2("сдача: точка сдачи (чекпоинт) не получена")
         return
       end
       return
@@ -30938,7 +30938,7 @@ function _G.BorcadeInitSawmill()
           local local_value_1, local_value_2 = pcall(isCharInAnyCar, PLAYER_PED)
           if local_value_1 then
             if local_value_2 then
-              local_value_14("���������: �������� ��� � ���������")
+              local_value_14("остановка: персонаж сел в транспорт")
               break
             end
           end
@@ -32191,7 +32191,7 @@ function _G.BorcadeInitSawmill()
     if local_value_0.enabled == "true" then
       if tostring(local_value_0.token or "") ~= "" then
         if tostring(local_value_0.chat_id or "") ~= "" then
-          pcall(_t9.telegram.send, "[Borcade Scripts | ���: ���������]\n" .. tostring(argument_0 or ""), false)
+          pcall(_t9.telegram.send, "[Borcade Scripts | БОТ: ЛЕСОПИЛКА]\n" .. tostring(argument_0 or ""), false)
         end
       end
     end
@@ -32233,11 +32233,11 @@ function _G.BorcadeInitSawmill()
           pcall(setPlayerNeverGetsTired, PLAYER_HANDLE, false)
         end
       end
-      helper_58("������: ����������\n�������: " .. tostring(argument_0 or "������ ���������") .. "\n�����: " .. tostring(helper_9(local_value_3)) .. "\n�����: " .. tostring(helper_11(local_table_6.session)) .. "\n�������: " .. tostring(local_table_6.session.carts or 0) .. "\n�����: " .. tostring(helper_5(local_table_6.session.money or 0)))
+      helper_58("Статус: ОСТАНОВЛЕН\nПричина: " .. tostring(argument_0 or "ручная остановка") .. "\nВремя: " .. tostring(helper_9(local_value_3)) .. "\nДрова: " .. tostring(helper_11(local_table_6.session)) .. "\nТележки: " .. tostring(local_table_6.session.carts or 0) .. "\nДоход: " .. tostring(helper_5(local_table_6.session.money or 0)))
       if _t9.valid then
         pcall(_t9.telemetryEnd)
       end
-      helper_3("��������� �����������" .. (argument_0 and ": " .. tostring(argument_0) or "") .. ".")
+      helper_3("Лесопилка остановлена" .. (argument_0 and ": " .. tostring(argument_0) or "") .. ".")
       if _G.BORCADE_SAWMILL then
         _G.BORCADE_SAWMILL.running = false
       end
@@ -32302,8 +32302,8 @@ function _G.BorcadeInitSawmill()
         _G.BORCADE_SAWMILL.running = true
       end
       helper_7()
-      helper_58("������: �������\n������: ������ " .. os.date("%d.%m.%Y %H:%M:%S"))
-      helper_3("��������� ��������.")
+      helper_58("Статус: ЗАПУЩЕН\nСессия: начата " .. os.date("%d.%m.%Y %H:%M:%S"))
+      helper_3("Лесопилка запущена.")
       if _t9.valid then
         pcall(_t9.telemetryStart)
       end
@@ -32311,17 +32311,17 @@ function _G.BorcadeInitSawmill()
         local local_value_0, local_value_1 = pcall(helper_57)
         if local_value_0 then
           if local_value_5 then
-            local_value_14("���� ����������")
+            local_value_14("цикл завершился")
           end
         else
           helper_2("loop fatal: " .. tostring(local_value_1))
-          local_value_14("������: " .. tostring(local_value_1))
+          local_value_14("ошибка: " .. tostring(local_value_1))
         end
       end)
       return true
     end
     local_value_26[0] = true
-    helper_3("������� ��������� ������ ����� /mine.")
+    helper_3("Сначала активируй скрипт через /mine.")
     return false
   end
   _G.BORCADE_SAWMILL = {
@@ -32334,7 +32334,7 @@ function _G.BorcadeInitSawmill()
     stop = local_value_14,
     toggle = function()
       if local_value_5 then
-        return local_value_14("������ ���������")
+        return local_value_14("ручная остановка")
       end
       return helper_59()
     end,
@@ -32364,7 +32364,7 @@ function _G.BorcadeInitSawmill()
   end
   function _G:BorcadeStopSawmillForAdmin()
     if local_value_5 then
-      return local_value_14("�������� ��������������")
+      return local_value_14("проверка администратора")
     end
     return false
   end
@@ -32384,20 +32384,20 @@ _G.BorcadeInitSawmill = nil
 local_table_23[5] = function()
   local local_value_2 = 1
   local local_table_0 = {
-    {1, "�����", "home"},
-    {2, "�����", "pick"},
-    {5, "�����", "wheat"},
-    {14, "���������", "tree"},
-    {9, "���������", "gear"},
-    {12, "������", "eye"},
-    {10, "����������", "palette"},
-    {3, "������", "shield"},
-    {4, "�������", "fork"},
-    {13, "�������", "folder"},
-    {6, "����������", "chart"},
+    {1, "Обзор", "home"},
+    {2, "Шахта", "pick"},
+    {5, "Ферма", "wheat"},
+    {14, "Лесопилка", "tree"},
+    {9, "Настройки", "gear"},
+    {12, "Визуал", "eye"},
+    {10, "Оформление", "palette"},
+    {3, "Защита", "shield"},
+    {4, "Питание", "fork"},
+    {13, "Конфиги", "folder"},
+    {6, "Статистика", "chart"},
     {7, "Telegram", "plane"},
     {15, string.char(207, 240, 238, 244, 232, 235, 252), "idcard"},
-    {11, "� ���������", "info"},
+    {11, "О программе", "info"},
   }
   local local_value_3 = local_value_1.ImVec2
   local local_value_4 = math.cos
@@ -32789,7 +32789,7 @@ local_table_23[5] = function()
     return local_value_4
   end
   local function helper_6(argument_0)
-    return (argument_0:gsub("[�-ߨ]", function(argument_0)
+    return (argument_0:gsub("[А-ЯЁ]", function(argument_0)
       local local_value_0 = argument_0:byte()
       if local_value_0 == 168 then
         return string.char(184)
@@ -32798,29 +32798,29 @@ local_table_23[5] = function()
     end))
   end
   local local_table_10 = {
-    {"������", "play", "success"},
-    {"���������", "stop", "danger"},
-    {"�����", "play", "success"},
-    {"������", "save"},
-    {"�����", "refresh", "danger"},
-    {"����", "close", "danger"},
-    {"�����", "refresh"},
-    {"������", "refresh"},
-    {"�����", "close"},
-    {"�����", "close"},
-    {"������", "eye"},
-    {"��������", "eye"},
+    {"запуст", "play", "success"},
+    {"остановит", "stop", "danger"},
+    {"старт", "play", "success"},
+    {"сохран", "save"},
+    {"сброс", "refresh", "danger"},
+    {"удал", "close", "danger"},
+    {"обнов", "refresh"},
+    {"повтор", "refresh"},
+    {"закры", "close"},
+    {"отмен", "close"},
+    {"скрыть", "eye"},
+    {"показать", "eye"},
     {"telegram", "plane"},
-    {"�������", "user"},
-    {"������", "idcard"},
-    {"������", "folder"},
-    {"�����", "folder", "accent"},
-    {"������", "folder"},
-    {"������", "save", "accent"},
-    {"�������", "chart"},
-    {"������", "gear"},
-    {"�����", "folder"},
-    {"�����", "save"},
+    {"кабинет", "user"},
+    {"профил", "idcard"},
+    {"конфиг", "folder"},
+    {"созда", "folder", "accent"},
+    {"загруз", "folder"},
+    {"примен", "save", "accent"},
+    {"статист", "chart"},
+    {"настро", "gear"},
+    {"откры", "folder"},
+    {"копир", "save"},
   }
   function _t1:autoButton(argument_0, argument_1)
     local local_value_0 = tostring(self or "")
@@ -32934,14 +32934,14 @@ local_table_23[5] = function()
     local_value_0:AddRect(local_value_3(local_value_8 - 2, local_value_9 - 2), local_value_3(local_value_8 + 34, local_value_9 + 34), helper_0("accent", 0.22 + 0.18 * local_value_7), 12, 15, 1)
     _t2.gear(local_value_0, local_value_8 + 16, local_value_9 + 16, 10, helper_0("background", 1), 1.7, _t1.spin(local_value_7))
     _t1.text(local_value_0, local_value_6 * 1.18, local_value_8 + 44, local_value_2.y + 7, helper_0("accent", 1), _t1.tx("BORCADE SCRIPTS"))
-    _t1.text(local_value_0, local_value_6 * 0.88, local_value_8 + 44, local_value_2.y + 7 + local_value_6 * 1.2 + 2, helper_0("muted", 1), _t1.tx("x CASTELLOFAM  |  ����� ����������"))
-    local local_value_10 = 54 + local_value_1.CalcTextSize(_t1.tx("x CASTELLOFAM  |  ����� ����������")).x * 0.88 + 14
+    _t1.text(local_value_0, local_value_6 * 0.88, local_value_8 + 44, local_value_2.y + 7 + local_value_6 * 1.2 + 2, helper_0("muted", 1), _t1.tx("x CASTELLOFAM  |  ЦЕНТР УПРАВЛЕНИЯ"))
+    local local_value_10 = 54 + local_value_1.CalcTextSize(_t1.tx("x CASTELLOFAM  |  ЦЕНТР УПРАВЛЕНИЯ")).x * 0.88 + 14
     local local_value_11 = local_value_2.x + local_value_4 - 10
     local local_value_12 = 24
     local local_value_13 = local_value_2.y + (local_value_5 - local_value_12) / 2
     local local_value_14 = 28
     local_value_1.SetCursorScreenPos(local_value_3(local_value_11 - local_value_14, local_value_2.y + (local_value_5 - local_value_14) / 2))
-    if _t1.squareButton("hdr_close", "close", local_value_14, false, "������� ����", "danger") then
+    if _t1.squareButton("hdr_close", "close", local_value_14, false, "Закрыть меню", "danger") then
       if argument_3 then
         argument_3()
       end
@@ -33134,7 +33134,7 @@ local_table_23[5] = function()
     if self.extra then
       if 0 < #self.extra then
         local_value_1.Dummy(local_value_3(1, 1))
-        _t1.section("�� �Ѩ �����", "clock")
+        _t1.section("ЗА ВСЁ ВРЕМЯ", "clock")
         helper_7(self.extra, argument_0)
       end
     end
@@ -33183,7 +33183,7 @@ local_table_23[5] = function()
     local_value_0:AddRectFilled(local_value_3(local_value_2.x + 7, local_value_2.y + 7), local_value_3(local_value_2.x + 33, local_value_2.y + 33), helper_0("accent", 0.2), 9)
     _t2.chart(local_value_0, local_value_2.x + 20, local_value_2.y + 20, 8, helper_0("accent", 1), 1.6)
     _t1.text(local_value_0, local_value_5 * 1.05, local_value_2.x + 42, local_value_2.y + (local_value_4 - local_value_5) / 2, helper_0("text", 1), _t1.tx(self.title or ""))
-    local local_value_6 = _t1.tx(self.running and "��������" or "�����")
+    local local_value_6 = _t1.tx(self.running and "РАБОТАЕТ" or "ПАУЗА")
     local local_value_7 = helper_4(local_value_6, true, 22)
     helper_5(local_value_0, local_value_2.x + argument_0 - local_value_7 - 8, local_value_2.y + (local_value_4 - 22) / 2, local_value_7, 22, "dot", local_value_6, self.running and "success" or "muted", self.running, 0.16)
     local_value_1.Dummy(local_value_3(argument_0, local_value_4))
@@ -33399,83 +33399,83 @@ local_table_23[5] = function()
         admin = {
           glow = true,
           glyph = "shield",
-          title = "�������������",
-          desc = "������ �� �������� � ����",
+          title = "Администратор",
+          desc = "Следит за порядком в чате",
           col = {1, 0.34, 0.42},
         },
         founder = {
           glow = true,
           glyph = "crown",
-          title = "����������",
-          desc = "����� � ������� Borcade",
+          title = "Основатель",
+          desc = "Стоял у истоков Borcade",
           col = {1, 0.78, 0.28},
         },
         premium = {
           glow = true,
           glyph = "gem",
           title = "PREMIUM",
-          desc = "������������ ������ � �������� ������",
+          desc = "Поддерживает проект и получает больше",
           col = {0.68, 0.56, 1},
         },
         verified = {
-          title = "�����������",
+          title = "Проверенный",
           glyph = "check",
-          desc = "�������� ������������",
+          desc = "Личность подтверждена",
           col = {0.38, 0.7, 1},
         },
         dev = {
-          title = "�����������",
+          title = "Разработчик",
           glyph = "code",
-          desc = "������ Borcade",
+          desc = "Делает Borcade",
           col = {0.28, 0.88, 0.78},
         },
         star = {
-          title = "������",
+          title = "Звезда",
           glyph = "star",
-          desc = "������ ������� �� �����",
+          desc = "Особая отметка за вклад",
           col = {1, 0.86, 0.34},
         },
         streak3 = {
-          title = "����� 3 ���",
+          title = "Серия 3 дня",
           glyph = "flameLine",
-          desc = "������� � ���� 3 ��� ������",
+          desc = "Заходит в игру 3 дня подряд",
           col = {1, 0.72, 0.3},
         },
         streak7 = {
-          title = "����� 7 ����",
+          title = "Серия 7 дней",
           glyph = "flame",
-          desc = "������ ��� ���������",
+          desc = "Неделя без пропусков",
           col = {1, 0.56, 0.24},
         },
         streak30 = {
           glow = true,
           glyph = "flame",
-          title = "����� 30 ����",
-          desc = "����� ��� ���������",
+          title = "Серия 30 дней",
+          desc = "Месяц без пропусков",
           col = {1, 0.38, 0.26},
         },
         miner = {
-          title = "�����",
+          title = "Шахтёр",
           glyph = "pick",
-          desc = "�������� ���� ��� �����",
+          desc = "Добывает руду как профи",
           col = {0.6, 0.8, 0.95},
         },
         speed = {
-          title = "��������",
+          title = "Скорость",
           glyph = "bolt",
-          desc = "������� ����",
+          desc = "Быстрее всех",
           col = {0.3, 0.86, 1},
         },
         heart = {
-          title = "���������",
+          title = "Поддержка",
           glyph = "heart",
-          desc = "����� �������",
+          desc = "Помог проекту",
           col = {1, 0.46, 0.64},
         },
         early = {
-          title = "������ ������",
+          title = "Ранний доступ",
           glyph = "spark",
-          desc = "� ���� � ������ ������",
+          desc = "С нами с самого начала",
           col = {0.5, 0.96, 0.72},
         },
       }
@@ -33929,7 +33929,7 @@ local_table_23[5] = function()
         if type(_G.BorcadeSawmillRunning) == "function" then
           if _G.BorcadeSawmillRunning() then
             if type(_G.BorcadeStopSawmill) == "function" then
-              pcall(_G.BorcadeStopSawmill, "������������ �� �����")
+              pcall(_G.BorcadeStopSawmill, "переключение на шахту")
             end
           end
         end
@@ -34087,11 +34087,11 @@ local_table_23[5] = function()
         end
         helper_26(local_value_4)
         helper_28(argument_0)
-        return true, "���������: " .. argument_0
+        return true, "Сохранено: " .. argument_0
       end
-      return false, "�� ������� ��������� ���� �������"
+      return false, "Не удалось сохранить файл конфига"
     end
-    return false, "������� �������� �������"
+    return false, "Введите название конфига"
   end
   local function helper_30(argument_0)
     local local_value_1 = helper_23(argument_0)
@@ -34133,15 +34133,15 @@ local_table_23[5] = function()
           local local_value_13, local_value_14 = pcall(BORCADE_APPLY_CONFIG_LIVE, local_table_0)
           _G.BORCADE_PROFILE_LOADING = false
           if local_value_13 then
-            return true, "��������� � ���������: " .. argument_0
+            return true, "Загружено и применено: " .. argument_0
           end
-          return false, "������ �������, �� ��������� �� �������: " .. tostring(local_value_14)
+          return false, "Конфиг записан, но применить не удалось: " .. tostring(local_value_14)
         end
-        return false, "�� ������� ��������� ������"
+        return false, "Не удалось прочитать конфиг"
       end
-      return false, "�� ������� ��������� ������"
+      return false, "Не удалось прочитать конфиг"
     end
-    return false, "���� ������� �� ������"
+    return false, "Файл конфига не найден"
   end
   local function helper_31(argument_0)
     pcall(os.remove, local_value_0 .. "/config/" .. helper_23(argument_0))
@@ -34155,7 +34155,7 @@ local_table_23[5] = function()
     if tostring((local_value_22.main or {}).currentConfig or "") == argument_0 then
       helper_28("default")
     end
-    return true, "�������: " .. argument_0
+    return true, "Удалено: " .. argument_0
   end
   local function helper_32()
     local local_value_0 = local_value_23.string(local_table_12.input)
@@ -34165,23 +34165,23 @@ local_table_23[5] = function()
     return helper_24(local_value_1 and local_value_2 or local_value_0)
   end
   function BORCADE_PROFILE_DRAW()
-    helper_12("�������", "���������� � �������� ���� ��������")
+    helper_12("Конфиги", "Сохранение и загрузка всех настроек")
     local local_value_0 = tostring((local_value_22.main or {}).currentConfig or "")
     if local_value_0 == "" then
-      local_value_0 = "�� ���������"
+      local_value_0 = "по умолчанию"
     elseif local_value_0 == "default" then
-      local_value_0 = "�� ���������"
+      local_value_0 = "по умолчанию"
     end
-    local_value_1.TextColored(_t7.vec("muted"), helper_9("�������� ������:"))
+    local_value_1.TextColored(_t7.vec("muted"), helper_9("Активный конфиг:"))
     local_value_1.SameLine(0, 8)
     local_value_1.TextColored(_t7.vec("accent"), helper_9(local_value_0))
     local_value_1.Spacing()
     local_value_1.Separator()
-    local_value_1.TextColored(_t7.vec("muted"), helper_9("��������� ������� ��������� ���"))
+    local_value_1.TextColored(_t7.vec("muted"), helper_9("Сохранить текущие настройки как"))
     local_value_1.SetNextItemWidth(300)
     local_value_1.InputText("##profile_name", local_table_12.input, 64)
     local_value_1.SameLine(0, 8)
-    if helper_15("���������##profile_new", 140, 26) then
+    if helper_15("Сохранить##profile_new", 140, 26) then
       helper_21(helper_29(helper_32()))
     end
     if local_table_12.status ~= "" then
@@ -34191,24 +34191,24 @@ local_table_23[5] = function()
     end
     local_value_1.Spacing()
     local_value_1.Separator()
-    local_value_1.TextColored(_t7.vec("muted"), helper_9("����������� �������"))
+    local_value_1.TextColored(_t7.vec("muted"), helper_9("Сохранённые конфиги"))
     local local_value_2 = helper_25()
     if #local_value_2 == 0 then
-      local_value_1.TextColored(_t7.vec("muted"), helper_9("���� ��� ����������� ��������"))
+      local_value_1.TextColored(_t7.vec("muted"), helper_9("Пока нет сохранённых конфигов"))
     end
     for loop_key_0, local_value_3 in ipairs(local_value_2) do
       local_value_1.Text(helper_9(local_value_3))
       local_value_1.SameLine(300, 8)
-      if helper_15("���������##pl_load_" .. loop_key_0, 110, 28) then
+      if helper_15("Загрузить##pl_load_" .. loop_key_0, 110, 28) then
         helper_21(helper_30(local_value_3))
       end
       local_value_1.SameLine(0, 6)
-      if helper_15("��������##pl_upd_" .. loop_key_0, 110, 28) then
+      if helper_15("Обновить##pl_upd_" .. loop_key_0, 110, 28) then
         helper_21(helper_29(local_value_3))
       end
       local_value_1.SameLine(0, 6)
       local local_value_4 = local_table_12.confirm == local_value_3
-      if helper_15((local_value_4 and "�����?" or "�������") .. "##pl_del_" .. loop_key_0, 100, 28) then
+      if helper_15((local_value_4 and "Точно?" or "Удалить") .. "##pl_del_" .. loop_key_0, 100, 28) then
         if local_value_4 then
           local_table_12.confirm = nil
           helper_21(helper_31(local_value_3))
@@ -34218,7 +34218,7 @@ local_table_23[5] = function()
       end
     end
     local_value_1.Spacing()
-    local_value_1.TextColored(_t7.vec("muted"), helper_9("������ ����������� �����, ��� �����������. Telegram, �������� � ���������� �� ��������."))
+    local_value_1.TextColored(_t7.vec("muted"), helper_9("Конфиг применяется сразу, без перезапуска. Telegram, лицензия и статистика не меняются."))
   end
   local_table_3.onFrame(local_value_1, function()
     local local_value_0, local_value_1 = pcall(function()
@@ -34273,7 +34273,7 @@ local_table_23[5] = function()
         else
           local_value_18 = local_value_15.running == true
         end
-        local_value_14.header(local_value_18, local_value_18 and "��� ��������" or "��� ����������", "v" .. tostring(local_value_6), _G.BORCADE_CHAT_ID, _G.BORCADE_CLOSE_MENU)
+        local_value_14.header(local_value_18, local_value_18 and "БОТ РАБОТАЕТ" or "БОТ ОСТАНОВЛЕН", "v" .. tostring(local_value_6), _G.BORCADE_CHAT_ID, _G.BORCADE_CLOSE_MENU)
         local_value_1.Dummy(local_value_1.ImVec2(1, 2))
         local local_value_19 = local_value_14.navbar(local_table_0, local_value_2)
         if local_value_19 then
@@ -34294,7 +34294,7 @@ local_table_23[5] = function()
           end
         end
         if local_value_2 == 1 then
-          helper_12("�����", "������ ������� � ������� ������")
+          helper_12("Обзор", "Запуск режимов и быстрая сводка")
           local local_value_25
           if local_value_17 == nil then
             local_value_25 = false
@@ -34311,7 +34311,7 @@ local_table_23[5] = function()
           local local_value_29 = local_value_1.GetContentRegionAvail().x
           local local_value_30 = 8
           local local_value_31 = math.floor((local_value_29 - local_value_30) / 2)
-          if local_value_14.actionCard("mine", "pick", "�����", local_value_37 and "��������" or "�����������", local_value_37 == true, local_value_31, 72) then
+          if local_value_14.actionCard("mine", "pick", "Шахта", local_value_37 and "Работает" or "Остановлена", local_value_37 == true, local_value_31, 72) then
             helper_17()
           end
           local_value_1.SameLine(0, local_value_30)
@@ -34321,12 +34321,12 @@ local_table_23[5] = function()
           else
             local_value_32 = type(local_value_17._toggle) == "function"
           end
-          if local_value_14.actionCard("farm", "wheat", "�����", not local_value_32 and "�����������..." or local_value_25 and "��������" or "�����������", local_value_25, local_value_31, 72, {disabled = not local_value_32}) then
+          if local_value_14.actionCard("farm", "wheat", "Ферма", not local_value_32 and "Загружается..." or local_value_25 and "Работает" or "Остановлена", local_value_25, local_value_31, 72, {disabled = not local_value_32}) then
             if local_value_32 then
               pcall(local_value_17._toggle)
             end
           end
-          if local_value_14.actionCard("saw", "tree", "���������", local_value_27 and "��������" or "�����������", local_value_27, local_value_31, 72) then
+          if local_value_14.actionCard("saw", "tree", "Лесопилка", local_value_27 and "Работает" or "Остановлена", local_value_27, local_value_31, 72) then
             helper_19()
           end
           local_value_1.SameLine(0, local_value_30)
@@ -34335,12 +34335,12 @@ local_table_23[5] = function()
           local local_value_35 = local_value_14.actionCard
           local local_value_36 = "chat"
           local local_value_44 = "chat"
-          local local_value_45 = "��� ����������"
+          local local_value_45 = "Чат сообщества"
           local local_value_46
           if 0 < local_value_33 then
-            local_value_46 = "�����: " .. local_value_33 or local_value_34 and "������" or "������� � �������"
+            local_value_46 = "Новых: " .. local_value_33 or local_value_34 and "Открыт" or "Общение и новости"
           else
-            local_value_46 = local_value_34 and "������" or "������� � �������"
+            local_value_46 = local_value_34 and "Открыт" or "Общение и новости"
           end
           if local_value_35(local_value_36, local_value_44, local_value_45, local_value_46, local_value_34, local_value_31, 72, {kind = "link", badge = local_value_33}) then
             _G.BORCADE_CHAT_OPEN = not local_value_34
@@ -34352,81 +34352,81 @@ local_table_23[5] = function()
             local_value_14.statsBody(local_value_52, local_value_29, true)
           end
           local_value_1.Dummy(local_value_1.ImVec2(1, 2))
-          if local_value_14.button("ov_stats", "chart", local_value_84[0] and "������ ���� ����������" or "������� ���� ����������", 240, 30) then
+          if local_value_14.button("ov_stats", "chart", local_value_84[0] and "Скрыть окно статистики" or "Открыть окно статистики", 240, 30) then
             local_value_84[0] = not local_value_84[0]
           end
         elseif local_value_2 == 14 then
           local local_value_59 = _G.BORCADE_SAWMILL
-          helper_12("���������", "��������� ����� (����-��� � �� ������� ��������)")
+          helper_12("Лесопилка", "Настройки рубки (авто-еда — во вкладке «Питание»)")
           if local_value_59 then
-            local local_value_60 = local_value_59.running and "��������" or "�����������"
-            local_value_1.TextColored(_t7.vec(local_value_59.running and "success" or "muted"), helper_9("������: " .. local_value_60))
-            local_value_1.TextColored(_t7.vec("muted"), helper_9(local_value_59.navReady and "���������� ����� ���������" or "���������� �����: �� �������, ������������ �����"))
+            local local_value_60 = local_value_59.running and "РАБОТАЕТ" or "ОСТАНОВЛЕНА"
+            local_value_1.TextColored(_t7.vec(local_value_59.running and "success" or "muted"), helper_9("Статус: " .. local_value_60))
+            local_value_1.TextColored(_t7.vec("muted"), helper_9(local_value_59.navReady and "Маршрутная карта загружена" or "Маршрутная карта: не найдена, используется обход"))
             local_value_1.Separator()
-            local_value_1.TextColored(_t7.vec("muted"), helper_9("��������� � ����� ��������"))
-            helper_14("���������, �� ������ �� ������ ������ �������", local_value_59.cfg.checkTrees, function(argument_0)
+            local_value_1.TextColored(_t7.vec("muted"), helper_9("Поведение и поиск деревьев"))
+            helper_14("Проверять, не занято ли дерево другим игроком", local_value_59.cfg.checkTrees, function(argument_0)
               local_value_59.cfg.checkTrees = argument_0
               local_value_59.save()
             end)
-            helper_14("������������ ��� �� ��������", local_value_59.cfg.sprint, function(argument_0)
+            helper_14("Использовать бег на маршруте", local_value_59.cfg.sprint, function(argument_0)
               local_value_59.cfg.sprint = argument_0
               local_value_59.save()
             end)
-            helper_14("�������� ��������� ��������� ������", local_value_59.cfg.autoNearestTree, function(argument_0)
+            helper_14("Выбирать ближайшее свободное дерево", local_value_59.cfg.autoNearestTree, function(argument_0)
               local_value_59.cfg.autoNearestTree = argument_0
               local_value_59.save()
             end)
             local_value_59.cfg.treeAvoid = true
             local local_value_61 = local_value_1.new.int(math.max(-10, math.min(10, math.floor(tonumber(local_value_59.cfg.treeAvoidMeters) or 0))))
             local_value_1.SetNextItemWidth(250)
-            if local_value_1.SliderInt(helper_9("��������� ������ ������, �##sm_tree_m"), local_value_61, -10, 10) then
+            if local_value_1.SliderInt(helper_9("Дистанция обхода дерева, м##sm_tree_m"), local_value_61, -10, 10) then
               local_value_59.cfg.treeAvoidMeters = math.max(-10, math.min(10, local_value_61[0]))
               local_value_59.save()
             end
           else
-            local_value_1.TextColored(_t7.vec("danger"), helper_9("������ ��������� �� ���������������."))
+            local_value_1.TextColored(_t7.vec("danger"), helper_9("Модуль лесопилки не инициализирован."))
           end
         elseif local_value_2 == 2 then
-          helper_12("�����", "��� ��������, ����� � �������")
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("��� ��������"))
-          local _t1 = {"������", "������", "�������", "������", "������"}
+          helper_12("Шахта", "Что добывать, радар и маршрут")
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Что добывать"))
+          local _t1 = {"Камень", "Металл", "Серебро", "Бронза", "Золото"}
           local _t2 = {0, 0, 0, 0, 0}
           for loop_key_0, local_value_62 in pairs(MINE_ORE_RES) do
             _t2[local_value_62.t] = (_t2[local_value_62.t] or 0) + 1
           end
           for _i0 = 1, 5 do
-            helper_14(_t1[_i0] .. " (�������: " .. tostring(_t2[_i0]) .. ")###ore_sel_" .. tostring(_i0), MINE_OPT.ore[_i0], function(argument_0)
+            helper_14(_t1[_i0] .. " (найдено: " .. tostring(_t2[_i0]) .. ")###ore_sel_" .. tostring(_i0), MINE_OPT.ore[_i0], function(argument_0)
               MINE_OPT.ore[_i0] = argument_0
               helper_16()
             end)
           end
-          helper_14("�������������� ����� �����", _t5.mask.enabled, function(argument_0)
+          helper_14("Автоматическая смена маски", _t5.mask.enabled, function(argument_0)
             _t5.mask.enabled = argument_0
             _t5.mask.nextTime = 0
             helper_16()
           end)
           local_value_1.Spacing()
           local_value_1.Separator()
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("���� ������"))
-          if helper_15("��� ����##goal_0", 150, 26) then
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Цель работы"))
+          if helper_15("Без цели##goal_0", 150, 26) then
             local_value_48 = 0
             local_value_53 = false
             helper_16()
           end
           local_value_1.SameLine()
-          if helper_15("���������� ����##goal_1", 180, 26) then
+          if helper_15("Количество руды##goal_1", 180, 26) then
             local_value_48 = 1
             local_value_53 = false
             helper_16()
           end
           local_value_1.SameLine()
-          if helper_15("����� �����##goal_2", 160, 26) then
+          if helper_15("Сумма денег##goal_2", 160, 26) then
             local_value_48 = 2
             local_value_53 = false
             helper_16()
           end
           local_value_1.SameLine()
-          if helper_15("�����##goal_3", 110, 26) then
+          if helper_15("Время##goal_3", 110, 26) then
             local_value_48 = 3
             local_value_53 = false
             helper_16()
@@ -34434,78 +34434,78 @@ local_table_23[5] = function()
           if local_value_48 == 1 then
             local local_value_63 = local_value_1.new.int(local_value_49)
             local_value_1.SetNextItemWidth(280)
-            if local_value_1.InputInt(helper_9("���� �� ����##fresh_goal_ore"), local_value_63, 100) then
+            if local_value_1.InputInt(helper_9("Цель по руде##fresh_goal_ore"), local_value_63, 100) then
               local_value_49 = math.max(1, local_value_63[0])
               helper_16()
             end
           elseif local_value_48 == 2 then
             local local_value_64 = local_value_1.new.int(local_value_50)
             local_value_1.SetNextItemWidth(280)
-            if local_value_1.InputInt(helper_9("���� �� �������##fresh_goal_money"), local_value_64, 10000) then
+            if local_value_1.InputInt(helper_9("Цель по деньгам##fresh_goal_money"), local_value_64, 10000) then
               local_value_50 = math.max(1, local_value_64[0])
               helper_16()
             end
           elseif local_value_48 == 3 then
             local local_value_65 = local_value_1.new.int(local_value_51)
             local_value_1.SetNextItemWidth(280)
-            if local_value_1.InputInt(helper_9("����� � �������##fresh_goal_time"), local_value_65, 5) then
+            if local_value_1.InputInt(helper_9("Время в минутах##fresh_goal_time"), local_value_65, 5) then
               local_value_51 = math.max(1, local_value_65[0])
               helper_16()
             end
           end
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("������� �������: ") .. tostring(local_value_71) .. helper_9(" / ") .. tostring(#(local_value_28 or {})))
-          if helper_15("�������� �������", 210, 26) then
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Текущий маршрут: ") .. tostring(local_value_71) .. helper_9(" / ") .. tostring(#(local_value_28 or {})))
+          if helper_15("Сбросить маршрут", 210, 26) then
             local_value_71 = 1
             if isSampAvailable() then
-              BorcadeChatCompat("[Borcade Scripts]: ������� �������.", -1)
+              BorcadeChatCompat("[Borcade Scripts]: Маршрут сброшен.", -1)
             end
           end
         elseif local_value_2 == 13 then
           BORCADE_PROFILE_DRAW()
         elseif local_value_2 == 12 then
-          helper_12("������", "ESP ����, ������ �������� � ������")
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("����"))
-          helper_14("����� ������ ���� � ��� �� ����", local_value_67[0], function(argument_0)
+          helper_12("Визуал", "ESP руды, таймер респавна и панели")
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Руда"))
+          helper_14("Круги вокруг руды и луч до цели", local_value_67[0], function(argument_0)
             local_value_67[0] = argument_0
             helper_16()
           end)
-          helper_14("������� ���� ������� ��� �����", oreResourceLabels, function(argument_0)
+          helper_14("Подпись типа ресурса над рудой", oreResourceLabels, function(argument_0)
             oreResourceLabels = argument_0
             helper_16()
           end)
           local local_value_70 = local_value_1.new.int(math.floor(oreEspDistance))
           local_value_1.SetNextItemWidth(300)
-          if local_value_1.SliderInt(helper_9("��������� ��������� (�)##ore_esp_dist"), local_value_70, 10, 250) then
+          if local_value_1.SliderInt(helper_9("Дистанция отрисовки (м)##ore_esp_dist"), local_value_70, 10, 250) then
             oreEspDistance = local_value_70[0]
             helper_16()
           end
           local local_value_72 = local_value_1.new.float(tonumber(MINE_OPT.occupyRadius) or 3)
           local_value_1.SetNextItemWidth(300)
-          if local_value_1.SliderFloat(helper_9("������ ��������� ���� (�)##ore_occ_radius"), local_value_72, 0.5, 10, "%.1f") then
+          if local_value_1.SliderFloat(helper_9("Радиус занятости руды (м)##ore_occ_radius"), local_value_72, 0.5, 10, "%.1f") then
             MINE_OPT.occupyRadius = math.max(0.5, math.min(10, local_value_72[0]))
             helper_16()
           end
           local_value_1.Spacing()
           local_value_1.Separator()
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("�������"))
-          helper_14("������ �������� ����", oreRespawnEnabled, function(argument_0)
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Респавн"))
+          helper_14("Таймер респавна руды", oreRespawnEnabled, function(argument_0)
             oreRespawnEnabled = argument_0
             helper_16()
           end)
           local local_value_73 = local_value_1.new.int(math.floor(oreRespawnSize))
           local_value_1.SetNextItemWidth(300)
-          if local_value_1.SliderInt(helper_9("������ �������##ore_timer_size"), local_value_73, 10, 28) then
+          if local_value_1.SliderInt(helper_9("Размер таймера##ore_timer_size"), local_value_73, 10, 28) then
             oreRespawnSize = local_value_73[0]
             helper_16()
           end
           local_value_1.Spacing()
           local_value_1.Separator()
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("������"))
-          helper_14("����� ����", oreRadar[0], function(argument_0)
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Панели"))
+          helper_14("Радар руды", oreRadar[0], function(argument_0)
             oreRadar[0] = argument_0
             helper_16()
           end)
-          helper_14("������ � ���� ������", minePlayerPanelEnabled, function(argument_0)
+          helper_14("Игроки в зоне стрима", minePlayerPanelEnabled, function(argument_0)
             minePlayerPanelEnabled = argument_0
             helper_16()
           end)
@@ -34513,7 +34513,7 @@ local_table_23[5] = function()
             if local_value_17.vis then
               local_value_1.Spacing()
               local_value_1.Separator()
-              local_value_1.TextColored(_t7.vec("muted"), helper_9("�����"))
+              local_value_1.TextColored(_t7.vec("muted"), helper_9("Ферма"))
               local local_value_74 = local_value_17.vis
               local function helper_0(argument_0, argument_1)
                 helper_14(argument_0, local_value_74[argument_1], function(argument_0)
@@ -34521,12 +34521,12 @@ local_table_23[5] = function()
                   helper_18()
                 end)
               end
-              helper_0("����� ������ ������ (���� = ����)", "circles")
-              helper_0("������� ��� �������", "timers")
-              helper_0("��� �� ���� (�������)", "tracer")
-              helper_0("����� ������� (������� ����� �����)", "points")
-              helper_0("������ ������� �����", "panel")
-              helper_0("������� ������ ������ (���� ����)", "particles")
+              helper_0("Круги вокруг кустов (цвет = этап)", "circles")
+              helper_0("Таймеры над кустами", "timers")
+              helper_0("Луч до цели (трейсер)", "tracer")
+              helper_0("Точки патруля (прошлые места сбора)", "points")
+              helper_0("Плашка статуса фермы", "panel")
+              helper_0("Частицы вокруг кустов (цвет темы)", "particles")
               local local_value_75 = _G.BORCADE_PC_FVBUF or {}
               _G.BORCADE_PC_FVBUF = local_value_75
               local function helper_1(argument_0, argument_1, argument_2, argument_3, argument_4)
@@ -34544,15 +34544,15 @@ local_table_23[5] = function()
                 local_value_1.PopItemWidth()
               end
               local_value_1.Spacing()
-              local_value_1.TextColored(_t7.vec("accent"), helper_9("����� ������ ������"))
-              helper_1("������ �����##fv_ring_r", "ring_r", 0.5, 4, "%.2f")
-              helper_1("������� �����##fv_ring_th", "ring_th", 0.2, 4, "%.2f")
-              helper_1("������ ��������##fv_ring_w", "ring_w", 0.2, 4, "%.2f")
+              local_value_1.TextColored(_t7.vec("accent"), helper_9("Круги вокруг кустов"))
+              helper_1("Радиус круга##fv_ring_r", "ring_r", 0.5, 4, "%.2f")
+              helper_1("Толщина линии##fv_ring_th", "ring_th", 0.2, 4, "%.2f")
+              helper_1("Ширина свечения##fv_ring_w", "ring_w", 0.2, 4, "%.2f")
               local_value_1.Spacing()
-              local_value_1.TextColored(_t7.vec("accent"), helper_9("�������"))
-              helper_1("����������##fv_part_count", "part_count", 5, 120, "%.0f")
-              helper_1("������ ������##fv_part_size", "part_size", 0.4, 3, "%.2f")
-              helper_1("������������##fv_part_alpha", "part_alpha", 0.1, 1, "%.2f")
+              local_value_1.TextColored(_t7.vec("accent"), helper_9("Частицы"))
+              helper_1("Количество##fv_part_count", "part_count", 5, 120, "%.0f")
+              helper_1("Размер частиц##fv_part_size", "part_size", 0.4, 3, "%.2f")
+              helper_1("Прозрачность##fv_part_alpha", "part_alpha", 0.1, 1, "%.2f")
               if _G.BORCADE_FV_DIRTY then
                 if not local_value_1.IsMouseDown(0) then
                   _G.BORCADE_FV_DIRTY = false
@@ -34564,7 +34564,7 @@ local_table_23[5] = function()
           end
         elseif local_value_2 == 9 then
           local local_value_76 = helper_14
-          local local_value_77 = "�������"
+          local local_value_77 = "Автобег"
           local local_value_78 = local_value_66[0]
           if not local_value_78 then
             if local_value_17 == nil then
@@ -34583,46 +34583,46 @@ local_table_23[5] = function()
               helper_18()
             end
           end)
-          helper_14("����������", local_value_9[0], function(argument_0)
+          helper_14("Автопрыжок", local_value_9[0], function(argument_0)
             local_value_9[0] = argument_0
             if local_value_11 ~= argument_0 then
               toggleJump()
             end
           end)
-          helper_14("����������� ��� (��� ���������)", MINE_OPT.infRun == true, function(argument_0)
+          helper_14("Бесконечный бег (без усталости)", MINE_OPT.infRun == true, function(argument_0)
             MINE_OPT.infRun = argument_0
             _G.BORCADE_INF_RUN = argument_0
             pcall(setPlayerNeverGetsTired, PLAYER_HANDLE, argument_0)
             helper_16()
           end)
-          helper_14("������ �� ������� ���� ��� ����", MINE_OPT.standOnTimer == true, function(argument_0)
+          helper_14("Стоять на таймере если нет руды", MINE_OPT.standOnTimer == true, function(argument_0)
             MINE_OPT.standOnTimer = argument_0
             helper_16()
           end)
           if MINE_OPT.standOnTimer == true then
             local local_value_79 = local_value_1.new.int(math.floor(tonumber(MINE_OPT.timerWindow) or 20))
             local_value_1.SetNextItemWidth(360)
-            if local_value_1.SliderInt(helper_9("��������� � ������� �� N ��� �� ����##timer_window"), local_value_79, 5, 120) then
+            if local_value_1.SliderInt(helper_9("Подбегать к таймеру за N сек до руды##timer_window"), local_value_79, 5, 120) then
               MINE_OPT.timerWindow = local_value_79[0]
               helper_16()
             end
           end
           local_value_1.Spacing()
           local_value_1.Separator()
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("������ ����"))
-          if helper_15((MINE_OPT.tapRun and "" or "[*] ") .. "�������: SPACE �����##run_hold", 260, 26) then
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Способ бега"))
+          if helper_15((MINE_OPT.tapRun and "" or "[*] ") .. "Автобег: SPACE зажат##run_hold", 260, 26) then
             MINE_OPT.tapRun = false
             helper_16()
           end
           local_value_1.SameLine(0, 8)
-          if helper_15((MINE_OPT.tapRun and "[*] " or "") .. "������� ���: ������� ������� SPACE##run_tap", 360, 26) then
+          if helper_15((MINE_OPT.tapRun and "[*] " or "") .. "Быстрый бег: быстрые нажатия SPACE##run_tap", 360, 26) then
             MINE_OPT.tapRun = true
             helper_16()
           end
           if MINE_OPT.tapRun then
             local local_value_80 = local_value_1.new.int(MINE_OPT.tapHz)
             local_value_1.SetNextItemWidth(360)
-            if local_value_1.SliderInt(helper_9("������� � �������##run_hz"), local_value_80, 6, 30) then
+            if local_value_1.SliderInt(helper_9("Нажатий в секунду##run_hz"), local_value_80, 6, 30) then
               MINE_OPT.tapHz = local_value_80[0]
               helper_16()
             end
@@ -34631,19 +34631,19 @@ local_table_23[5] = function()
           local_value_1.Separator()
           local local_value_81 = local_value_1.new.float(MINE_OPT.stopDist)
           local_value_1.SetNextItemWidth(360)
-          if local_value_1.SliderFloat(helper_9("������������ �� (�) �� ����##stop_dist"), local_value_81, 1.2, 3, "%.1f") then
+          if local_value_1.SliderFloat(helper_9("Остановиться за (м) до руды##stop_dist"), local_value_81, 1.2, 3, "%.1f") then
             MINE_OPT.stopDist = local_value_81[0]
             helper_16()
           end
           local local_value_82 = local_value_1.new.float(tonumber(MINE_OPT.preClickDist) or 5)
           local_value_1.SetNextItemWidth(360)
-          if local_value_1.SliderFloat(helper_9("�������� ������� ALT �� (�) �� ����##pre_click"), local_value_82, 0, 10, "%.1f") then
+          if local_value_1.SliderFloat(helper_9("Начинать кликать ALT за (м) до руды##pre_click"), local_value_82, 0, 10, "%.1f") then
             MINE_OPT.preClickDist = local_value_82[0]
             helper_16()
           end
           local local_value_83 = local_value_1.new.float(tonumber(MINE_OPT.clickBurst) or 3)
           local_value_1.SetNextItemWidth(360)
-          if local_value_1.SliderFloat(helper_9("������� ����� ALT ��� ������� (���)##click_burst"), local_value_83, 0, 6, "%.1f") then
+          if local_value_1.SliderFloat(helper_9("Быстрые клики ALT при подходе (сек)##click_burst"), local_value_83, 0, 6, "%.1f") then
             MINE_OPT.clickBurst = local_value_83[0]
             helper_16()
           end
@@ -34660,15 +34660,15 @@ local_table_23[5] = function()
               helper_16()
             end)
           end
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("��������������"))
-          helper_14("������������� ��� �������� ��������������", local_value_54, function(argument_0)
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Администраторы"))
+          helper_14("Останавливать при проверке администратора", local_value_54, function(argument_0)
             local_value_54 = argument_0
             helper_16()
           end)
           local_value_1.SetNextItemWidth(300)
           local_value_1.InputText("##fresh_admin_name", local_table_19.adminNameInput, 64)
           local_value_1.SameLine()
-          if helper_15("�������� ���##admin_add", 130, 26) then
+          if helper_15("Добавить ник##admin_add", 130, 26) then
             local local_value_85 = local_value_5.string(local_table_19.adminNameInput):gsub("^%s+", ""):gsub("%s+$", "")
             if local_value_85 ~= "" then
               local local_value_86 = false
@@ -34688,7 +34688,7 @@ local_table_23[5] = function()
           for loop_key_2, local_value_88 in ipairs(local_table_19.adminWatchNames) do
             local_value_1.Text(tostring(loop_key_2) .. ".  " .. helper_9(local_value_88))
             local_value_1.SameLine()
-            if helper_15("�������##fresh_admin_" .. tostring(loop_key_2), 90, 26) then
+            if helper_15("Удалить##fresh_admin_" .. tostring(loop_key_2), 90, 26) then
               table.remove(local_table_19.adminWatchNames, loop_key_2)
               local_table_19.saveAdminWatchNames()
               break
@@ -34696,41 +34696,41 @@ local_table_23[5] = function()
           end
           local_value_1.Spacing()
           local_value_1.Separator()
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("������������� (����� � �����)"))
-          helper_2("������������� ��� �������� �������", local_value_55, function(argument_0)
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Автоостановка (шахта и ферма)"))
+          helper_2("Останавливать при открытии диалога", local_value_55, function(argument_0)
             local_value_55 = argument_0
           end, "stop_on_dialog")
-          helper_2("������������� ��� ������������", local_value_56, function(argument_0)
+          helper_2("Останавливать при телепортации", local_value_56, function(argument_0)
             local_value_56 = argument_0
           end, "stop_on_tp")
-          helper_2("������������� ��� ��������� � ����", local_value_57, function(argument_0)
+          helper_2("Останавливать при сообщении в чате", local_value_57, function(argument_0)
             local_value_57 = argument_0
           end, "stop_on_chat")
-          helper_14("������������� ��� ������� � ���������", _t5.protection.stopOnVehicle, function(argument_0)
+          helper_14("Останавливать при посадке в транспорт", _t5.protection.stopOnVehicle, function(argument_0)
             _t5.protection.stopOnVehicle = argument_0
             helper_16()
           end)
           if local_value_17 then
-            helper_20("�������� � ��� �� ������� �����", "chat_on_players")
+            helper_20("Сообщать в чат об игроках рядом", "chat_on_players")
           end
-          helper_14("�������� �� ���� ��� ���������", local_value_58, function(argument_0)
+          helper_14("Выходить из игры при остановке", local_value_58, function(argument_0)
             local_value_58 = argument_0
             helper_16()
           end)
           local_value_1.Spacing()
           local_value_1.Separator()
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("��������"))
-          helper_14("��������� �������� � �������� / NPC / �����������", local_value_68, function(argument_0)
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Коллизии"))
+          helper_14("Отключить коллизии с игроками / NPC / транспортом", local_value_68, function(argument_0)
             local_value_68 = argument_0
             enableCollision()
           end)
-          helper_14("��������� �������� � ��������� SA-MP", local_value_69, function(argument_0)
+          helper_14("Отключить коллизии с объектами SA-MP", local_value_69, function(argument_0)
             local_value_69 = argument_0
             enableObjectCollision()
           end)
           local_value_1.Spacing()
           local_value_1.Separator()
-          helper_14("������������� ���������� ����� ������ ������", _t5.protection.autoResume, function(argument_0)
+          helper_14("Автоматически продолжать после ответа админу", _t5.protection.autoResume, function(argument_0)
             _t5.protection.autoResume = argument_0
             if not argument_0 then
               _t5.protection.resumeAt = 0
@@ -34740,62 +34740,62 @@ local_table_23[5] = function()
           if _t5.protection.autoResume then
             local local_value_89 = local_value_1.new.int(tonumber(_t5.protection.autoResumeDelay) or 420)
             local_value_1.SetNextItemWidth(240)
-            if local_value_1.InputInt(helper_9("���������� ����� (���.)##fresh_resume_delay"), local_value_89, 30) then
+            if local_value_1.InputInt(helper_9("Продолжить через (сек.)##fresh_resume_delay"), local_value_89, 30) then
               _t5.protection.autoResumeDelay = math.max(30, math.min(3600, local_value_89[0]))
               helper_16()
             end
           end
         elseif local_value_2 == 4 then
-          helper_12("�������", "�������������� �������������� �������")
+          helper_12("Питание", "Автоматическое восстановление сытости")
           if 0 <= local_value_43 then
-            local_value_1.TextColored(_t7.vec("muted"), helper_9("������� �������: ") .. (0 <= local_value_43 and tostring(math.floor(local_value_43)) .. "%" or "����������"))
+            local_value_1.TextColored(_t7.vec("muted"), helper_9("Текущая сытость: ") .. (0 <= local_value_43 and tostring(math.floor(local_value_43)) .. "%" or "неизвестно"))
           end
-          helper_14("������������� ��������������� �������", local_value_39, function(argument_0)
+          helper_14("Автоматически восстанавливать сытость", local_value_39, function(argument_0)
             local_value_39 = argument_0
             helper_16()
           end)
           local_value_1.Spacing()
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("����� �������"))
-          if helper_15((local_value_40 == 0 and "[*] " or "") .. "����� ����##food_mode_0", 210, 26) then
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Режим питания"))
+          if helper_15((local_value_40 == 0 and "[*] " or "") .. "Через ларёк##food_mode_0", 210, 26) then
             local_value_40 = 0
             helper_16()
           end
           local_value_1.SameLine()
-          if helper_15((local_value_40 == 1 and "[*] " or "") .. "������� /eat##food_mode_1", 210, 26) then
+          if helper_15((local_value_40 == 1 and "[*] " or "") .. "Команда /eat##food_mode_1", 210, 26) then
             local_value_40 = 1
             helper_16()
           end
           local local_value_90 = local_value_1.new.int(_t5.food.stallMin or 50)
-          local_value_1.TextColored(_t7.vec("muted"), helper_9((local_value_40 == 0 and "[*] " or "") .. "����� ����: ���� � ������, ����� ������� �� ���� (%)"))
+          local_value_1.TextColored(_t7.vec("muted"), helper_9((local_value_40 == 0 and "[*] " or "") .. "Через ларёк: идти к ларьку, когда сытость не выше (%)"))
           local_value_1.SetNextItemWidth(360)
           if local_value_1.SliderInt("##fresh_min_satiety_stall", local_value_90, 1, 100) then
             _t5.food.stallMin = local_value_90[0]
             helper_16()
           end
           local local_value_91 = local_value_1.new.int(local_value_42)
-          local_value_1.TextColored(_t7.vec("muted"), helper_9((local_value_40 == 1 and "[*] " or "") .. "����� /eat: ����, ����� ������� �� ���� (%)"))
+          local_value_1.TextColored(_t7.vec("muted"), helper_9((local_value_40 == 1 and "[*] " or "") .. "Через /eat: есть, когда сытость не выше (%)"))
           local_value_1.SetNextItemWidth(360)
           if local_value_1.SliderInt("##fresh_min_satiety", local_value_91, 1, 100) then
             local_value_42 = local_value_91[0]
             helper_16()
           end
           if local_value_40 == 1 then
-            local_value_1.TextColored(_t7.vec("muted"), helper_9("����� ���"))
-            if helper_15((local_value_41 == 0 and "[*] " or "") .. "����� (������ ����� /eat)##food_0", 210, 26) then
+            local_value_1.TextColored(_t7.vec("muted"), helper_9("Выбор еды"))
+            if helper_15((local_value_41 == 0 and "[*] " or "") .. "Чипсы (первый пункт /eat)##food_0", 210, 26) then
               local_value_41 = 0
               helper_16()
             end
             local_value_1.SameLine()
-            if helper_15((local_value_41 == 1 and "[*] " or "") .. "����##food_1", 110, 26) then
+            if helper_15((local_value_41 == 1 and "[*] " or "") .. "Рыба##food_1", 110, 26) then
               local_value_41 = 1
               helper_16()
             end
             local_value_1.SameLine()
-            if helper_15((local_value_41 == 2 and "[*] " or "") .. "����##food_2", 110, 26) then
+            if helper_15((local_value_41 == 2 and "[*] " or "") .. "Мясо##food_2", 110, 26) then
               local_value_41 = 2
               helper_16()
             end
-            local_value_1.TextColored(_t7.vec("muted"), helper_9("������� ���� ���� �� ��� (1 ��. ��� � 3 ���)"))
+            local_value_1.TextColored(_t7.vec("muted"), helper_9("Сколько штук есть за раз (1 шт. раз в 3 сек)"))
             local local_value_92 = local_value_1.new.int(_t5.food.eatCount or 5)
             local_value_1.SetNextItemWidth(360)
             if local_value_1.SliderInt("##fresh_eat_count", local_value_92, 1, 30) then
@@ -34804,7 +34804,7 @@ local_table_23[5] = function()
             end
           end
           local_value_1.Spacing()
-          if helper_15("������� � ������", 220, 26) then
+          if helper_15("Подойти к ларьку", 220, 26) then
             if not local_value_47 then
               if type(goEatAtLarek) == "function" then
                 pcall(goEatAtLarek)
@@ -34813,10 +34813,10 @@ local_table_23[5] = function()
           end
         elseif local_value_2 == 5 then
           if local_value_17 then
-            local_value_1.TextColored(_t7.vec("muted"), helper_9("��� ��������"))
+            local_value_1.TextColored(_t7.vec("muted"), helper_9("Что собирать"))
             local local_value_93 = local_value_17.mode or "cotton"
             local local_value_94 = local_value_17.both == true
-            if helper_15((local_value_94 and "" or local_value_93 == "linen" and "[*] " or "") .. "˸�##farm_mode_linen", 160, 30) then
+            if helper_15((local_value_94 and "" or local_value_93 == "linen" and "[*] " or "") .. "Лён##farm_mode_linen", 160, 30) then
               local_value_17.both = false
               if local_value_17.setMode then
                 local_value_17.setMode("linen")
@@ -34824,7 +34824,7 @@ local_table_23[5] = function()
               helper_18()
             end
             local_value_1.SameLine()
-            if helper_15((local_value_94 and "" or local_value_93 == "cotton" and "[*] " or "") .. "������##farm_mode_cotton", 160, 30) then
+            if helper_15((local_value_94 and "" or local_value_93 == "cotton" and "[*] " or "") .. "Хлопок##farm_mode_cotton", 160, 30) then
               local_value_17.both = false
               if local_value_17.setMode then
                 local_value_17.setMode("cotton")
@@ -34832,51 +34832,51 @@ local_table_23[5] = function()
               helper_18()
             end
             local_value_1.SameLine()
-            if helper_15((local_value_94 and "[*] " or "") .. "˸� + ������##farm_mode_both", 200, 30) then
+            if helper_15((local_value_94 and "[*] " or "") .. "Лён + хлопок##farm_mode_both", 200, 30) then
               local_value_17.both = true
               helper_18()
             end
             if local_value_94 then
-              local_value_1.TextWrapped(helper_9("��� �������� � �������� �������. ����� ������� ������ �� ��������, �� ��� ��������� �����, � ���� ������� ��� � �� ���������, ��� �� ���������� ������ �� ������ ����. �������� ��� ���������� ����� ������."))
+              local_value_1.TextWrapped(helper_9("Бот начинает с ближнего ресурса. Когда готовых кустов не осталось, он ждёт указанное время, и если готовых так и не появилось, идёт по безопасным точкам на другое поле. Работает при включённом умном режиме."))
               local local_value_95 = local_value_1.new.int(math.floor(tonumber(local_value_17.both_wait) or 30))
               local_value_1.SetNextItemWidth(300)
-              if local_value_1.SliderInt(helper_9("����� ����� ������ ���� (���.)##farm_both_wait"), local_value_95, 1, 120) then
+              if local_value_1.SliderInt(helper_9("Ждать перед сменой поля (сек.)##farm_both_wait"), local_value_95, 1, 120) then
                 local_value_17.both_wait = math.max(1, math.min(120, local_value_95[0]))
                 helper_18()
               end
             end
             local_value_1.Spacing()
             local_value_1.Separator()
-            local_value_1.TextColored(_t7.vec("muted"), helper_9("���������, ����� ������� ������ ���"))
-            helper_20("����� �����: ������� �� ������� ������ � �������� � �����", "smart_patrol")
-            local_value_1.TextWrapped(helper_9("��� ������� �����, ��� ��� �������, �������� �������� �� ����, � ����� � ����� � ����� �������� ��������, ����� ������� ����� ����� ����� 2 �����."))
+            local_value_1.TextColored(_t7.vec("muted"), helper_9("Поведение, когда готовых кустов нет"))
+            helper_20("Умный режим: патруль по прошлым точкам и ожидание у куста", "smart_patrol")
+            local_value_1.TextWrapped(helper_9("Бот обходит места, где уже собирал, проверяя появился ли куст, и встаёт у куста с самым коротким таймером, чтобы собрать сразу после конца 2 этапа."))
             local local_value_96 = local_value_1.new.int(math.floor(tonumber(local_value_17.arrive_before) or 10))
             local_value_1.SetNextItemWidth(300)
-            if local_value_1.SliderInt(helper_9("���� � ����� �� (���.) �� ����������##farm_arrive"), local_value_96, 3, 40) then
+            if local_value_1.SliderInt(helper_9("Быть у куста за (сек.) до готовности##farm_arrive"), local_value_96, 3, 40) then
               local_value_17.arrive_before = math.max(3, math.min(60, local_value_96[0]))
               helper_18()
             end
             local_value_1.Spacing()
-            local_value_1.TextColored(_t7.vec("muted"), helper_9("����� ������������"))
-            helper_20("���������� ��������: ����, ���������� � �����, ����� ����� � ������", "human")
+            local_value_1.TextColored(_t7.vec("muted"), helper_9("Живое передвижение"))
+            helper_20("Человечное движение: дуги, замедление у куста, поиск бегом у грядок", "human")
             local local_value_97 = local_value_1.new.int(math.floor(tonumber(local_value_17.human_pct) or 60))
             local_value_1.SetNextItemWidth(300)
-            if local_value_1.SliderInt(helper_9("������� (%)##farm_human_pct"), local_value_97, 0, 100) then
+            if local_value_1.SliderInt(helper_9("Живость (%)##farm_human_pct"), local_value_97, 0, 100) then
               local_value_17.human_pct = math.max(0, math.min(100, local_value_97[0]))
               helper_18()
             end
             local local_value_98 = local_value_17.pointsCount and local_value_17.pointsCount() or 0
-            local_value_1.TextColored(_t7.vec("muted"), helper_9("��������� �����: ") .. tostring(local_value_98))
-            if helper_15("������ ����������� �����##farm_forget_pts", 260, 26) then
+            local_value_1.TextColored(_t7.vec("muted"), helper_9("Запомнено точек: ") .. tostring(local_value_98))
+            if helper_15("Забыть запомненные точки##farm_forget_pts", 260, 26) then
               if local_value_17.forgetPoints then
                 local_value_17.forgetPoints()
               end
             end
           else
-            local_value_1.TextColored(_t7.vec("muted"), helper_9("����� ��� ����������������. ���������� ������� ������ �����."))
+            local_value_1.TextColored(_t7.vec("muted"), helper_9("Ферма ещё инициализируется. Попробуйте открыть раздел позже."))
           end
         elseif local_value_2 == 6 then
-          helper_12("����������", "�����, ��������� � �����")
+          helper_12("Статистика", "Шахта, лесопилка и ферма")
           local local_value_99 = local_value_1.GetContentRegionAvail().x
           local local_table_3 = {
             mine = "pick",
@@ -34892,10 +34892,10 @@ local_table_23[5] = function()
             end
           end
           local_value_1.Spacing()
-          if helper_15(local_value_84[0] and "������ ��������� ���� ����������" or "�������� ��������� ���� ����������", 300, 26) then
+          if helper_15(local_value_84[0] and "Скрыть отдельное окно статистики" or "Показать отдельное окно статистики", 300, 26) then
             local_value_84[0] = not local_value_84[0]
           end
-          if helper_15("�������� ����������", 260, 26) then
+          if helper_15("Сбросить статистику", 260, 26) then
             local local_value_102 = _t5.stats
             local local_value_103 = _t5.stats
             local local_value_104 = _t5.stats
@@ -34921,8 +34921,8 @@ local_table_23[5] = function()
           end
           local_value_1.Spacing()
           local_value_1.Separator()
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("���� ��� ������� ������"))
-          local local_table_4 = {"������", "������", "�������", "������", "������"}
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Цены для расчёта дохода"))
+          local local_table_4 = {"Камень", "Металл", "Серебро", "Бронза", "Золото"}
           local _t8 = {"stone", "metal", "silver", "bronze", "gold"}
           for _i1 = 1, 5 do
             local local_value_107 = local_value_1.new.int(local_table_6[_i1])
@@ -34938,9 +34938,9 @@ local_table_23[5] = function()
             if local_value_17._calc then
               local_value_1.Spacing()
               local_value_1.Separator()
-              local_value_1.TextColored(_t7.vec("muted"), helper_9("���� �������� �����"))
+              local_value_1.TextColored(_t7.vec("muted"), helper_9("Цены ресурсов фермы"))
               local local_value_108 = local_value_17._calc
-              for loop_key_4, local_value_109 in ipairs({{"������", "price_cotton"}, {"˸�", "price_linen"}, {"�����", "price_rare"}, {"�����", "price_coal"}}) do
+              for loop_key_4, local_value_109 in ipairs({{"Хлопок", "price_cotton"}, {"Лён", "price_linen"}, {"Ткань", "price_rare"}, {"Уголь", "price_coal"}}) do
                 local local_value_110 = local_value_1.new.int(math.floor(tonumber(local_value_108[local_value_109[2]]) or 0))
                 local_value_1.SetNextItemWidth(230)
                 if local_value_1.InputInt(helper_9(local_value_109[1] .. "##fresh_fprice_" .. local_value_109[2]), local_value_110, 100) then
@@ -34951,62 +34951,62 @@ local_table_23[5] = function()
             end
           end
         elseif local_value_2 == 7 then
-          helper_12("Telegram", "����������� � ������")
+          helper_12("Telegram", "Уведомления и отчёты")
           _t9.telegram.ensureBuffers()
-          helper_14("�������� Telegram-�����������", _t9.telegram.settings.enabled == "true", function(argument_0)
+          helper_14("Включить Telegram-уведомления", _t9.telegram.settings.enabled == "true", function(argument_0)
             _t9.telegram.settings.enabled = tostring(argument_0)
             _t9.telegram.lastHeartbeat = os.time()
             _t9.telegram.save()
           end)
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("����� ����"))
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Токен бота"))
           local_value_1.SetNextItemWidth(-1)
           local_value_1.InputText("##fresh_tg_token", _t9.telegram.tokenBuffer, 256, local_value_1.InputTextFlags and local_value_1.InputTextFlags.Password or 0)
           local_value_1.TextColored(_t7.vec("muted"), helper_9("Chat ID"))
           local_value_1.SetNextItemWidth(360)
           local_value_1.InputText("##fresh_tg_chat", _t9.telegram.chatIdBuffer, 96)
-          helper_14("����������, ����� ������� �������������", _t9.telegram.settings.notify_admin == "true", function(argument_0)
+          helper_14("Уведомлять, когда написал администратор", _t9.telegram.settings.notify_admin == "true", function(argument_0)
             _t9.telegram.settings.notify_admin = tostring(argument_0)
             _t9.telegram.save()
           end)
-          helper_14("���������� ������ ������ 5 �����", _t9.telegram.settings.heartbeat == "true", function(argument_0)
+          helper_14("Отправлять статус каждые 5 минут", _t9.telegram.settings.heartbeat == "true", function(argument_0)
             _t9.telegram.settings.heartbeat = tostring(argument_0)
             _t9.telegram.lastHeartbeat = os.time()
             _t9.telegram.save()
           end)
-          helper_14("���������� ����� � ���������� ������", _t9.telegram.settings.session_status == "true", function(argument_0)
+          helper_14("Отправлять отчёт о завершении сессии", _t9.telegram.settings.session_status == "true", function(argument_0)
             _t9.telegram.settings.session_status = tostring(argument_0)
             _t9.telegram.save()
           end)
-          if helper_15("��������� Telegram-���������", 250, 26) then
+          if helper_15("Сохранить Telegram-настройки", 250, 26) then
             _t9.telegram.settings.token = local_value_5.string(_t9.telegram.tokenBuffer):gsub("^%s+", ""):gsub("%s+$", "")
             _t9.telegram.settings.chat_id = local_value_5.string(_t9.telegram.chatIdBuffer):gsub("^%s+", ""):gsub("%s+$", "")
             _t9.telegram.save()
-            _t9.telegram.status = "��������� ���������"
+            _t9.telegram.status = "Настройки сохранены"
           end
           local_value_1.SameLine()
-          if helper_15("��������� ����", 160, 26) then
+          if helper_15("Отправить тест", 160, 26) then
             _t9.telegram.settings.token = local_value_5.string(_t9.telegram.tokenBuffer):gsub("^%s+", ""):gsub("%s+$", "")
             _t9.telegram.settings.chat_id = local_value_5.string(_t9.telegram.chatIdBuffer):gsub("^%s+", ""):gsub("%s+$", "")
             _t9.telegram.save()
-            _t9.telegram.status = "��������..."
+            _t9.telegram.status = "Проверка..."
             _t9.telegram.send("Borcade Scripts: test Telegram connection", true, function(argument_0, argument_1)
-              _t9.telegram.status = argument_0 and "Telegram ���������; ���� ���������" or "������: " .. tostring(argument_1)
+              _t9.telegram.status = argument_0 and "Telegram подключён; тест отправлен" or "Ошибка: " .. tostring(argument_1)
             end)
           end
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("������: ") .. helper_9(tostring(_t9.telegram.status or "����������")))
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Статус: ") .. helper_9(tostring(_t9.telegram.status or "неизвестно")))
         elseif local_value_2 == 10 then
-          helper_12("����������", "�������� �������� ���� ����������")
+          helper_12("Оформление", "Выберите цветовую тему интерфейса")
           _t7.swatches(helper_38)
           local_value_1.Spacing()
-          helper_14("������� RGB-���������", _t7.rgbEnabled, function(argument_0)
+          helper_14("Плавная RGB-подсветка", _t7.rgbEnabled, function(argument_0)
             _t7.rgbEnabled = argument_0
             _t7.save()
           end)
-          helper_14("�������� ����������", _t7.animations, function(argument_0)
+          helper_14("Анимации интерфейса", _t7.animations, function(argument_0)
             _t7.animations = argument_0
             _t7.save()
           end)
-          helper_14("������� �� ���� ����", _t7.particles, function(argument_0)
+          helper_14("Частицы на фоне меню", _t7.particles, function(argument_0)
             _t7.particles = argument_0
             if argument_0 then
               if _t7.particleCount < 1 then
@@ -35018,21 +35018,21 @@ local_table_23[5] = function()
           if _t7.particles then
             _t7.shapePicker()
             local local_value_111 = local_value_1.new.int(math.max(1, tonumber(_t7.particleCount) or 24))
-            local_value_1.TextColored(_t7.vec("muted"), helper_9("���������� ������"))
+            local_value_1.TextColored(_t7.vec("muted"), helper_9("Количество частиц"))
             local_value_1.SetNextItemWidth(300)
             if local_value_1.SliderInt("##fresh_particles_count", local_value_111, 1, 80) then
               _t7.particleCount = math.max(1, math.min(80, local_value_111[0]))
               _t7.save()
             end
             local local_value_112 = local_value_1.new.float(_t7.particleSize)
-            local_value_1.TextColored(_t7.vec("muted"), helper_9("������ ������"))
+            local_value_1.TextColored(_t7.vec("muted"), helper_9("Размер частиц"))
             local_value_1.SetNextItemWidth(300)
             if local_value_1.SliderFloat("##fresh_particles_size", local_value_112, 0.5, 3, "%.1f") then
               _t7.particleSize = math.max(0.5, math.min(3, local_value_112[0]))
               _t7.save()
             end
             local local_value_113 = local_value_1.new.float(_t7.particleSpeed)
-            local_value_1.TextColored(_t7.vec("muted"), helper_9("�������� ������"))
+            local_value_1.TextColored(_t7.vec("muted"), helper_9("Скорость частиц"))
             local_value_1.SetNextItemWidth(300)
             if local_value_1.SliderFloat("##fresh_particles_speed", local_value_113, 0.2, 2, "%.1f") then
               _t7.particleSpeed = math.max(0.2, math.min(2, local_value_113[0]))
@@ -35040,13 +35040,13 @@ local_table_23[5] = function()
             end
           end
           local local_value_114 = local_value_1.new.float(_t7.alpha)
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("������������ ���� (glass)"))
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Прозрачность окна (glass)"))
           local_value_1.SetNextItemWidth(300)
           if local_value_1.SliderFloat("##fresh_glass_alpha", local_value_114, 0.82, 1, "%.2f") then
             _t7.alpha = math.max(0.82, math.min(1, local_value_114[0]))
             _t7.save()
           end
-          if helper_15("�������� ����������", 210, 26) then
+          if helper_15("Сбросить оформление", 210, 26) then
             _t7.applyPreset("Midnight", true)
             _t7.rgbEnabled = false
             _t7.particles = false
@@ -35122,13 +35122,13 @@ local_table_23[5] = function()
             end
           end
         elseif local_value_2 == 11 then
-          helper_12("� ���������", "������, �������� � ��������")
+          helper_12("О программе", "Версия, лицензия и контакты")
           local_value_1.TextColored(_t7.vec("accent"), helper_9("Borcade Scripts | Mine PC Edition"))
-          local_value_1.Text(helper_9("������: ") .. tostring(local_value_6))
-          local_value_1.Text(helper_9("�������� ��: ") .. tostring(_t9.valid and _t9.expiryText() or "-"))
+          local_value_1.Text(helper_9("Версия: ") .. tostring(local_value_6))
+          local_value_1.Text(helper_9("Лицензия до: ") .. tostring(_t9.valid and _t9.expiryText() or "-"))
           local_value_1.Spacing()
           local_value_1.Separator()
-          local_value_1.TextColored(_t7.vec("muted"), helper_9("��������� � ������������"))
+          local_value_1.TextColored(_t7.vec("muted"), helper_9("Владельцы и разработчики"))
           local_value_1.Text(helper_9("Borcade"))
           local_value_1.SameLine(0, 12)
           if helper_15("Telegram: Borcade Scripts##tg_borcade", 230, 26) then
@@ -35143,7 +35143,7 @@ local_table_23[5] = function()
             if _t9.account.url then
               if _t9.account.url ~= "" then
                 local_value_1.Spacing()
-                if helper_15("������ �������", 230, 26) then
+                if helper_15("Личный кабинет", 230, 26) then
                   helper_3(_t9.account.url)
                 end
               end
@@ -35335,7 +35335,7 @@ else
   local_table_21.cfg.cid = table.concat(local_table_23[2])
   helper_42()
 end
-local local_value_117 = "[\1-\127�-�][�-�]*"
+local local_value_117 = "[\1-\127В-ф][Ђ-ї]*"
 local function helper_43(argument_0, argument_1)
   local local_table_0 = {}
   for loop_key_0 in (argument_0 .. "\n"):gmatch("(.-)\n") do
@@ -35410,12 +35410,12 @@ function local_table_20:fmtWait()
   local local_value_2 = math.floor(local_value_0 % 86400 / 3600)
   local local_value_3 = math.floor(local_value_0 % 3600 / 60)
   if 0 < local_value_1 then
-    return local_value_1 .. " �. " .. local_value_2 .. " �."
+    return local_value_1 .. " д. " .. local_value_2 .. " ч."
   end
   if 0 < local_value_2 then
-    return local_value_2 .. " �. " .. local_value_3 .. " ���."
+    return local_value_2 .. " ч. " .. local_value_3 .. " мин."
   end
-  return math.max(1, local_value_3) .. " ���."
+  return math.max(1, local_value_3) .. " мин."
 end
 function local_table_20.nickWaitLeft()
   if local_table_21.profile then
@@ -35426,40 +35426,40 @@ end
 function local_table_20:errorText(argument_0)
   local local_value_0 = tostring(self or "")
   if local_value_0 == "nick_required" then
-    return helper_39("������� ������� ���")
+    return helper_39("Сначала укажите ник")
   end
   if local_value_0 == "nick_length" then
-    return helper_39("���: �� 3 �� 20 ��������")
+    return helper_39("Ник: от 3 до 20 символов")
   end
   if local_value_0 == "nick_invalid" then
-    return helper_39("���: ������ �����, �����, _ - . � ������")
+    return helper_39("Ник: только буквы, цифры, _ - . и пробел")
   end
   if local_value_0 == "nick_reserved" then
-    return helper_39("���� ��� ������������ ������")
+    return helper_39("Этот ник использовать нельзя")
   end
   if local_value_0 == "nick_taken" then
-    return helper_39("����� ��� ��� �����")
+    return helper_39("Такой ник уже занят")
   end
   if local_value_0 == "nick_cooldown" then
-    return helper_39("��� ����� ������ ��� � 7 ����. ��������: " .. local_table_20.fmtWait(type(argument_0) == "table" and argument_0.wait or 0))
+    return helper_39("Ник можно менять раз в 7 дней. Осталось: " .. local_table_20.fmtWait(type(argument_0) == "table" and argument_0.wait or 0))
   end
   if local_value_0 == "muted" then
-    return helper_39("�� � ����")
+    return helper_39("Вы в муте")
   end
   if local_value_0 == "banned" then
-    return helper_39("������ � ���� ������������")
+    return helper_39("Доступ к чату заблокирован")
   end
   if local_value_0 == "slow_down" then
-    return helper_39("�� ��� ������")
+    return helper_39("Не так быстро")
   end
   if local_value_0 == "message_too_long" then
-    return helper_39("��������� ������� �������")
+    return helper_39("Сообщение слишком длинное")
   end
   if local_value_0 == "empty_message" then
-    return helper_39("������ ���������")
+    return helper_39("Пустое сообщение")
   end
   if local_value_0:find("HTTP", 1, true) then
-    return helper_39("��� ����� � ��������")
+    return helper_39("Нет связи с сервером")
   end
   return local_value_0
 end
@@ -35574,13 +35574,13 @@ local function helper_47(argument_0, argument_1, argument_2, argument_3, argumen
   local local_value_2
   if local_value_0 then
     if local_value_0 == "" then
-      argument_2(false, helper_39("�������� ��� �����������"))
+      argument_2(false, helper_39("Лицензия ещё проверяется"))
       local_value_2 = false
       return local_value_2
     end
     if local_value_1 then
       if local_value_1 == "" then
-        argument_2(false, helper_39("�������� ��� �����������"))
+        argument_2(false, helper_39("Лицензия ещё проверяется"))
         local_value_2 = false
         return local_value_2
       end
@@ -35780,26 +35780,26 @@ local function helper_47(argument_0, argument_1, argument_2, argument_3, argumen
       local_value_6 = false
       return local_value_6
     end
-    argument_2(false, helper_39("�������� ��� �����������"))
+    argument_2(false, helper_39("Лицензия ещё проверяется"))
     local_value_2 = false
     return local_value_2
   end
-  argument_2(false, helper_39("�������� ��� �����������"))
+  argument_2(false, helper_39("Лицензия ещё проверяется"))
   local_value_2 = false
   return local_value_2
 end
 local_table_20.avaCache = {}
 local_table_20.userAva = {}
 function local_table_20:lower()
-  return (tostring(self or ""):lower():gsub("�([��-�])", function(argument_0)
+  return (tostring(self or ""):lower():gsub("Р([Ѓђ-Ї])", function(argument_0)
     local local_value_0 = argument_0:byte()
     if local_value_0 == 129 then
-      return "ё"
+      return "С‘"
     end
     if local_value_0 <= 159 then
-      return "�" .. string.char(local_value_0 + 32)
+      return "Р" .. string.char(local_value_0 + 32)
     end
-    return "�" .. string.char(local_value_0 - 32)
+    return "С" .. string.char(local_value_0 - 32)
   end))
 end
 function local_table_20:mentionsMe()
@@ -35815,7 +35815,7 @@ function local_table_20:mentionsMe()
     if not local_value_4 then
       break
     end
-    if not local_value_1:sub(local_value_5 + 1, local_value_5 + 1):match("[%w_�-�]") then
+    if not local_value_1:sub(local_value_5 + 1, local_value_5 + 1):match("[%w_Ђ-я]") then
       return true
     end
     local_value_3 = local_value_5 + 1
@@ -35840,7 +35840,7 @@ function local_table_20:copyText()
   local local_value_0 = pcall(function()
     setClipboardText(require("encoding").UTF8:decode(self))
   end)
-  local_table_20.setNote(helper_39(local_value_0 and "��������� �����������" or "�� ������� �����������"))
+  local_table_20.setNote(helper_39(local_value_0 and "Сообщение скопировано" or "Не удалось скопировать"))
 end
 function local_table_20:loadTexture(argument_0)
   if local_value_1.CreateTextureFromFile then
@@ -35931,7 +35931,7 @@ function local_table_20:drawAvatar(argument_0, argument_1, argument_2, argument_
     self:AddImageRounded(local_value_2, local_value_1.ImVec2(argument_0, argument_1), local_value_1.ImVec2(argument_0 + argument_2, argument_1 + argument_2), local_value_1.ImVec2(0, 0), local_value_1.ImVec2(1, 1), 4294967295, local_value_0)
     return
   end
-  local local_value_3 = tostring(argument_3.mine and local_table_21.profile and local_table_21.profile.nick or argument_3.nick or ""):match("^[%z\1-\127�-�][�-�]*") or "?"
+  local local_value_3 = tostring(argument_3.mine and local_table_21.profile and local_table_21.profile.nick or argument_3.nick or ""):match("^[%z\1-\127В-ф][Ђ-ї]*") or "?"
   local local_value_4 = local_table_22[(argument_3.uidNum or 0) % #local_table_22 + 1]
   self:AddCircleFilled(local_value_1.ImVec2(argument_0 + local_value_0, argument_1 + local_value_0), local_value_0, helper_40(local_value_4[2] * 0.55, local_value_4[3] * 0.55, local_value_4[4] * 0.55, 1), 32)
   local local_value_5 = local_value_1.CalcTextSize(local_value_3)
@@ -36248,7 +36248,7 @@ local function helper_50(argument_0)
     end
     if local_value_16 then
       local_value_46 = local_table_21.byId[local_value_16]
-      local_value_47 = local_value_46 and helper_45(local_value_46.text) or helper_39("���������")
+      local_value_47 = local_value_46 and helper_45(local_value_46.text) or helper_39("сообщение")
       local_value_34.quote = local_value_47
     end
     local_table_21.messages[#local_table_21.messages + 1] = local_value_34
@@ -36323,7 +36323,7 @@ local function helper_50(argument_0)
   end
   if local_value_16 then
     local_value_46 = local_table_21.byId[local_value_16]
-    local_value_47 = local_value_46 and helper_45(local_value_46.text) or helper_39("���������")
+    local_value_47 = local_value_46 and helper_45(local_value_46.text) or helper_39("сообщение")
     local_value_34.quote = local_value_47
   end
   local_table_21.messages[#local_table_21.messages + 1] = local_value_34
@@ -36410,7 +36410,7 @@ local function helper_51()
           local_value_4.fails = local_value_5 + 1
           if 4 <= local_table_21.fails then
             local_table_21.online = false
-            local_table_21.err = "��� ����� � ��������, ���������������..."
+            local_table_21.err = "Нет связи с сервером, переподключаюсь..."
           end
         end
       elseif argument_1 ~= "cancelled" then
@@ -36419,7 +36419,7 @@ local function helper_51()
         local_value_4.fails = local_value_5 + 1
         if 4 <= local_table_21.fails then
           local_table_21.online = false
-          local_table_21.err = "��� ����� � ��������, ���������������..."
+          local_table_21.err = "Нет связи с сервером, переподключаюсь..."
         end
       end
     end, false, true)
@@ -36483,7 +36483,7 @@ local function helper_51()
         local_value_4.fails = local_value_5 + 1
         if 4 <= local_table_21.fails then
           local_table_21.online = false
-          local_table_21.err = "��� ����� � ��������, ���������������..."
+          local_table_21.err = "Нет связи с сервером, переподключаюсь..."
         end
       end
     elseif argument_1 ~= "cancelled" then
@@ -36492,7 +36492,7 @@ local function helper_51()
       local_value_4.fails = local_value_5 + 1
       if 4 <= local_table_21.fails then
         local_table_21.online = false
-        local_table_21.err = "��� ����� � ��������, ���������������..."
+        local_table_21.err = "Нет связи с сервером, переподключаюсь..."
       end
     end
   end, false, true)
@@ -36592,7 +36592,7 @@ local function helper_54()
   local_value_2.nickPending = true
   local_value_1.nickOpen = true
   local_value_5.fill(local_table_21.nickBuf, 61, 0)
-  local_table_20.setNote(helper_39("������� ���, ����� ��������� ���������"))
+  local_table_20.setNote(helper_39("Укажите ник, чтобы отправить сообщение"))
 end
 function local_table_20.shareStats()
   if local_table_21.muted then
@@ -36603,7 +36603,7 @@ function local_table_20.shareStats()
   end
   local local_value_0 = math.ceil((local_table_21.nextShare or 0) - os.clock())
   if 0 < local_value_0 then
-    local_table_20.setNote(helper_39("���������� ����� ��������� ����� " .. local_value_0 .. " ���."))
+    local_table_20.setNote(helper_39("Статистику можно отправить через " .. local_value_0 .. " сек."))
     return
   end
   local local_value_1, local_value_2 = pcall(BORCADE_STATS_SNAPSHOT)
@@ -36631,10 +36631,10 @@ function local_table_20.shareStats()
       end
       return
     end
-    local_table_20.setNote(helper_39("���������� ���� ���"))
+    local_table_20.setNote(helper_39("Статистики пока нет"))
     return
   end
-  local_table_20.setNote(helper_39("���������� ���� ���"))
+  local_table_20.setNote(helper_39("Статистики пока нет"))
 end
 function local_table_20.saveNick()
   if local_table_21.nickBusy then
@@ -36663,7 +36663,7 @@ function local_table_20.saveNick()
         if argument_0 then
           local_table_20.setProfile(argument_1.profile)
           local_table_21.nickOpen = false
-          local_table_20.setNote(helper_39("��� ��������"))
+          local_table_20.setNote(helper_39("Ник сохранён"))
           local_table_21.nextPoll = 0
           if local_table_21.nickPending then
             local_table_21.nickPending = false
@@ -36689,7 +36689,7 @@ function local_table_20.saveNick()
       if argument_0 then
         local_table_20.setProfile(argument_1.profile)
         local_table_21.nickOpen = false
-        local_table_20.setNote(helper_39("��� ��������"))
+        local_table_20.setNote(helper_39("Ник сохранён"))
         local_table_21.nextPoll = 0
         if local_table_21.nickPending then
           local_table_21.nickPending = false
@@ -36720,7 +36720,7 @@ function local_table_20.saveNick()
       if argument_0 then
         local_table_20.setProfile(argument_1.profile)
         local_table_21.nickOpen = false
-        local_table_20.setNote(helper_39("��� ��������"))
+        local_table_20.setNote(helper_39("Ник сохранён"))
         local_table_21.nextPoll = 0
         if local_table_21.nickPending then
           local_table_21.nickPending = false
@@ -36746,7 +36746,7 @@ function local_table_20.saveNick()
     if argument_0 then
       local_table_20.setProfile(argument_1.profile)
       local_table_21.nickOpen = false
-      local_table_20.setNote(helper_39("��� ��������"))
+      local_table_20.setNote(helper_39("Ник сохранён"))
       local_table_21.nextPoll = 0
       if local_table_21.nickPending then
         local_table_21.nickPending = false
@@ -36796,7 +36796,7 @@ local function helper_55(argument_0, argument_1)
     local_table_21.nickFocus = true
     local_value_1.nickPending = false
     local_value_0.nickOpen = true
-    local_table_20.setNote(helper_39("������� ���, ����� ������ � ���"))
+    local_table_20.setNote(helper_39("Укажите ник, чтобы писать в чат"))
     return
   end
 end
@@ -36843,7 +36843,7 @@ local function helper_56(argument_0, argument_1)
     end
     local_value_2.textW = local_value_3
     if argument_0.quote then
-      local_value_2.quoteStr = helper_44(helper_39("�����: ") .. argument_0.quote, argument_1 - local_value_0 * 2 - 12)
+      local_value_2.quoteStr = helper_44(helper_39("Ответ: ") .. argument_0.quote, argument_1 - local_value_0 * 2 - 12)
       local_value_2.quoteW = local_value_1.CalcTextSize(local_value_2.quoteStr).x + 12
     else
       local_value_2.quoteW = 0
@@ -36865,7 +36865,7 @@ local function helper_56(argument_0, argument_1)
   end
   local_value_2.textW = local_value_3
   if argument_0.quote then
-    local_value_2.quoteStr = helper_44(helper_39("�����: ") .. argument_0.quote, argument_1 - local_value_0 * 2 - 12)
+    local_value_2.quoteStr = helper_44(helper_39("Ответ: ") .. argument_0.quote, argument_1 - local_value_0 * 2 - 12)
     local_value_2.quoteW = local_value_1.CalcTextSize(local_value_2.quoteStr).x + 12
   else
     local_value_2.quoteW = 0
@@ -36898,26 +36898,26 @@ local function helper_57(argument_0, argument_1, argument_2, argument_3, argumen
   local local_value_13, local_value_14
   if local_value_10 then
     if argument_0.state == "sending" then
-      local local_value_12 = helper_39("��")
-      local_value_13 = "  " .. helper_39("��������...")
+      local local_value_12 = helper_39("Вы")
+      local_value_13 = "  " .. helper_39("отправка...")
       local_value_14 = local_value_12
     elseif argument_0.state == "failed" then
       local_value_13 = ""
-      local_value_14 = helper_44(helper_39("�� ����������: ") .. tostring(argument_0.err or "") .. " (" .. helper_39("������") .. ")", local_value_8 - 20)
+      local_value_14 = helper_44(helper_39("не отправлено: ") .. tostring(argument_0.err or "") .. " (" .. helper_39("повтор") .. ")", local_value_8 - 20)
     else
       local_value_13 = ""
-      local_value_14 = helper_39("��") .. (0 < (argument_0.uidNum or 0) and " [" .. argument_0.uidNum .. "]" or "")
+      local_value_14 = helper_39("Вы") .. (0 < (argument_0.uidNum or 0) and " [" .. argument_0.uidNum .. "]" or "")
     end
   else
     local local_value_15
     if argument_0.nick then
       if argument_0.nick == "" then
-        local_value_15 = argument_0.admin and helper_39("�������������") or helper_39("������������")
+        local_value_15 = argument_0.admin and helper_39("Администрация") or helper_39("Пользователь")
       else
-        local_value_15 = helper_44(argument_0.nick, 130) or argument_0.admin and helper_39("�������������") or helper_39("������������")
+        local_value_15 = helper_44(argument_0.nick, 130) or argument_0.admin and helper_39("Администрация") or helper_39("Пользователь")
       end
     else
-      local_value_15 = argument_0.admin and helper_39("�������������") or helper_39("������������")
+      local_value_15 = argument_0.admin and helper_39("Администрация") or helper_39("Пользователь")
     end
     if 0 < (argument_0.uidNum or 0) then
       if not argument_0.admin then
@@ -37274,8 +37274,8 @@ local function helper_58(argument_0)
         local local_value_14 = local_value_1.GetWindowDrawList()
         local local_value_15 = local_value_1.GetWindowPos()
         local_value_14:AddRectFilled(local_value_1.ImVec2(local_value_15.x + 8, local_value_15.y + 9), local_value_1.ImVec2(local_value_15.x + 11, local_value_15.y + local_value_11 - 9), _t7.u32("accent"), 2)
-        local local_value_16 = local_value_8.nick and local_value_8.nick ~= "" and local_value_8.nick or helper_39("������������")
-        local local_value_17 = local_value_8.toMe and helper_39(local_value_8.mention and "��� ���������" or "����� ���") .. " - " .. local_value_16 or local_value_16
+        local local_value_16 = local_value_8.nick and local_value_8.nick ~= "" and local_value_8.nick or helper_39("Пользователь")
+        local local_value_17 = local_value_8.toMe and helper_39(local_value_8.mention and "Вас упомянули" or "Ответ вам") .. " - " .. local_value_16 or local_value_16
         local_value_14:AddText(local_value_1.ImVec2(local_value_15.x + 18, local_value_15.y + 11), _t7.u32("accent"), local_value_17)
         local local_value_18 = local_value_15.y + 11 + local_value_5 + 4
         for loop_key_0, local_value_19 in ipairs(local_value_8.lines) do
@@ -37312,30 +37312,30 @@ local function helper_59(argument_0)
       local local_value_0 = local_value_1.GetWindowDrawList()
       local local_value_2 = local_value_1.GetTextLineHeight()
       local local_value_3, local_value_4 = pcall(function()
-        local_value_1.TextColored(_t7.vec("accent"), helper_39("����� ��� ����������"))
+        local_value_1.TextColored(_t7.vec("accent"), helper_39("Общий чат сообщества"))
         local_value_1.SameLine(0, 10)
         local local_value_3 = local_value_1.GetCursorScreenPos()
         local local_value_4 = local_table_21.online and helper_40(0.35, 0.9, 0.45, 1) or helper_40(1, 0.35, 0.35, 1)
         local_value_0:AddCircleFilled(local_value_1.ImVec2(local_value_3.x + 4, local_value_3.y + local_value_2 / 2), 4, local_value_4)
         local_value_1.Dummy(local_value_1.ImVec2(12, local_value_2))
         local_value_1.SameLine(0, 4)
-        local_value_1.TextColored(_t7.vec("muted"), local_table_21.online and helper_39("� ����") or helper_39("��� �����"))
+        local_value_1.TextColored(_t7.vec("muted"), local_table_21.online and helper_39("в сети") or helper_39("нет связи"))
         if local_table_21.showCfg then
-          if not helper_39("������� ���������") then
-            helper_39("���������")
+          if not helper_39("Закрыть настройки") then
+            helper_39("Настройки")
           end
         else
-          helper_39("���������")
+          helper_39("Настройки")
         end
         local local_value_6 = 26
         local local_value_7 = tostring(local_table_21.onlineTotal or 0)
         local local_value_8 = local_value_1.CalcTextSize(local_value_7).x + 36
         local_value_1.SameLine(local_value_1.GetWindowWidth() - local_value_6 - local_value_8 - 24)
-        if BORCADE_UIK.chip("chat_on", "users", local_value_7, local_value_8, 26, local_table_21.showOnline == true, "��� � ����") then
+        if BORCADE_UIK.chip("chat_on", "users", local_value_7, local_value_8, 26, local_table_21.showOnline == true, "Кто в сети") then
           local_table_21.showOnline = not local_table_21.showOnline
         end
         local_value_1.SameLine(local_value_1.GetWindowWidth() - local_value_6 - 14)
-        if BORCADE_UIK.squareButton("chat_cfg", "gear", local_value_6, local_table_21.showCfg == true, local_table_21.showCfg and "������� ���������" or "���������") then
+        if BORCADE_UIK.squareButton("chat_cfg", "gear", local_value_6, local_table_21.showCfg == true, local_table_21.showCfg and "Закрыть настройки" or "Настройки") then
           local_table_21.showCfg = not local_table_21.showCfg
           if local_table_21.showCfg then
             local_table_21.toastBuf[0] = local_table_21.cfg.toast
@@ -37350,35 +37350,35 @@ local function helper_59(argument_0)
         end
         if local_table_21.showCfg then
           local_value_1.Separator()
-          local_value_1.TextColored(_t7.vec("accent"), helper_39("��� � ����"))
+          local_value_1.TextColored(_t7.vec("accent"), helper_39("Ник в чате"))
           if local_table_21.profile then
             BORCADE_UIK.pill("idcard", "ID " .. tostring(local_table_21.profile.id), "accent")
             local_value_1.SameLine(0, 8)
             local_value_1.AlignTextToFramePadding()
-            local_value_1.TextColored(_t7.vec("muted"), helper_39("���: ") .. local_table_21.profile.nick)
+            local_value_1.TextColored(_t7.vec("muted"), helper_39("ник: ") .. local_table_21.profile.nick)
             local local_value_9 = local_table_20.nickWaitLeft()
             local_value_1.SetNextItemWidth(200)
             local_value_1.InputText("##bchat_nick", local_table_21.nickBuf, 61)
             local_value_1.SameLine(0, 8)
-            if _G.BORCADE_UIK.button("nick_change", nil, "�������", 90, local_value_2 + 6, "accent") then
+            if _G.BORCADE_UIK.button("nick_change", nil, "Сменить", 90, local_value_2 + 6, "accent") then
               local_table_20.saveNick()
             end
-            local_value_1.TextColored(_t7.vec("muted"), 0 < local_value_9 and helper_39("��������� ����� ���� ����� " .. local_table_20.fmtWait(local_value_9)) or helper_39("��� ����� ������ ��� � 7 ����"))
+            local_value_1.TextColored(_t7.vec("muted"), 0 < local_value_9 and helper_39("Следующая смена ника через " .. local_table_20.fmtWait(local_value_9)) or helper_39("Ник можно менять раз в 7 дней"))
           else
-            local_value_1.TextColored(_t7.vec("muted"), helper_39("��� ����� ������� ��� ������ ���������. ������ ID ������� ������ � �����."))
+            local_value_1.TextColored(_t7.vec("muted"), helper_39("Ник нужно указать при первом сообщении. Личный ID выдаётся вместе с ником."))
           end
-          local_value_1.TextColored(_t7.vec("accent"), helper_39("�����������"))
-          if local_value_1.Checkbox(helper_39("��������� ������ �����") .. "##bchat_t1", local_table_21.toastBuf) then
+          local_value_1.TextColored(_t7.vec("accent"), helper_39("Уведомления"))
+          if local_value_1.Checkbox(helper_39("Всплывать справа внизу") .. "##bchat_t1", local_table_21.toastBuf) then
             local_table_21.cfg.toast = local_table_21.toastBuf[0]
             helper_42()
           end
-          if local_value_1.Checkbox(helper_39("������ ������ �� ��� ���������") .. "##bchat_t2", local_table_21.replyBuf) then
+          if local_value_1.Checkbox(helper_39("Только ответы на мои сообщения") .. "##bchat_t2", local_table_21.replyBuf) then
             local_table_21.cfg.replyOnly = local_table_21.replyBuf[0]
             helper_42()
           end
           local_table_20.soundBuf = local_table_20.soundBuf or local_value_1.new.bool(true)
           local_table_20.soundBuf[0] = local_table_21.cfg.sound ~= false
-          if local_value_1.Checkbox(helper_39("���� ��� ���������� � ������") .. "##bchat_t3", local_table_20.soundBuf) then
+          if local_value_1.Checkbox(helper_39("Звук при упоминании и ответе") .. "##bchat_t3", local_table_20.soundBuf) then
             local_table_21.cfg.sound = local_table_20.soundBuf[0]
             helper_42()
             local_table_20.ping()
@@ -37387,15 +37387,15 @@ local function helper_59(argument_0)
         if local_table_21.showOnline then
           if not local_table_21.banned then
             local_value_1.Separator()
-            local_value_1.TextColored(_t7.vec("accent"), helper_39("������ � ����"))
+            local_value_1.TextColored(_t7.vec("accent"), helper_39("Сейчас в чате"))
             local local_value_10 = local_table_21.profile and local_table_21.profile.id or -1
             for loop_key_0, local_value_11 in ipairs(local_table_21.onlineList) do
               if 10 < loop_key_0 then
-                local_value_1.TextColored(_t7.vec("muted"), helper_39("� ��� ") .. #local_table_21.onlineList - 10)
+                local_value_1.TextColored(_t7.vec("muted"), helper_39("и ещё ") .. #local_table_21.onlineList - 10)
                 break
               end
               local local_value_12 = local_value_11.id == local_value_10
-              local_value_1.TextColored(local_value_12 and _t7.vec("accent") or _t7.vec("muted"), "[" .. local_value_11.id .. "] " .. local_value_11.nick .. (local_value_12 and "  (" .. helper_39("��") .. ")" or ""))
+              local_value_1.TextColored(local_value_12 and _t7.vec("accent") or _t7.vec("muted"), "[" .. local_value_11.id .. "] " .. local_value_11.nick .. (local_value_12 and "  (" .. helper_39("вы") .. ")" or ""))
               if not local_value_12 then
                 if local_value_1.IsItemClicked() then
                   local_table_20.addMention(local_value_11.nick)
@@ -37403,7 +37403,7 @@ local function helper_59(argument_0)
               end
             end
             if 0 < local_table_21.guests then
-              local_value_1.TextColored(_t7.vec("muted"), helper_39("��� ����: ") .. local_table_21.guests)
+              local_value_1.TextColored(_t7.vec("muted"), helper_39("без ника: ") .. local_table_21.guests)
             end
           end
         end
@@ -37448,12 +37448,12 @@ local function helper_59(argument_0)
         pcall(function()
           if local_table_21.banned then
             local_value_1.Spacing()
-            local_value_1.TextColored(_t7.vec("danger"), helper_39("������ � ���� ������������ ���������������."))
+            local_value_1.TextColored(_t7.vec("danger"), helper_39("Доступ к чату заблокирован администратором."))
             if local_table_21.banned.reason ~= "" then
-              local_value_1.TextWrapped(helper_39("�������: ") .. local_table_21.banned.reason)
+              local_value_1.TextWrapped(helper_39("Причина: ") .. local_table_21.banned.reason)
             end
             if local_table_21.banned.untilAt ~= "" then
-              local_value_1.TextColored(_t7.vec("muted"), helper_39("����: ") .. (local_table_21.banned.untilAt:sub(1, 4) == "2099" and helper_39("��������") or helper_39("�� ") .. local_table_21.banned.untilAt))
+              local_value_1.TextColored(_t7.vec("muted"), helper_39("Срок: ") .. (local_table_21.banned.untilAt:sub(1, 4) == "2099" and helper_39("навсегда") or helper_39("до ") .. local_table_21.banned.untilAt))
             end
             return
           end
@@ -37463,7 +37463,7 @@ local function helper_59(argument_0)
           local local_value_5 = local_value_1.GetScrollMaxY() - 40 <= local_value_4
           if #local_table_21.messages == 0 then
             local_value_1.Spacing()
-            local_value_1.TextColored(_t7.vec("muted"), helper_39(local_table_21.firstLoad and "��������..." or "���� ����. ������ ������!"))
+            local_value_1.TextColored(_t7.vec("muted"), helper_39(local_table_21.firstLoad and "Загрузка..." or "Пока тихо. Напиши первым!"))
           end
           local local_value_6 = nil
           for loop_key_0, local_value_7 in ipairs(local_table_21.messages) do
@@ -37511,7 +37511,7 @@ local function helper_59(argument_0)
               local_value_1.SetCursorScreenPos(local_value_1.ImVec2(local_value_12.x + (local_value_13.x - local_value_15) / 2, local_value_12.y + local_value_13.y - 34))
               local_value_1.PushStyleColor(local_value_1.Col.ChildBg, _t7.vec("surface", 0.96))
               if local_value_1.BeginChild("##bchat_down", local_value_1.ImVec2(local_value_15, 30), false, helper_41("NoScrollbar")) then
-                if _G.BORCADE_UIK.button("chat_down", "chevron", 0 < local_value_14 and "����� ���������: " .. local_value_14 or "����", local_value_15, 30, "accent") then
+                if _G.BORCADE_UIK.button("chat_down", "chevron", 0 < local_value_14 and "Новые сообщения: " .. local_value_14 or "Вниз", local_value_15, 30, "accent") then
                   local_table_21.forceScroll = 3
                 end
               end
@@ -37530,7 +37530,7 @@ local function helper_59(argument_0)
         end
         if not local_table_21.banned then
           if local_table_21.nickOpen then
-            local_value_1.TextColored(_t7.vec("accent"), local_table_21.profile and helper_39("����� ��� (��� � 7 ����):") or helper_39("������� ��� ��� (3-20 ��������):"))
+            local_value_1.TextColored(_t7.vec("accent"), local_table_21.profile and helper_39("Новый ник (раз в 7 дней):") or helper_39("Укажите ваш ник (3-20 символов):"))
             local local_value_0 = 100
             local local_value_3 = 80
             local_value_1.SetNextItemWidth(-local_value_0 - local_value_3 - 16)
@@ -37540,9 +37540,9 @@ local function helper_59(argument_0)
             end
             local local_value_4 = local_value_1.InputText("##bchat_nick_in", local_table_21.nickBuf, 61, local_value_1.InputTextFlags.EnterReturnsTrue)
             local_value_1.SameLine(0, 6)
-            local local_value_6 = _G.BORCADE_UIK.button("nick_save", "save", "���������", local_value_0, local_value_2 + 6, "success")
+            local local_value_6 = _G.BORCADE_UIK.button("nick_save", "save", "Сохранить", local_value_0, local_value_2 + 6, "success")
             local_value_1.SameLine(0, 6)
-            if _G.BORCADE_UIK.button("nick_cancel", nil, "������", local_value_3, local_value_2 + 6) then
+            if _G.BORCADE_UIK.button("nick_cancel", nil, "Отмена", local_value_3, local_value_2 + 6) then
               local local_value_7 = local_table_21
               local_table_21.nickPending = false
               local_value_7.nickOpen = false
@@ -37553,30 +37553,30 @@ local function helper_59(argument_0)
               local_table_20.saveNick()
             end
             if local_table_21.nickPending then
-              local_value_1.TextColored(_t7.vec("muted"), helper_39("��������� ���������� ����� ���������� ����."))
+              local_value_1.TextColored(_t7.vec("muted"), helper_39("Сообщение отправится после сохранения ника."))
             end
           elseif local_table_21.muted then
             local local_value_8 = local_table_21.mutedUntil or ""
             local local_value_9 = local_value_1.TextColored
             local local_value_10 = _t7.vec("danger")
-            local local_value_11 = helper_39("�� �� ������ ������: ��������� ���")
+            local local_value_11 = helper_39("Вы не можете писать: действует мут")
             local local_value_12
             if local_value_8 == "" then
               local_value_12 = "."
             elseif local_value_8:sub(1, 4) == "2099" then
-              local_value_12 = helper_39(" (��������).") or helper_39(" �� ") .. local_value_8 .. "." or "."
+              local_value_12 = helper_39(" (навсегда).") or helper_39(" до ") .. local_value_8 .. "." or "."
             else
-              local_value_12 = helper_39(" �� ") .. local_value_8 .. "." or "."
+              local_value_12 = helper_39(" до ") .. local_value_8 .. "." or "."
             end
             local_value_9(local_value_10, local_value_11 .. local_value_12)
           else
             if local_table_21.replyTo then
-              local_value_1.TextColored(_t7.vec("accent"), helper_39("�����:"))
+              local_value_1.TextColored(_t7.vec("accent"), helper_39("Ответ:"))
               local_value_1.SameLine(0, 6)
               local local_value_13 = local_value_1.GetContentRegionAvail().x
               local_value_1.TextColored(_t7.vec("muted"), helper_44(local_table_21.replyTo.snip, local_value_13 - 80))
               local_value_1.SameLine(local_value_1.GetWindowWidth() - 78)
-              if _G.BORCADE_UIK.button("reply_cancel", "close", "������", 70, local_value_2 + 4) then
+              if _G.BORCADE_UIK.button("reply_cancel", "close", "Отмена", 70, local_value_2 + 4) then
                 local_table_21.replyTo = nil
               end
             end
@@ -37591,7 +37591,7 @@ local function helper_59(argument_0)
             local_value_1.SameLine(0, 6)
             local local_value_16 = _G.BORCADE_UIK.squareButton("chat_send", "plane", local_value_14, true)
             local_value_1.SameLine(0, 6)
-            if _G.BORCADE_UIK.squareButton("chat_stats", "chart", local_value_14, false, "���������� �����������") then
+            if _G.BORCADE_UIK.squareButton("chat_stats", "chart", local_value_14, false, "Поделиться статистикой") then
               local_table_20.shareStats()
             end
             local_value_1.PopStyleVar(1)
@@ -37601,12 +37601,12 @@ local function helper_59(argument_0)
               helper_54()
             end
             if not local_table_21.profile then
-              local_value_1.TextColored(_t7.vec("muted"), helper_39("��� ����� ������� ��� ������ ���������."))
+              local_value_1.TextColored(_t7.vec("muted"), helper_39("Ник нужно указать при первом сообщении."))
             end
             local local_value_17 = local_value_5.string(local_table_21.input)
             local local_value_18 = math.floor((local_value_116 - 1 - #local_value_17) / 2)
             if local_value_18 < 40 then
-              local_value_1.TextColored(_t7.vec(local_value_18 < 15 and "danger" or "muted"), helper_39("�������� ����: ~" .. local_value_18))
+              local_value_1.TextColored(_t7.vec(local_value_18 < 15 and "danger" or "muted"), helper_39("осталось букв: ~" .. local_value_18))
             end
           end
         end
@@ -37760,31 +37760,31 @@ function BORCADE_STATS_SNAPSHOT(argument_0)
           local_value_5 = local_value_5 + (tonumber(local_value_7) or 0)
         end
         local _t1 = {0.72, 0.5, 0.3}
-        local_table_0.title = "���������� ���������"
+        local_table_0.title = "СТАТИСТИКА ЛЕСОПИЛКИ"
         local_table_0.running = local_value_0.running == true
         local_table_0.tiles = {
           {
             icon = "gem",
             color = "accent",
-            label = "����� �� ������",
+            label = "Дрова за сессию",
             value = tostring(local_value_4),
             rgb = _t1,
           },
           {
             icon = "chart",
-            label = "������� �� ������",
+            label = "Тележки за сессию",
             color = "accent",
             value = tostring(local_value_2.carts or 0),
           },
           {
             icon = "coin",
-            label = "����� �� ������",
+            label = "Доход за сессию",
             color = "success",
             value = helper_5(local_value_2.money or 0),
           },
           {
             icon = "clock",
-            label = "����� ���������",
+            label = "Время лесопилки",
             color = "accent",
             value = helper_9(local_value_3.time or 0),
           },
@@ -37793,19 +37793,19 @@ function BORCADE_STATS_SNAPSHOT(argument_0)
           {
             icon = "gem",
             color = "accent",
-            label = "����� ����",
+            label = "Всего дров",
             value = tostring(local_value_5),
             rgb = _t1,
           },
           {
             icon = "chart",
-            label = "����� �������",
+            label = "Всего тележек",
             color = "accent",
             value = tostring(local_value_3.carts or 0),
           },
           {
             icon = "coin",
-            label = "����� �����",
+            label = "Общий доход",
             color = "success",
             value = helper_5(local_value_3.money or 0),
           },
@@ -37837,10 +37837,10 @@ function BORCADE_STATS_SNAPSHOT(argument_0)
       local local_value_9 = local_value_17.res_counter or {}
       local local_value_10 = local_value_17._calc or {}
       local local_table_3 = {
-        {"������", tonumber(local_value_9.cotton) or 0, tonumber(local_value_10.price_cotton) or 0, {0.92, 0.94, 0.98}},
-        {"˸�", tonumber(local_value_9.linen) or 0, tonumber(local_value_10.price_linen) or 0, {0.55, 0.72, 0.95}},
-        {"�����", tonumber(local_value_9.rare) or 0, tonumber(local_value_10.price_rare) or 0, {0.75, 0.5, 0.9}},
-        {"�����", tonumber(local_value_9.coal) or 0, tonumber(local_value_10.price_coal) or 0, {0.42, 0.46, 0.54}},
+        {"Хлопок", tonumber(local_value_9.cotton) or 0, tonumber(local_value_10.price_cotton) or 0, {0.92, 0.94, 0.98}},
+        {"Лён", tonumber(local_value_9.linen) or 0, tonumber(local_value_10.price_linen) or 0, {0.55, 0.72, 0.95}},
+        {"Ткань", tonumber(local_value_9.rare) or 0, tonumber(local_value_10.price_rare) or 0, {0.75, 0.5, 0.9}},
+        {"Уголь", tonumber(local_value_9.coal) or 0, tonumber(local_value_10.price_coal) or 0, {0.42, 0.46, 0.54}},
       }
       local local_value_11 = 0
       local local_value_12 = 0
@@ -37855,25 +37855,25 @@ function BORCADE_STATS_SNAPSHOT(argument_0)
         }
       end
       local local_value_14 = type(local_value_17._getElapsed) == "function" and local_value_17._getElapsed() or 0
-      local_table_0.title = "���������� �����"
+      local_table_0.title = "СТАТИСТИКА ФЕРМЫ"
       local_table_0.running = local_value_17.running == true
       local_table_0.tiles = {
         {
           icon = "gem",
           color = "accent",
-          label = "����� ��������",
+          label = "Всего ресурсов",
           value = tostring(local_value_11),
           rgb = {0.55, 0.72, 0.95},
         },
         {
           icon = "coin",
-          label = "���������",
+          label = "Стоимость",
           color = "success",
           value = helper_5(local_value_12),
         },
         {
           icon = "clock",
-          label = "����� �����",
+          label = "Время фермы",
           color = "accent",
           value = helper_9(tonumber(local_value_14) or 0),
         },
@@ -37889,11 +37889,11 @@ function BORCADE_STATS_SNAPSHOT(argument_0)
   local local_value_20 = tonumber(_t5.stats.gold) or 0
   local local_value_22 = local_value_15 + local_value_16 + local_value_18 + local_value_19 + local_value_20
   local local_table_4 = {
-    {"������", local_value_15, tonumber(local_table_6[1]) or 0, {0.62, 0.65, 0.7}},
-    {"������", local_value_16, tonumber(local_table_6[2]) or 0, {0.45, 0.62, 0.85}},
-    {"�������", local_value_18, tonumber(local_table_6[3]) or 0, {0.8, 0.85, 0.92}},
-    {"������", local_value_19, tonumber(local_table_6[4]) or 0, {0.85, 0.52, 0.28}},
-    {"������", local_value_20, tonumber(local_table_6[5]) or 0, {1, 0.8, 0.25}},
+    {"Камень", local_value_15, tonumber(local_table_6[1]) or 0, {0.62, 0.65, 0.7}},
+    {"Металл", local_value_16, tonumber(local_table_6[2]) or 0, {0.45, 0.62, 0.85}},
+    {"Серебро", local_value_18, tonumber(local_table_6[3]) or 0, {0.8, 0.85, 0.92}},
+    {"Бронза", local_value_19, tonumber(local_table_6[4]) or 0, {0.85, 0.52, 0.28}},
+    {"Золото", local_value_20, tonumber(local_table_6[5]) or 0, {1, 0.8, 0.25}},
   }
   for loop_key_4, local_value_23 in ipairs(local_table_4) do
     local_table_0.rows[#local_table_0.rows + 1] = {
@@ -37903,25 +37903,25 @@ function BORCADE_STATS_SNAPSHOT(argument_0)
       rgb = local_value_23[4],
     }
   end
-  local_table_0.title = "���������� �����"
+  local_table_0.title = "СТАТИСТИКА ШАХТЫ"
   local_table_0.running = local_value_37 == true
   local_table_0.tiles = {
     {
       icon = "gem",
       color = "accent",
-      label = "����� ����",
+      label = "Всего руды",
       value = tostring(local_value_22),
       rgb = {1, 0.8, 0.25},
     },
     {
       icon = "coin",
-      label = "���������",
+      label = "Стоимость",
       color = "success",
       value = helper_5(helper_4()),
     },
     {
       icon = "clock",
-      label = "����� ������",
+      label = "Время работы",
       color = "accent",
       value = helper_9(tonumber(_t5.stats.workTimeSeconds) or 0),
     },
@@ -37943,7 +37943,7 @@ end, function(argument_0)
     local local_value_2, local_value_3 = getScreenResolution()
     local_value_1.SetNextWindowPos(local_value_1.ImVec2(local_value_2 * 0.5, local_value_3 * 0.5), local_value_1.Cond.FirstUseEver, local_value_1.ImVec2(0.5, 0.5))
     local local_value_4 = bit.bor(local_value_1.WindowFlags.NoCollapse or 0, local_value_1.WindowFlags.AlwaysAutoResize or 0, local_value_1.WindowFlags.NoTitleBar or 0)
-    local local_value_5 = local_value_1.Begin(_t9.ui("����������") .. "##borcade_stats_compact", local_value_84, local_value_4)
+    local local_value_5 = local_value_1.Begin(_t9.ui("Статистика") .. "##borcade_stats_compact", local_value_84, local_value_4)
     local_value_0 = true
     if local_value_5 then
       local local_value_6 = _G.BORCADE_UIK
@@ -37956,7 +37956,7 @@ end, function(argument_0)
       local_value_1.Dummy(local_value_1.ImVec2(1, 4))
       local local_value_10 = 6
       local local_value_11 = math.floor((local_value_9 - local_value_10 * 2) / 3)
-      if local_value_6.button("st_save", "save", "���������", local_value_11, 30, "success") then
+      if local_value_6.button("st_save", "save", "Сохранить", local_value_11, 30, "success") then
         if local_value_8.mode == "sawmill" then
           if local_value_7 then
             if type(local_value_7.save) == "function" then
@@ -37972,7 +37972,7 @@ end, function(argument_0)
         end
       end
       local_value_1.SameLine(0, local_value_10)
-      if local_value_6.button("st_reset", "refresh", "��������", local_value_11, 30, "danger") then
+      if local_value_6.button("st_reset", "refresh", "Сбросить", local_value_11, 30, "danger") then
         local local_value_12, local_value_13, local_value_14, local_value_15
         if local_value_8.mode == "sawmill" then
           if local_value_7 then
@@ -38109,7 +38109,7 @@ end, function(argument_0)
         end
       end
       local_value_1.SameLine(0, local_value_10)
-      if local_value_6.button("st_close", "close", "�������", local_value_11, 30) then
+      if local_value_6.button("st_close", "close", "Закрыть", local_value_11, 30) then
         local_value_84[0] = false
       end
     end
@@ -38879,9 +38879,9 @@ local_table_23[8] = function()
           if helper_12() then
             if _t9.telegram then
               if _t9.telegram.send then
-                _t9.telegram.send("[Borcade Scripts | ���: �����]\n" .. tostring(local_value_0), false, function(argument_0, argument_1)
+                _t9.telegram.send("[Borcade Scripts | БОТ: ФЕРМА]\n" .. tostring(local_value_0), false, function(argument_0, argument_1)
                   if not argument_0 then
-                    helper_11("[Telegram] ������ ��������: " .. tostring(argument_1 or "����������"))
+                    helper_11("[Telegram] Ошибка отправки: " .. tostring(argument_1 or "неизвестно"))
                   end
                 end)
               end
@@ -38902,7 +38902,7 @@ local_table_23[8] = function()
       local local_value_3 = local_value_0.linen * local_table_4.price_linen
       local local_value_4 = local_value_0.rare * local_table_4.price_rare
       local local_value_5 = local_value_0.coal * local_table_4.price_coal
-      local local_value_6 = string.format("[BorcadeScripts] %s\n������ ����: %02d:%02d:%02d\n������: %d (%.0f$)\n˸�: %d (%.0f$)\n�����: %d (%.0f$)\n�����: %d (%.0f$)\n�����: %.0f$", argument_0, math.floor(local_value_1 / 3600), math.floor(local_value_1 % 3600 / 60), local_value_1 % 60, local_value_0.cotton, local_value_2, local_value_0.linen, local_value_3, local_value_0.rare, local_value_4, local_value_0.coal, local_value_5, local_value_2 + local_value_3 + local_value_4 + local_value_5)
+      local local_value_6 = string.format("[BorcadeScripts] %s\nРабота бота: %02d:%02d:%02d\nХлопок: %d (%.0f$)\nЛён: %d (%.0f$)\nТкань: %d (%.0f$)\nУголь: %d (%.0f$)\nИТОГО: %.0f$", argument_0, math.floor(local_value_1 / 3600), math.floor(local_value_1 % 3600 / 60), local_value_1 % 60, local_value_0.cotton, local_value_2, local_value_0.linen, local_value_3, local_value_0.rare, local_value_4, local_value_0.coal, local_value_5, local_value_2 + local_value_3 + local_value_4 + local_value_5)
       helper_13(local_value_6)
       return
     end
@@ -38925,16 +38925,16 @@ local_table_23[8] = function()
     setGameKeyState(1, 0)
     setGameKeyState(16, 0)
     setGameKeyState(14, 0)
-    helper_11("[�������] ��������� ���������.")
+    helper_11("[Система] Аварийная остановка.")
     helper_10()
     if local_value_0 then
-      helper_15("��� ����������; ������ ���������")
+      helper_15("Бот остановлен; сессия завершена")
     end
   end
   function _G:BorcadeStopFarmForAdmin()
     if _t1.running then
       helper_16()
-      helper_11("[������] �������� ��������������: ��� ��������� �� �����.")
+      helper_11("[Защита] Проверка администратора: бот поставлен на паузу.")
       return true
     end
     return false
@@ -38956,10 +38956,10 @@ local_table_23[8] = function()
     wait(800)
     return local_value_0 or helper_18()
   end
-  local local_table_12 = {"����� �������", "�����", "������", "�������"}
-  local local_table_13 = {"�� �����", "�� ������", "������", "�������", "���������"}
-  local local_table_14 = {"����"}
-  local local_table_15 = {"���"}
+  local local_table_12 = {"можно собрать", "готов", "созрел", "собрать"}
+  local local_table_13 = {"не готов", "не созрел", "нельзя", "созреет", "созревает"}
+  local local_table_14 = {"хлоп"}
+  local local_table_15 = {"льн"}
   local function helper_20(argument_0)
     local local_value_0 = tostring(argument_0 or "")
     local local_table_0 = {_G.BorcadeNormRu(local_value_0)}
@@ -38998,7 +38998,7 @@ local_table_23[8] = function()
     local local_value_1 = helper_21(argument_0, local_table_15)
     if not local_value_1 then
       for loop_key_0, local_value_2 in ipairs(helper_20(argument_0)) do
-        if local_value_2:find("%f[�-�]���%f[^�-�]") then
+        if local_value_2:find("%f[а-я]лен%f[^а-я]") then
           local_value_1 = true
           break
         end
@@ -39014,7 +39014,7 @@ local_table_23[8] = function()
   end
   local function helper_24(argument_0)
     for loop_key_0, local_value_0 in ipairs(helper_20(argument_0)) do
-      local local_value_1 = tonumber(local_value_0:match("%((%d+)%s*��")) or tonumber(local_value_0:match("(%d+)%s*��")) or tonumber(local_value_0:match("(%d+)%s*/")) or tonumber(local_value_0:match("(%d+)%s*��"))
+      local local_value_1 = tonumber(local_value_0:match("%((%d+)%s*из")) or tonumber(local_value_0:match("(%d+)%s*из")) or tonumber(local_value_0:match("(%d+)%s*/")) or tonumber(local_value_0:match("(%d+)%s*шт"))
       if local_value_1 then
         return math.max(0, local_value_1)
       end
@@ -39452,7 +39452,7 @@ local_table_23[8] = function()
               end
             end
             if local_value_3 then
-              helper_11("[�����] ����� ��������� �����; �������������� ��������� �� ������������.")
+              helper_11("[Ферма] Рядом обнаружен игрок; автоматические сообщения не отправлялись.")
             end
           end)
           local_value_31 = true
@@ -39562,7 +39562,7 @@ local_table_23[8] = function()
         local local_value_4, local_value_5, local_value_6, local_value_7, local_value_8, local_value_9 = pcall(sampGet3dTextInfoById, _i0)
         if local_value_4 then
           if local_value_5 then
-            if local_value_5:find("����� � ������� ����") then
+            if local_value_5:find("Ларек с уличной едой") then
               local local_value_10 = getDistanceBetweenCoords2d(local_value_0, local_value_1, local_value_7, local_value_8)
               if local_value_10 < local_value_3 then
                 local_value_3 = local_value_10
@@ -39887,9 +39887,9 @@ local_table_23[8] = function()
             if local_value_5 then
               if local_value_6 then
                 if helper_23(local_value_3) then
-                  if local_value_3:find("���� 2", 1, true) or local_value_3:find("���� 2", 1, true) then
-                    local local_value_8 = local_value_3:match("�������� (%d+):") or local_value_3:match("�������� (%d+):")
-                    local local_value_9 = local_value_3:match("�������� %d+:(%d+)") or local_value_3:match("�������� %d+:(%d+)")
+                  if local_value_3:find("этап 2", 1, true) or local_value_3:find("этап 2", 1, true) then
+                    local local_value_8 = local_value_3:match("Осталось (%d+):") or local_value_3:match("Осталось (%d+):")
+                    local local_value_9 = local_value_3:match("Осталось %d+:(%d+)") or local_value_3:match("Осталось %d+:(%d+)")
                     local local_value_10 = (tonumber(local_value_8) or 99) * 60 + (tonumber(local_value_9) or 99)
                     if local_value_10 < local_value_1 then
                       local_value_1 = local_value_10
@@ -40128,9 +40128,9 @@ local_table_23[8] = function()
     if local_value_34.status ~= self then
       if not argument_1 then
         if self == "wait" then
-          helper_11("[�����] ���� ����� ������� � ���� ����� � ���.")
+          helper_11("[Ферма] Куст скоро созреет — стою рядом и жду.")
         elseif self == "patrol" then
-          helper_11("[�����] ������� ������ ��� � �������� ������� ����� �����.")
+          helper_11("[Ферма] Готовых кустов нет — проверяю прошлые точки сбора.")
         end
       end
     end
@@ -40146,12 +40146,12 @@ local_table_23[8] = function()
         kind = _t1.mode,
       }
       for loop_key_0, local_value_0 in ipairs(helper_20(self)) do
-        local local_value_1 = local_value_0:match("����%s*(%d+)")
-        local local_value_2, local_value_3, local_value_4 = local_value_0:match("��������%s*(%d+):(%d+):(%d+)")
+        local local_value_1 = local_value_0:match("этап%s*(%d+)")
+        local local_value_2, local_value_3, local_value_4 = local_value_0:match("осталось%s*(%d+):(%d+):(%d+)")
         if local_value_2 then
           local_table_0.secs = tonumber(local_value_2) * 3600 + tonumber(local_value_3) * 60 + tonumber(local_value_4)
         else
-          local local_value_5, local_value_6 = local_value_0:match("��������%s*(%d+):(%d+)")
+          local local_value_5, local_value_6 = local_value_0:match("осталось%s*(%d+):(%d+)")
           local local_value_7 = local_value_6
           local local_value_8 = local_value_5
           if not local_value_8 then
@@ -40166,7 +40166,7 @@ local_table_23[8] = function()
         if local_value_1 then
           local_table_0.stage = tonumber(local_value_1)
         end
-        local local_value_11, local_value_12 = local_value_0:match("(%d+)%s*��%s*(%d+)")
+        local local_value_11, local_value_12 = local_value_0:match("(%d+)%s*из%s*(%d+)")
         if local_value_12 then
           local_table_0.total = tonumber(local_value_12)
         end
@@ -40182,7 +40182,7 @@ local_table_23[8] = function()
         local_table_0.qty = helper_24(self)
         if not local_table_0.total then
           for loop_key_1, local_value_13 in ipairs(helper_20(self)) do
-            local local_value_14, local_value_15 = local_value_13:match("(%d+)%s*��%s*(%d+)")
+            local local_value_14, local_value_15 = local_value_13:match("(%d+)%s*из%s*(%d+)")
             if local_value_15 then
               local_table_0.total = tonumber(local_value_15)
               break
@@ -40517,7 +40517,7 @@ local_table_23[8] = function()
           self.miss = (self.miss or 0) + 1
           if 3 <= self.miss then
             local_value_34.forget(_t1.mode, self)
-            helper_11("[�����] ����� ����� 3 ���� ������ � ������� �� ������.")
+            helper_11("[Ферма] Точка пуста 3 раза подряд — удалена из памяти.")
           end
         end
         return
@@ -40532,7 +40532,7 @@ local_table_23[8] = function()
                 if 2 <= self.fail then
                   self.fail = 0
                   self.visited = os.clock() + 240
-                  helper_11("[�����] ����� ����������� � ��������� �� 4 ���.")
+                  helper_11("[Ферма] Точка недостижима — пропускаю на 4 мин.")
                 end
               end
             end
@@ -40690,7 +40690,7 @@ local_table_23[8] = function()
               local local_value_5 = local_value_40
               local_value_40 = false
               if local_value_5 then
-                helper_11("[�������] ��� ������ �� /satiety, ������� �����.")
+                helper_11("[Сытость] нет ответа на /satiety, повторю позже.")
                 return false
               end
               wait(400)
@@ -40711,7 +40711,7 @@ local_table_23[8] = function()
                 if local_value_1 == 0 then
                   if not local_value_28 then
                     if _t1.running then
-                      helper_11(string.format("[�������] %d%% (����� %d%%) � ��� � ������.", math.floor(local_value_6), math.floor(local_value_3)))
+                      helper_11(string.format("[Сытость] %d%% (порог %d%%) — иду к ларьку.", math.floor(local_value_6), math.floor(local_value_3)))
                       helper_36()
                       local local_value_7 = 0
                       while local_value_28 do
@@ -40850,7 +40850,7 @@ local_table_23[8] = function()
     if #local_table_0 == 0 then
       if 15 < argument_5 - (local_value_0.logAt or 0) then
         local_value_0.logAt = argument_5
-        helper_11(string.format("[�����] �������� ������: ���������� ��� (eta %ds; ����� %d, ������ %d, ���� %d, �� ����� %d).", math.floor(argument_0), _t1.near, _t1.far, _t1.detour, _t1.time))
+        helper_11(string.format("[Ферма] Проверка кустов: подходящих нет (eta %ds; рядом %d, далеко %d, крюк %d, не успею %d).", math.floor(argument_0), _t1.near, _t1.far, _t1.detour, _t1.time))
       end
       return false
     end
@@ -40867,7 +40867,7 @@ local_table_23[8] = function()
     end
     local_value_0.n = local_value_0.n + 1
     local_value_0.done[local_value_7.key] = true
-    helper_11(string.format("[�����] ������� ��� � �������� ���� %d/%d �� ���� � ���������� ������������.", local_value_0.n, local_value_0.max))
+    helper_11(string.format("[Ферма] Готовых нет — проверяю куст %d/%d по пути к ближайшему созревающему.", local_value_0.n, local_value_0.max))
     local local_value_8 = local_value_7.b
     local local_value_9 = local_value_34.bushNear(argument_2, local_value_8.x, local_value_8.y, 3) or {miss = 0, visited = 0, x = local_value_8.x, y = local_value_8.y, z = local_value_8.z or 0}
     local_value_34.patrolTo(local_value_9)
@@ -41017,7 +41017,7 @@ local_table_23[8] = function()
     local_value_34.noRipeSince = nil
     local_value_34.clearTracer()
     local_value_34.setStatus("patrol", nil, true)
-    helper_11(string.format("[�����] ������� ������ ��� � ��� �� %s ����� ���������� �����.", self == "linen" and "��" or "������"))
+    helper_11(string.format("[Ферма] Готовых кустов нет — иду на %s через безопасные точки.", self == "linen" and "лён" or "хлопок"))
     local local_value_1 = local_value_34.crossFields(local_value_0)
     if _t1.running then
       if local_value_1 then
@@ -41043,7 +41043,7 @@ local_table_23[8] = function()
         if not local_value_2 then
           if _t1.running then
             if #(local_value_34.pts[self] or {}) == 0 then
-              helper_11("[�����] ������ ������ ������� ����� �� ����� � �����������.")
+              helper_11("[Ферма] Кустов нового ресурса рядом не видно — возвращаюсь.")
               local_value_34.noField[self] = os.clock() + 300
               local_value_34.crossFields(self)
               if _t1.running then
@@ -41057,7 +41057,7 @@ local_table_23[8] = function()
         helper_30()
         return
       end
-      helper_11("[�����] �� ����� �� ���������� ������ � ������� �� ������� �������.")
+      helper_11("[Ферма] Не дошёл по безопасным точкам — остаюсь на текущем ресурсе.")
       local_value_34.lastSwitch = os.clock()
       return
     end
@@ -41116,7 +41116,7 @@ local_table_23[8] = function()
         if local_value_11 ~= _t1.mode then
           _t1.setMode(local_value_11)
         end
-        helper_11("[�����] ����� ��� + ������: ������� � �������, ������� ����� � " .. (local_value_11 == "linen" and "��" or "������") .. ".")
+        helper_11("[Ферма] Режим «лён + хлопок»: начинаю с ресурса, который ближе — " .. (local_value_11 == "linen" and "лён" or "хлопок") .. ".")
         return
       end
       return
@@ -41248,7 +41248,7 @@ local_table_23[8] = function()
               local_value_30 = local_value_34.bothErrAt or 0
               if 30 < local_value_4 - local_value_30 then
                 local_value_34.bothErrAt = local_value_4
-                helper_11("[�����] ������ ������ ����: " .. tostring(local_value_29))
+                helper_11("[Ферма] Ошибка выбора поля: " .. tostring(local_value_29))
               end
             end
             if local_value_7 then
@@ -41305,7 +41305,7 @@ local_table_23[8] = function()
             local_value_30 = local_value_34.bothErrAt or 0
             if 30 < local_value_4 - local_value_30 then
               local_value_34.bothErrAt = local_value_4
-              helper_11("[�����] ������ ������ ����: " .. tostring(local_value_29))
+              helper_11("[Ферма] Ошибка выбора поля: " .. tostring(local_value_29))
             end
           end
           if local_value_7 then
@@ -41438,8 +41438,8 @@ local_table_23[8] = function()
       local_value_53 = nil
       helper_10()
       local_value_7 = helper_11
-      local_value_8 = "[�����] ����� �����: "
-      local_value_9 = self == "linen" and "˸�" or "������"
+      local_value_8 = "[Ферма] Режим сбора: "
+      local_value_9 = self == "linen" and "Лён" or "Хлопок"
       local_value_7(local_value_8 .. local_value_9)
       return
     end
@@ -41466,8 +41466,8 @@ local_table_23[8] = function()
       local_value_53 = nil
       helper_10()
       local_value_7 = helper_11
-      local_value_8 = "[�����] ����� �����: "
-      local_value_9 = self == "linen" and "˸�" or "������"
+      local_value_8 = "[Ферма] Режим сбора: "
+      local_value_9 = self == "linen" and "Лён" or "Хлопок"
       local_value_7(local_value_8 .. local_value_9)
       return
     end
@@ -41478,7 +41478,7 @@ local_table_23[8] = function()
   function _t1.forgetPoints()
     local_value_34.pts[_t1.mode] = {}
     helper_10()
-    helper_11("[�����] ����������� ����� ��������.")
+    helper_11("[Ферма] Запомненные точки сброшены.")
   end
   function local_value_34:groundZ(argument_0, argument_1)
     local local_value_0 = math.floor(self * 2) .. ":" .. math.floor(argument_0 * 2)
@@ -41578,11 +41578,11 @@ local_table_23[8] = function()
     end
     local local_value_11 = local_value_34.status
     local local_table_0 = {
-      collect = "����",
-      patrol = "�������",
-      wait = "��������",
-      idle = "�����",
-      go = "� �����",
+      collect = "СБОР",
+      patrol = "ПАТРУЛЬ",
+      wait = "ОЖИДАНИЕ",
+      idle = "ПОИСК",
+      go = "К КУСТУ",
     }
     local local_value_12 = ({go = local_value_34.C.ripe, collect = local_value_34.C.ripe, wait = local_value_34.C.s2, patrol = local_value_34.C.s1, idle = local_value_34.C.none})[local_value_11] or local_value_34.C.none
     local_value_0.SetNextWindowPos(local_value_0.ImVec2(18, local_value_2 * 0.46), local_value_0.Cond.FirstUseEver)
@@ -41594,17 +41594,17 @@ local_table_23[8] = function()
     local local_value_13 = bit.bor(local_value_0.WindowFlags.NoTitleBar, local_value_0.WindowFlags.NoResize, local_value_0.WindowFlags.NoScrollbar, local_value_0.WindowFlags.NoCollapse, local_value_0.WindowFlags.AlwaysAutoResize)
     local_value_0.Begin("##farm_status_panel", nil, local_value_13)
     pcall(function()
-      local_value_0.TextColored(_t7.vec("accent"), local_value_34.t("�����: ") .. local_value_34.t(_t1.mode == "linen" and "˸�" or "������"))
+      local_value_0.TextColored(_t7.vec("accent"), local_value_34.t("Ферма: ") .. local_value_34.t(_t1.mode == "linen" and "Лён" or "Хлопок"))
       local_value_0.SameLine()
-      local_value_0.TextColored(local_value_0.ImVec4(local_value_12[1] / 255, local_value_12[2] / 255, local_value_12[3] / 255, 1), local_value_34.t(local_table_0[local_value_11] or "�����"))
-      local_value_0.TextColored(_t7.vec("muted"), local_value_34.t("������: "))
+      local_value_0.TextColored(local_value_0.ImVec4(local_value_12[1] / 255, local_value_12[2] / 255, local_value_12[3] / 255, 1), local_value_34.t(local_table_0[local_value_11] or "ПОИСК"))
+      local_value_0.TextColored(_t7.vec("muted"), local_value_34.t("Готово: "))
       local_value_0.SameLine()
       local_value_0.TextColored(_t7.vec(0 < local_value_4 and "success" or "text"), tostring(local_value_4))
       local_value_0.SameLine()
-      local_value_0.TextColored(_t7.vec("muted"), local_value_34.t("   �����: "))
+      local_value_0.TextColored(_t7.vec("muted"), local_value_34.t("   Растёт: "))
       local_value_0.SameLine()
       local_value_0.TextColored(_t7.vec("text"), tostring(local_value_5))
-      local_value_0.TextColored(_t7.vec("muted"), local_value_34.t("���������: "))
+      local_value_0.TextColored(_t7.vec("muted"), local_value_34.t("Ближайший: "))
       local_value_0.SameLine()
       local_value_0.TextColored(_t7.vec("accent"), local_value_6 and local_value_34.fmt(local_value_6) or "--:--")
     end)
@@ -41726,7 +41726,7 @@ local_table_23[8] = function()
                                 if local_value_33.ripe then
                                   local_value_41 = 1
                                   local_value_40 = local_value_34.C.ripe
-                                  local_value_45 = local_value_34.t("����� ")
+                                  local_value_45 = local_value_34.t("Готов ")
                                   local_value_46 = tostring
                                   local_value_47 = local_value_33.qty or 0
                                   local_value_48 = local_value_46(local_value_47)
@@ -41736,20 +41736,20 @@ local_table_23[8] = function()
                                   if local_value_43 then
                                     local_value_40 = local_value_34.C.s2
                                     local_value_41 = 1 - local_value_43 / math.max(local_value_34.len[2], local_value_43, 1)
-                                    local_value_42 = local_value_34.t("2 ����  ") .. local_value_34.fmt(local_value_43)
+                                    local_value_42 = local_value_34.t("2 этап  ") .. local_value_34.fmt(local_value_43)
                                     local_value_44 = local_value_43 <= local_value_29 + 5
                                   elseif local_value_33.stage == 1 then
                                     if local_value_43 then
                                       local_value_40 = local_value_34.C.s1
                                       local_value_41 = 1 - local_value_43 / math.max(local_value_34.len[1], local_value_43, 1)
-                                      local_value_42 = local_value_34.t("1 ����  ") .. local_value_34.fmt(local_value_43)
+                                      local_value_42 = local_value_34.t("1 этап  ") .. local_value_34.fmt(local_value_43)
                                     end
                                   end
                                 elseif local_value_33.stage == 1 then
                                   if local_value_43 then
                                     local_value_40 = local_value_34.C.s1
                                     local_value_41 = 1 - local_value_43 / math.max(local_value_34.len[1], local_value_43, 1)
-                                    local_value_42 = local_value_34.t("1 ����  ") .. local_value_34.fmt(local_value_43)
+                                    local_value_42 = local_value_34.t("1 этап  ") .. local_value_34.fmt(local_value_43)
                                   end
                                 end
                                 local_value_50 = tonumber(local_value_1.ring_th) or 1
@@ -41813,7 +41813,7 @@ local_table_23[8] = function()
                                 if local_value_33.ripe then
                                   local_value_41 = 1
                                   local_value_40 = local_value_34.C.ripe
-                                  local_value_45 = local_value_34.t("����� ")
+                                  local_value_45 = local_value_34.t("Готов ")
                                   local_value_46 = tostring
                                   local_value_47 = local_value_33.qty or 0
                                   local_value_48 = local_value_46(local_value_47)
@@ -41823,20 +41823,20 @@ local_table_23[8] = function()
                                   if local_value_43 then
                                     local_value_40 = local_value_34.C.s2
                                     local_value_41 = 1 - local_value_43 / math.max(local_value_34.len[2], local_value_43, 1)
-                                    local_value_42 = local_value_34.t("2 ����  ") .. local_value_34.fmt(local_value_43)
+                                    local_value_42 = local_value_34.t("2 этап  ") .. local_value_34.fmt(local_value_43)
                                     local_value_44 = local_value_43 <= local_value_29 + 5
                                   elseif local_value_33.stage == 1 then
                                     if local_value_43 then
                                       local_value_40 = local_value_34.C.s1
                                       local_value_41 = 1 - local_value_43 / math.max(local_value_34.len[1], local_value_43, 1)
-                                      local_value_42 = local_value_34.t("1 ����  ") .. local_value_34.fmt(local_value_43)
+                                      local_value_42 = local_value_34.t("1 этап  ") .. local_value_34.fmt(local_value_43)
                                     end
                                   end
                                 elseif local_value_33.stage == 1 then
                                   if local_value_43 then
                                     local_value_40 = local_value_34.C.s1
                                     local_value_41 = 1 - local_value_43 / math.max(local_value_34.len[1], local_value_43, 1)
-                                    local_value_42 = local_value_34.t("1 ����  ") .. local_value_34.fmt(local_value_43)
+                                    local_value_42 = local_value_34.t("1 этап  ") .. local_value_34.fmt(local_value_43)
                                   end
                                 end
                                 local_value_50 = tonumber(local_value_1.ring_th) or 1
@@ -41954,7 +41954,7 @@ local_table_23[8] = function()
                           local_value_22:AddCircleFilled(local_value_23(local_value_91, local_value_92), 2.5 * local_value_24, helper_39(150, 175, 210, 200))
                           local local_value_93, local_value_94 = helper_0(local_value_88.x, local_value_88.y, local_value_90 + 1)
                           if local_value_93 then
-                            helper_2(local_value_93, local_value_94, local_value_34.t("����� ") .. math.floor(local_value_89) .. "m", 12 * local_value_24, helper_39(190, 205, 225, 230), helper_39(15, 20, 26, 150))
+                            helper_2(local_value_93, local_value_94, local_value_34.t("точка ") .. math.floor(local_value_89) .. "m", 12 * local_value_24, helper_39(190, 205, 225, 230), helper_39(15, 20, 26, 150))
                           end
                         end
                       end
@@ -42033,7 +42033,7 @@ local_table_23[8] = function()
       argument_0.HideCursor = true
       if local_value_34.lastErr ~= tostring(local_value_1) then
         local_value_34.lastErr = tostring(local_value_1)
-        helper_11("[�����] ������ �������: " .. tostring(local_value_1))
+        helper_11("[Ферма] Ошибка визуала: " .. tostring(local_value_1))
       end
     end
   end)
@@ -42096,7 +42096,7 @@ local_table_23[8] = function()
     end
     goto label_18
     ::label_17::
-    if argument_1:find("��������") then
+    if argument_1:find("Торговля") then
       goto label_8
     end
     ::label_18::
@@ -42111,7 +42111,7 @@ local_table_23[8] = function()
     end
     goto label_21
     ::label_20::
-    local_value_0 = argument_1:find("�������")
+    local_value_0 = argument_1:find("Сытость")
     if local_value_0 then
       goto label_23
     end
@@ -42122,11 +42122,11 @@ local_table_23[8] = function()
     local_value_0 = argument_4
     goto label_23
     ::label_22::
-    local_value_0 = argument_4:find("�������")
+    local_value_0 = argument_4:find("сытость")
     if local_value_0 then
       goto label_23
     end
-    local_value_0 = argument_4:find("�������")
+    local_value_0 = argument_4:find("Сытость")
     ::label_23::
     if local_value_40 then
       goto label_24
@@ -42175,10 +42175,10 @@ local_table_23[8] = function()
     end
     goto label_49
     ::label_38::
-    if argument_1:find("������") then
+    if argument_1:find("Кушать") then
       goto label_40
     end
-    if argument_1:find("���") then
+    if argument_1:find("Куш") then
       goto label_40
     end
     ::label_49::
@@ -42231,8 +42231,8 @@ local_table_23[8] = function()
       goto label_4
     end
     helper_16()
-    helper_11("[������] ����: ������ �� ������� (id=" .. tostring(self) .. ")")
-    helper_13("[BorcadeScripts] ����: ������ ������� (�������� admin), id=" .. tostring(self))
+    helper_11("[Защита] Стоп: диалог от сервера (id=" .. tostring(self) .. ")")
+    helper_13("[BorcadeScripts] Стоп: диалог сервера (возможен admin), id=" .. tostring(self))
     if _t1.quit_on_stop then
       goto label_5
     end
@@ -42251,7 +42251,7 @@ local_table_23[8] = function()
     BorcadeAdminDelayed(function()
       if _t1.running then
         helper_16()
-        helper_11("[������] �������� ��������������: ��� ����������; �������� �������.")
+        helper_11("[Защита] Проверка администратора: бот остановлен; ответьте вручную.")
         helper_13("[BorcadeScripts] ADMIN CHECK: farm stopped; dialog left open for manual response.")
         return
       end
@@ -42331,7 +42331,7 @@ local_table_23[8] = function()
     ::label_12::
     local_value_5 = argument_4
     ::label_30::
-    local_value_6 = local_value_5:match("�������%s*:%s*(%d+%.?%d*)")
+    local_value_6 = local_value_5:match("сытость%s*:%s*(%d+%.?%d*)")
     if local_value_6 then
       goto label_33
     end
@@ -42408,8 +42408,8 @@ local_table_23[8] = function()
           return
         end
         helper_16()
-        helper_11("[������] ����: �������� ������� (" .. string.format("%.1f", local_value_0) .. "�)")
-        helper_13("[BorcadeScripts] ����: �������� �� ������� (" .. string.format("%.1f", local_value_0) .. "�)")
+        helper_11("[Защита] Стоп: телепорт сервера (" .. string.format("%.1f", local_value_0) .. "м)")
+        helper_13("[BorcadeScripts] Стоп: телепорт от сервера (" .. string.format("%.1f", local_value_0) .. "м)")
         if _t1.quit_on_stop then
           helper_17()
         end
@@ -42422,12 +42422,12 @@ local_table_23[8] = function()
     if argument_0 then
       lua_thread.create(function()
         local local_value_0 = argument_0:gsub("{%x%x%x%x%x%x}", "")
-        if local_value_0:find("�����") then
-          if local_value_0:find("�����") then
-            local local_value_1 = tonumber(local_value_0:match("%((%d+)%s*��%)")) or 1
+        if local_value_0:find("Кусок") then
+          if local_value_0:find("ткани") then
+            local local_value_1 = tonumber(local_value_0:match("%((%d+)%s*шт%)")) or 1
             local local_value_2 = math.min(local_value_1, 10)
             _t1.res_counter.rare = _t1.res_counter.rare + local_value_2
-            helper_11("[�����] +" .. local_value_2)
+            helper_11("[Ткань] +" .. local_value_2)
           end
         end
         if local_value_0:find("item1692") then
@@ -42436,11 +42436,11 @@ local_table_23[8] = function()
             _t1.res_counter.rare = _t1.res_counter.rare + math.min(local_value_3, 10)
           end
         end
-        if local_value_0:find("�����") then
-          local local_value_4 = tonumber(local_value_0:match("%((%d+)%s*��%)")) or 1
+        if local_value_0:find("Уголь") then
+          local local_value_4 = tonumber(local_value_0:match("%((%d+)%s*шт%)")) or 1
           local local_value_5 = math.min(local_value_4, 10)
           _t1.res_counter.coal = _t1.res_counter.coal + local_value_5
-          helper_11("[�����] +" .. local_value_5)
+          helper_11("[Уголь] +" .. local_value_5)
         end
         if _t1.running then
           if _t1.stop_on_chat then
@@ -42449,8 +42449,8 @@ local_table_23[8] = function()
                 BorcadeAdminDelayed(function()
                   if _t1.running then
                     helper_16()
-                    helper_11("[������] ����: �������� � ����")
-                    helper_13("[BorcadeScripts] ���������: ���������� �� ��������! ��� ����������.")
+                    helper_11("[Защита] Стоп: проверка в чате")
+                    helper_13("[BorcadeScripts] ОПАСНОСТЬ: подозрение на проверку! Бот остановлен.")
                     if _t1.quit_on_stop then
                       helper_17()
                     end
@@ -42467,7 +42467,7 @@ local_table_23[8] = function()
               BorcadeAdminDelayed(function()
                 if _t1.running then
                   helper_16()
-                  helper_11("[������] �������� �������������� � ����: ����� �����������.")
+                  helper_11("[Защита] Проварка администратора в чате: ферма остановлена.")
                   helper_13("[BorcadeScripts] ADMIN CHECK: farm stopped after a server message.")
                   if _t1.quit_on_stop then
                     helper_17()
@@ -42502,14 +42502,14 @@ local_table_23[8] = function()
     local local_value_3 = local_value_0.linen * local_table_4.price_linen
     local local_value_4 = local_value_0.rare * local_table_4.price_rare
     local local_value_5 = local_value_0.coal * local_table_4.price_coal
-    return string.format("[BorcadeScripts] %s\n������ ����: %02d:%02d:%02d\n������: %d (%.0f$)\n˸�: %d (%.0f$)\n�����: %d (%.0f$)\n�����: %d (%.0f$)\n�����: %.0f$", argument_0, math.floor(local_value_1 / 3600), math.floor(local_value_1 % 3600 / 60), local_value_1 % 60, local_value_0.cotton, local_value_2, local_value_0.linen, local_value_3, local_value_0.rare, local_value_4, local_value_0.coal, local_value_5, local_value_2 + local_value_3 + local_value_4 + local_value_5)
+    return string.format("[BorcadeScripts] %s\nРабота бота: %02d:%02d:%02d\nХлопок: %d (%.0f$)\nЛён: %d (%.0f$)\nТкань: %d (%.0f$)\nУголь: %d (%.0f$)\nИТОГО: %.0f$", argument_0, math.floor(local_value_1 / 3600), math.floor(local_value_1 % 3600 / 60), local_value_1 % 60, local_value_0.cotton, local_value_2, local_value_0.linen, local_value_3, local_value_0.rare, local_value_4, local_value_0.coal, local_value_5, local_value_2 + local_value_3 + local_value_4 + local_value_5)
   end
   function local_value_3.onConnectionClosed()
-    helper_13(helper_41("������ ����������"))
+    helper_13(helper_41("Разрыв соединения"))
     helper_16()
   end
   function local_value_3.onQuit()
-    helper_13(helper_41("����������: ����� �� ����"))
+    helper_13(helper_41("Хстройство: выход из игры"))
     helper_16()
   end
   local local_table_16 = {
@@ -42527,14 +42527,14 @@ local_table_23[8] = function()
       if _t9.valid then
         if _t8.valid then
           if (_t9.lastLicenseOkAt or 0) <= 0 then
-            BorcadeChatCompat("{ff5555}[Borcade Scripts]: {ffffff}��� ����� ��������� ����������� ����.", -1)
+            BorcadeChatCompat("{ff5555}[Borcade Scripts]: {ffffff}Для фермы требуется действующий ключ.", -1)
             if _t1.running then
               helper_16()
             end
             return
           end
           if 45 < os.clock() - _t9.lastLicenseOkAt then
-            BorcadeChatCompat("{ff5555}[Borcade Scripts]: {ffffff}��� ����� ��������� ����������� ����.", -1)
+            BorcadeChatCompat("{ff5555}[Borcade Scripts]: {ffffff}Для фермы требуется действующий ключ.", -1)
             if _t1.running then
               helper_16()
             end
@@ -42556,7 +42556,7 @@ local_table_23[8] = function()
               if type(_G.BorcadeSawmillRunning) == "function" then
                 if _G.BorcadeSawmillRunning() then
                   if type(_G.BorcadeStopSawmill) == "function" then
-                    pcall(_G.BorcadeStopSawmill, "������������ �� �����")
+                    pcall(_G.BorcadeStopSawmill, "переключение на ферму")
                   end
                 end
               end
@@ -42577,30 +42577,30 @@ local_table_23[8] = function()
               helper_3()
               local_value_56 = os.clock()
               helper_10()
-              helper_11("[�������] ����� ��������.")
-              helper_13("������: �������\n������: ������ " .. os.date("%d.%m.%Y %H:%M:%S"))
-              BorcadeChatCompat("{33aaff}[Borcade Scripts | �����]: {44ff44}�����", -1)
+              helper_11("[Система] Ферма запущена.")
+              helper_13("Статус: ЗАПУЩЕН\nСессия: начата " .. os.date("%d.%m.%Y %H:%M:%S"))
+              BorcadeChatCompat("{33aaff}[Borcade Scripts | ФЕРМА]: {44ff44}СТАРТ", -1)
               return
             end
-            BorcadeChatCompat("{ff5555}[Borcade Scripts]: {ffffff}������� ��������� ������ ����� ����� /mine.", -1)
+            BorcadeChatCompat("{ff5555}[Borcade Scripts]: {ffffff}Сначала активируй скрипт шахты через /mine.", -1)
             return
           end
-          BorcadeChatCompat("{ffaa44}[Borcade Scripts]: {ffffff}����� ��� �����������.", -1)
+          BorcadeChatCompat("{ffaa44}[Borcade Scripts]: {ffffff}Ферма ещё загружается.", -1)
           return
         end
-        BorcadeChatCompat("{ff5555}[Borcade Scripts]: {ffffff}��� ����� ��������� ����������� ����.", -1)
+        BorcadeChatCompat("{ff5555}[Borcade Scripts]: {ffffff}Для фермы требуется действующий ключ.", -1)
         if _t1.running then
           helper_16()
         end
         return
       end
-      BorcadeChatCompat("{ff5555}[Borcade Scripts]: {ffffff}��� ����� ��������� ����������� ����.", -1)
+      BorcadeChatCompat("{ff5555}[Borcade Scripts]: {ffffff}Для фермы требуется действующий ключ.", -1)
       if _t1.running then
         helper_16()
       end
       return
     end
-    BorcadeChatCompat("{ff5555}[Borcade Scripts]: {ffffff}��� ����� ��������� ����������� ����.", -1)
+    BorcadeChatCompat("{ff5555}[Borcade Scripts]: {ffffff}Для фермы требуется действующий ключ.", -1)
     if _t1.running then
       helper_16()
     end
@@ -42826,7 +42826,7 @@ local_table_23[8] = function()
       local_value_20 = not local_value_20
       local_value_29 = not local_value_20
       helper_10()
-      BorcadeChatCompat("{33aaff}[BorcadeScripts] {aaaaaa}" .. (local_value_29 and "������ �����/���� ������" or "������ �����/���� ��������"), -1)
+      BorcadeChatCompat("{33aaff}[BorcadeScripts] {aaaaaa}" .. (local_value_29 and "Кнопка СТАРТ/СТОП скрыта" or "Кнопка СТАРТ/СТОП показана"), -1)
     end)
     ::label_42::
     if _SF_THREADS_DONE then
@@ -42911,7 +42911,7 @@ local_table_23[8] = function()
                               local_value_0 = os.clock() - 22
                             end
                           else
-                            helper_11("[�������] ������: " .. tostring(local_value_2))
+                            helper_11("[Сытость] ошибка: " .. tostring(local_value_2))
                           end
                           local_value_34.eatChecking = false
                         end)
@@ -42946,8 +42946,8 @@ local_table_23[8] = function()
                 local local_value_1 = local_value_43
                 local local_value_2 = local_value_47
                 lua_thread.create(function()
-                  helper_15("������ ����")
-                  BorcadeChatCompat("{4488ff}[BorcadeScripts]: {ffaa00}" .. "������ ���� � " .. tostring(local_value_1) .. " �����, ��� ����������", -1)
+                  helper_15("Таймер истёк")
+                  BorcadeChatCompat("{4488ff}[BorcadeScripts]: {ffaa00}" .. "Таймер истёк в " .. tostring(local_value_1) .. " минут, бот остановлен", -1)
                   if local_value_2 then
                     wait(2000)
                     os.exit()
@@ -42995,8 +42995,8 @@ local_table_23[8] = function()
               if local_value_2 then
                 local_table_10.reached = true
                 helper_16()
-                BorcadeChatCompat("{44dd44}[BorcadeScripts]: {ffdd44}���� ����������! ��� ����������.", -1)
-                helper_15("���� ����������")
+                BorcadeChatCompat("{44dd44}[BorcadeScripts]: {ffdd44}ЦЕЛЬ ДОСТИГНУТА! Бот остановлен.", -1)
+                helper_15("Цель достигнута")
                 helper_10()
               end
             end
@@ -43058,7 +43058,7 @@ local_table_23[8] = function()
             if _t2.chat_id ~= "" then
               if 1200 <= os.time() - local_value_0 then
                 local_value_0 = os.time()
-                helper_15("����-����� 20 ���")
+                helper_15("Авто-отчёт 20 мин")
               end
             end
           end
@@ -43182,7 +43182,7 @@ local_table_23[8] = function()
     if local_value_14 then
       goto label_75
     end
-    helper_11("[�����] ������ ������ �������: " .. tostring(local_value_15))
+    helper_11("[Ферма] Ошибка выбора ресурса: " .. tostring(local_value_15))
     ::label_75::
     helper_30()
     ::label_76::
@@ -43208,7 +43208,7 @@ local_table_23[8] = function()
     if _t1.goto_soonest then
       goto label_39
     end
-    helper_11("[�����] ��� ������ ������, ���...")
+    helper_11("[Ферма] Нет зрелых кустов, жду...")
     wait(500)
     goto label_48
     ::label_39::
@@ -43220,7 +43220,7 @@ local_table_23[8] = function()
     wait(500)
     goto label_48
     ::label_40::
-    helper_11(string.format("[�����] ��� ������, ��� � ����� 2 ����� (%d:%02d)", math.floor(local_value_71 / 60), local_value_71 % 60))
+    helper_11(string.format("[Ферма] Нет зрелых, иду к кусту 2 этапа (%d:%02d)", math.floor(local_value_71 / 60), local_value_71 % 60))
     _t1.target = local_value_70
     local_value_56 = os.clock()
     local_table_6.active = true
@@ -43244,7 +43244,7 @@ local_table_23[8] = function()
     wait(500)
     goto label_41
     ::label_44::
-    helper_11("[�����] ���� ������, ��� �������!")
+    helper_11("[Ферма] Куст созрел, иду собрать!")
     ::label_45::
     _t1.target = nil
     helper_30()
@@ -43311,7 +43311,7 @@ local_table_23[8] = function()
     goto label_3
     ::label_2::
     local_value_34.markBad(local_value_18[1], local_value_23[1], 60)
-    helper_11("[�����] �� ���� ����� �� ����� � ��������� �� 60 �.")
+    helper_11("[Ферма] Не могу дойти до куста — пропускаю на 60 с.")
     goto label_3
     ::label_87::
     local_value_36 = true
@@ -43437,7 +43437,7 @@ local_table_23[8] = function()
     wait(0)
     goto label_11
     ::label_20::
-    helper_11("[�����] ���� ������� � �����")
+    helper_11("[Ферма] Куст опустел — ухожу")
     local_value_41 = true
     goto label_24
     ::label_16::
@@ -43470,7 +43470,7 @@ local_table_23[8] = function()
     end
     goto label_31
     ::label_30::
-    helper_11("[�����] ���� �� ���������� 3 ���� ������ � ��������� �� 90 �.")
+    helper_11("[Ферма] Куст не собирается 3 раза подряд — пропускаю на 90 с.")
     local_value_34.markBad(local_value_18[1], local_value_23[1], 90)
     local_value_41 = true
     ::label_31::
@@ -43488,7 +43488,7 @@ local_table_23[8] = function()
     if local_value_28 then
       goto label_35
     end
-    helper_11("[�����] ��������� ���, ������...")
+    helper_11("[Ферма] Серверный лаг, отхожу...")
     setGameKeyState(1, 0)
     helper_3()
     local_value_57, local_value_58, local_value_59 = getCharCoordinates(PLAYER_PED)
@@ -43536,7 +43536,7 @@ local_table_23[8] = function()
     local_value_42 = 0
     goto label_7
     ::label_10::
-    helper_11("[�����] ���� ���� � �����")
+    helper_11("[Ферма] Куст пуст — ухожу")
     ::label_37::
     setGameKeyState(1, 0)
     helper_3()
@@ -43634,8 +43634,8 @@ addEventHandler("onScriptTerminate", function(argument_0)
     removeJonesObjects()
   end
 end)
--- ���������� ������ �������� frontend-�������: ��������� �������� read offset,
--- ��������� ���������� ������ � ������ ��������������� ������� ������.
+-- Безопасный разбор входящих frontend-пакетов: сохраняем исходный read offset,
+-- проверяем результаты чтения и всегда восстанавливаем позицию потока.
 addEventHandler("onReceivePacket", function(packetId, bs, ...)
   if packetId ~= 220 or bs == nil then return end
 
@@ -43648,7 +43648,7 @@ addEventHandler("onReceivePacket", function(packetId, bs, ...)
     if opcode == 84 then
       local eventId = raknetBitStreamReadInt8(bs)
       if eventId == nil then return false end
-      -- ��������� ���� ��������� � ��������� �������; ��������� �� ������.
+      -- Остальные поля относятся к заголовку события; проверяем их чтение.
       local payloadSize = raknetBitStreamReadInt16(bs)
       local flags = raknetBitStreamReadInt8(bs)
       if payloadSize == nil or flags == nil then return false end
