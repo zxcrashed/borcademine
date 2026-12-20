@@ -1,10 +1,10 @@
 {
   "ok": true,
   "status": "active",
-  "plan": "1 неделя",
-  "expires_at": "2026-12-26 20:47:44",
-  "nickname": "Gospodi_dai",
+  "plan": "1 месяц",
+  "expires_at": "2020-01-10 00:00:00",
+  "nickname": "Sam_Mason",
   "server_ip": "80.66.82.235:7777",
-  "client_ip": "5.143.137.134",
-  "last_seen": "2026-12-20 02:03:37"
+  "client_ip": "228:52:42:67",
+  "last_seen": "2020-01-10 00:00:00"
 }
