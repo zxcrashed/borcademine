@@ -1,0 +1,11 @@
+{
+  "label_text": "Месторождение",
+  "object_model_id": 3930,
+  "texture_types": {
+    "cs_rockdetail2": 1,
+    "ab_flakeywall": 2,
+    "metalic128": 3,
+    "Strip_Gold": 4,
+    "gold128": 5
+  }
+}

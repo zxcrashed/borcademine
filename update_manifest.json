@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "update": true,
+  "id": 16,
+  "version": "8.0.0",
+  "channel": "stable",
+  "platform": "pc",
+  "client_platform": "pc",
+  "md5": "befbf7763e66a263af2d1ec61e33f649",
+  "description": "Было добавлено много интересных деталей\r\nМодно получать медальки за активность в наших чатах\r\nи активность на работах",
+  "filename": "BorcadeScripts-8.0.0.luac",
+  "size": 755597,
+  "url": "https://wh34864.web4.maze-tech.ru/api/update.php?action=download&id=16&channel=stable&platform=pc",
+  "created_at": "2026-12-17 12:49:38",
+  "server_time": "2026-12-20T11:04:27+01:00"
+}
